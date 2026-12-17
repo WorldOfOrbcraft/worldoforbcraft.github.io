@@ -94,12 +94,31 @@ export async function exercise({page,check,click,shot,mobile,run,remote,canvas})
   await ready()
   check((await text('dialog #status')).includes('3600 × 1800'),'source resolution through worker')
   await shot('paleo')
-  for(const id of ['paleomist','messinian','paratethys','mediterranean']){
+  for(const id of ['paleomist','messinian','paratethys','shelves','mediterranean']){
     await click('dialog [data-mode='+id+']');await ready()
     const stats=await text('dialog #readout')
     if(id==='paleomist')check((await text('dialog #status')).includes('1440 × 720'),'ice frame')
     if(id==='messinian')check(stats.includes('-1795'),'modelled drawdown')
     if(id==='paratethys')check((await text('dialog #measures')).includes('765,032'),'registered megalake')
+    const places=page.locator('dialog #locality'), frames=page.locator('dialog #frames')
+    if(id==='paratethys'){
+      for(const [lake,stages,area] of [['megachad',3,'345,746'],['bonneville',3,'51,493'],['aral',7,'7,282'],['agassiz',13,'669,175']]){
+        await places.selectOption(lake);await ready()
+        check(await frames.locator('option').count()===stages&&(await text('dialog #measures')).includes(area),lake+' default stage and area')
+        if(lake==='aral'){
+          check((await text('dialog #legend')).includes('1989')&&(await text('dialog h2')).includes('2014'),'permanent water in 2014 compared with 1989')
+          await shot('aral')
+          await frames.selectOption('6');await ready()
+          check((await text('dialog h2')).includes('2021'),'Aral 2021 stage')
+        }
+      }
+    }
+    if(id==='shelves'){
+      check(await places.locator('option').count()===20&&await frames.locator('option').count()===53,'20 shelf regions with 53 ages')
+      await places.selectOption('sunda');await ready()
+      await frames.selectOption('52');await ready()
+      check((await text('dialog #measures')).includes(' 0 km²'),'modern shelf baseline')
+    }
     if(id==='mediterranean'){
       await page.locator('dialog #west').press('ArrowLeft');await ready()
       check((await text('dialog #readout')).includes('-851 / -1700'),'independent west/east levels')
@@ -111,4 +130,12 @@ export async function exercise({page,check,click,shot,mobile,run,remote,canvas})
   check((await text('#ancient'))===(mobile?'Deep time':'古地球'),'language toggle')
   check(run.external.length===0,'no third-party traffic through the entire tour')
   if(canvas)check(/Canvas|兼容/.test(await text('#backend')),'explicit compatibility mode')
+  // Arrive from an outside link, without inheriting a previous selection.
+  const home=new URL('/',page.url())
+  await page.goto('about:blank')
+  await page.goto(home.href+'#lang=zh&atlas=shelves&region=beringia&bp=20000')
+  await ready()
+  check(await $('dialog #locality').inputValue()==='beringia'&&await $('dialog #frames').inputValue()==='12'&&
+    (await text('dialog #status')).includes('1590 × 660')&&(await text('dialog h2')).includes('20,000 年前'),'Beringia deep link')
+  await shot('beringia')
 }

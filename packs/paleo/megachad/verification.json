@@ -1,0 +1,107 @@
+{
+  "checkedWith": "tools/paleo/megachad/verify.py (numpy, scipy.ndimage.label, shapely); independent of build.ts and src/",
+  "hydroTiles": "1251 checksums listed; window tiles verified",
+  "window": {
+    "cellBounds": [
+      5.98333333333332,
+      3.9833333333333343,
+      26.016666666666655,
+      24.016666666666666
+    ],
+    "width": 1202,
+    "height": 1202
+  },
+  "criticalLevels": {
+    "bahrElGhazalSillM": 290,
+    "literatureSillM": [
+      287,
+      288
+    ],
+    "overflowM": 325,
+    "literatureOverflowM": 325,
+    "rule": "Lowest integer cell height at which the Lake Chad component (cells < L) joins the Bodélé seed, or reaches the window edge."
+  },
+  "stages": [
+    {
+      "id": "highstand-325m",
+      "levelM": 325,
+      "ageMa": null,
+      "bytes": 73246,
+      "holes": 43,
+      "cellAreaKm2": 345676,
+      "indexAreaKm2": 345746,
+      "cellMismatches": 0,
+      "basins": "chad+bodele-joined",
+      "bboxLonLat": [
+        11.6167,
+        10.2667,
+        19.5667,
+        18.2833
+      ],
+      "centroidLonLat": [
+        16.032,
+        14.349
+      ]
+    },
+    {
+      "id": "brief-fall-308m",
+      "levelM": 308,
+      "ageMa": 0.006,
+      "bytes": 57832,
+      "holes": 41,
+      "cellAreaKm2": 284210,
+      "indexAreaKm2": 284276,
+      "cellMismatches": 0,
+      "basins": "chad+bodele-joined",
+      "bboxLonLat": [
+        12.25,
+        10.95,
+        19.55,
+        18.2667
+      ],
+      "centroidLonLat": [
+        16.122,
+        14.495
+      ]
+    },
+    {
+      "id": "chad-alone-286m",
+      "levelM": 286,
+      "ageMa": null,
+      "bytes": 22468,
+      "holes": 46,
+      "cellAreaKm2": 27262,
+      "indexAreaKm2": 27337,
+      "cellMismatches": 0,
+      "basins": "chad-only",
+      "bboxLonLat": [
+        13.0,
+        12.35,
+        15.3667,
+        14.4833
+      ],
+      "centroidLonLat": [
+        14.054,
+        13.399
+      ]
+    }
+  ],
+  "publishedAreaCrossCheck": {
+    "Leblanc et al. 2006, 325 ± 5 m (SRTM30)": {
+      "publishedKm2": 340000,
+      "thisPackKm2": 345676,
+      "relativeDifference": 0.0167
+    },
+    "Armitage et al. 2015, Introduction (refs 16–18)": {
+      "publishedKm2": 361000,
+      "thisPackKm2": 345676,
+      "relativeDifference": -0.0424
+    }
+  },
+  "highstandSensitivityKm2": {
+    "320": 328712,
+    "325": 345676,
+    "330": "overflows to the Benue (window edge)"
+  },
+  "failures": []
+}

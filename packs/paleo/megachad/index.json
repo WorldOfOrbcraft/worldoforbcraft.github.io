@@ -1,0 +1,189 @@
+{
+  "id": "megachad-holocene",
+  "version": 1,
+  "nameEn": "Lake Mega-Chad (Holocene)",
+  "nameZh": "全新世巨乍得湖",
+  "planet": {
+    "id": "earth",
+    "radiusM": 6371008.8,
+    "coordinates": "body-fixed-east-north-degrees",
+    "frame": "present-day geographic coordinates (WGS 84); no plate or isostatic correction"
+  },
+  "kind": "modern-elevation-constraint-experiment",
+  "stages": [
+    {
+      "id": "highstand-325m",
+      "labelEn": "Mega-Chad highstand (325 m)",
+      "labelZh": "巨乍得湖高水位（325 米）",
+      "levelM": 325,
+      "ageMa": null,
+      "levelNote": "Leblanc et al. 2006 (abstract): highest palaeoshoreline at a constant 325 ± 5 m amsl on SRTM30. Armitage et al. 2015 ('Fluctuations of Paleolake Mega-Chad'): the prominent 329 m shoreline is 'largely determined by the Mayo Kebbi overflow at 325 m'. On ETOPO 60″ the basin overflows to the Benue at exactly 325 m, so this stage is the largest closed lake the modern grid holds (cells < 325 m).",
+      "ageNote": "Not one dated surface. Armitage et al. 2015 (Abstract; 'Fluctuations'): highstand reached by 11.5 ka and persisted until 5.0 ka, with beach-ridge age clusters 11.5–10.4, 9.4–8.1 and 6.6–5.4 ka; youngest secure ages for the 329 m shoreline about 5 ka.",
+      "areaKm2": 345746,
+      "file": "stages/highstand-325m.geojson",
+      "sha256": "ccbf76f67676951e60a0ccc958ba88ab8c37f2809a38c35412f5148cf7f3c5b9",
+      "sources": [
+        "https://dro.deakin.edu.au/articles/journal_contribution/Reconstruction_of_megalake_Chad_using_shuttle_radar_topographic_mission_data/20559888",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4507243/"
+      ]
+    },
+    {
+      "id": "brief-fall-308m",
+      "labelEn": "Brief fall, 6.0 ka (308 m)",
+      "labelZh": "6.0 千年前回落（308 米）",
+      "levelM": 308,
+      "ageMa": 0.006,
+      "levelNote": "Armitage et al. 2015 ('Period 11.5–5.0 ka'): 'a shoreline at 308 m (CH46, 6.0 ± 0.3 ka), which may indicate a brief fall in lake level'. 308 m is above the BEG sill, so Chad and Bodélé form one lake on this grid.",
+      "ageNote": "OSL age of sample CH46, 6.0 ± 0.3 ka (Armitage et al. 2015). The authors note that OSL uncertainties preclude unambiguous attribution of separate highstands.",
+      "areaKm2": 284276,
+      "file": "stages/brief-fall-308m.geojson",
+      "sha256": "04a5ffe1ac63d0c240f0c6b921f9d7223777b93188b903450b01827aa71df8e8",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4507243/"
+      ]
+    },
+    {
+      "id": "chad-alone-286m",
+      "labelEn": "Lake Chad alone (≤ 286 m)",
+      "labelZh": "乍得湖独立（≤286 米）",
+      "levelM": 286,
+      "ageMa": null,
+      "levelNote": "Armitage et al. 2015 ('Fluctuations', citing Maley 2004): 'Over the past thousand years, Chad has repeatedly oscillated between the present level (∼280 m) and 286 m.' Upper bound of that range; below the BEG sill, so only the southern (Chad) basin is drawn.",
+      "ageNote": "An interval (the past thousand years), not a date. Armitage et al. 2015 place the final desiccation of the Bodélé Basin after 1.06–0.93 cal ka BP, so no northern lake is drawn.",
+      "areaKm2": 27337,
+      "file": "stages/chad-alone-286m.geojson",
+      "sha256": "e649a69cf8714063d8a18627a7008643dbb332a72585bcc6fc5d9b6c2432cd83",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4507243/"
+      ]
+    }
+  ],
+  "defaultStage": "highstand-325m",
+  "sourceUrl": "https://doi.org/10.1073/pnas.1417655112",
+  "credit": "Lake levels and ages from Armitage, S. J., Bristow, C. S. & Drake, N. A. West African monsoon dynamics inferred from abrupt fluctuations of Lake Mega-Chad. PNAS 112(28), 8543–8548 (2015), and Leblanc, M. et al. Reconstruction of Megalake Chad using Shuttle Radar Topographic Mission data. Palaeogeogr. Palaeoclimatol. Palaeoecol. 239, 16–27 (2006). Water extents computed by Orbcraft on NOAA NCEI ETOPO 2022 v1 60″ (CC0 1.0, doi:10.25921/fd45-gt74); no figure or text of the papers is reproduced.",
+  "license": {
+    "geometry": "CC0-1.0",
+    "geometryNote": "The polygons are computed only from NOAA ETOPO 2022 (CC0 1.0) and cited numerical levels. No published map was traced or georeferenced.",
+    "levels": "Numerical lake levels and ages are quoted as facts with citation (section or figure given per stage)."
+  },
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "dem": {
+    "name": "NOAA NCEI ETOPO 2022 v1, 60 arc-second ice surface",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "license": "CC0-1.0",
+    "verticalDatum": "EGM2008",
+    "grid": "unresampled 21600 × 10800 cells (hydro tiles of worldoforbcraft.github.io/assets/hydro)",
+    "hydroManifestSha256": "eaa9f34966d14ac05e464c5e44f284dcb3bbca640422cdbfadd48a9fa5453d7f",
+    "tiles": {
+      "25-9.bin.gz": "46d3d99123898d02115d3996dead6131b048d45cb1181727662fd219c141a7f6",
+      "26-9.bin.gz": "8ea7f22fd5b9dc8d4eed325c7e411587acee1d6b9a75849917025b74b42646b1",
+      "27-9.bin.gz": "e5198d8e975858f6c4d55baaae73519025ff548eab023052ec6c9d1a3a2fac6e",
+      "28-9.bin.gz": "13e709963829febd43f8ef2eeccd43d819f1925a41563bf8a61726f2c9b98a00",
+      "25-10.bin.gz": "df186afe411e469ea1e9f4c5c96479858b1af43d1bd9bcfc4bd7975362fa30b3",
+      "26-10.bin.gz": "641a2196d074a41ae126213a7332e4623dd4016f6e0c58a4abc3050618ae5690",
+      "27-10.bin.gz": "e8c7dfab413fcbfffcba1c47e668a25996b14347a6b1aaa78d3fca409987801c",
+      "28-10.bin.gz": "1ec96676f2e2dd7568f61900140f5ecdeae797705c0704c07e5cb5fa30483dd8",
+      "25-11.bin.gz": "de3067b55281f2b89bf2ca238edf1bea79c05970c98f265189cf29cfd4d53dea",
+      "26-11.bin.gz": "831590c2f377ace61803f8f4fb61b8a08b850669b89fa390fb69f4b6e7b23e74",
+      "27-11.bin.gz": "329b708c8adfdf4fef09d111ef370a966d14e1d1e0d6771a2091b986f95aa9cc",
+      "28-11.bin.gz": "390669749b88b1748cdaa32e7d33d0f8eba80d4bb190ddc7895b509aa91c40f9"
+    },
+    "requestedWindow": [
+      6,
+      4,
+      26,
+      24
+    ],
+    "cellBounds": [
+      5.98333333333332,
+      3.9833333333333343,
+      26.016666666666655,
+      24.016666666666666
+    ],
+    "width": 1202,
+    "height": 1202
+  },
+  "seeds": {
+    "chad": [
+      14,
+      13.2
+    ],
+    "bodele": [
+      17.175,
+      17.725
+    ]
+  },
+  "constraints": {
+    "bahrElGhazalSillM": 290,
+    "bahrElGhazalSillCell": [
+      15.94167,
+      13.225
+    ],
+    "overflowM": 325,
+    "overflowCell": [
+      15.30833,
+      10.275
+    ],
+    "cellRule": "Of the cells at the critical height on the minimax path, the one nearest the Lake Chad seed (the first point a rising lake crosses).",
+    "note": "Minimax levels from the Lake Chad seed on the 60″ grid. Literature: BEG sill 287 m (Armitage et al. 2015 Introduction) or 288 m (Fig. 1 caption); Mayo Kebbi overflow 325 m."
+  },
+  "limitations": [
+    "Modern-elevation constraint experiment, not a palaeo-DEM and not a traced or surveyed palaeoshoreline: today's ETOPO 2022 surface is flooded to published levels. Holocene lake sediments, Bodélé deflation (up to tens of metres), dune fields (Erg du Djourab, Kanem) and tectonic or isostatic movement since the Holocene are not corrected.",
+    "ETOPO 2022 60″ cells average about 1.85 km × 1.8 km; heights are rounded to whole metres (±0.5 m) and refer to EGM2008. The papers report SRTM-based heights 'above present-day sea level' (SRTM uses EGM96); the datum difference is not corrected. Narrow sills and beach ridges are smoothed by cell averaging.",
+    "Cells with a height equal to the stage level are treated as dry (strict '<'). Connectivity is 4-wise; diagonal-only links do not join water. The polygons are the 0.5 contour of the cell mask, so edges run midway between cell centres.",
+    "On this grid the Chad and Bodélé basins join at 290 m (literature BEG sill 287 m, Introduction; 288 m, Fig. 1 caption, Armitage et al. 2015) and the lake overflows to the Benue at 325 m, matching the Mayo Kebbi overflow at 325 m. The prominent 329 m shoreline (Drake & Bristow 2006) and the 339 m highstand of Bristow et al. (2018) therefore cannot be drawn as a closed static surface on modern terrain without an authored barrier, and are not shipped.",
+    "A static flat surface is assumed. Above the sill the Bodélé and Chad basins share one level; flow, wind set-up and evaporation gradients are ignored. The late-Holocene Bodélé lake level is unknown and is not drawn.",
+    "The existence and size of a Holocene megalake in the Chad basin are generally accepted but have been questioned (Quade et al. 2018, Quaternary Research 90, 253–275, review of Saharan megalakes, which singles out the Chad basin as the exception with evidence). Published areas range from about 340,000 to 361,000 km².",
+    "Ages are given only where a paper dates the level; otherwise ageMa is null and the ageNote gives the dated intervals."
+  ],
+  "references": [
+    {
+      "cite": "Armitage, Bristow & Drake 2015, PNAS 112(28):8543–8548",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4507243/",
+      "doi": "10.1073/pnas.1417655112",
+      "used": "Levels 287/288 m (BEG sill), 325 m (Mayo Kebbi overflow), 329 m shoreline, 308 m CH46 (6.0 ± 0.3 ka), 280–286 m (past thousand years), area 361,000 km² (Introduction, citing Drake & Bristow 2006; Schuster et al. 2005; Leblanc et al. 2006)."
+    },
+    {
+      "cite": "Leblanc et al. 2006, Palaeogeogr. Palaeoclimatol. Palaeoecol. 239:16–27",
+      "url": "https://dro.deakin.edu.au/articles/journal_contribution/Reconstruction_of_megalake_Chad_using_shuttle_radar_topographic_mission_data/20559888",
+      "used": "Highest palaeoshoreline 325 ± 5 m amsl from SRTM30; area at maximum about 340,000 km² (abstract)."
+    },
+    {
+      "cite": "Drake & Bristow 2006, The Holocene 16(6):901–911",
+      "doi": "10.1191/0959683606hol981rr",
+      "used": "Source of the 329 m shoreline cited by Armitage et al. 2015; not used for geometry."
+    },
+    {
+      "cite": "Bristow et al. 2018, Quaternary Science Reviews 202",
+      "doi": "10.1016/j.quascirev.2018.04.025",
+      "url": "https://nora.nerc.ac.uk/id/eprint/520370/",
+      "used": "Abstract only: highstand 339 m; Angamma delta sediments 4800–4300 cal BP at 285–290 m near the BEG sill. Not used for geometry (cross-check only)."
+    },
+    {
+      "cite": "Quade et al. 2018, Quaternary Research 90(2):253–275",
+      "doi": "10.1017/qua.2018.46",
+      "used": "Dispute over Saharan megalakes; abstract only."
+    },
+    {
+      "cite": "NOAA NCEI 2022, ETOPO 2022 v1 60″ surface",
+      "doi": "10.25921/fd45-gt74",
+      "used": "Elevation grid (CC0 1.0)."
+    }
+  ],
+  "candidatesNotUsed": [
+    {
+      "url": "https://github.com/big-emotion/EthniAfrica/pull/1674",
+      "reason": "A third-party 325 m contour on ETOPO 2022 in an application repository; licence and method not verified, and it is not an original-author dataset."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4507243/",
+      "reason": "Fig. 1 maps only the maximum extent; PNAS figure licence not confirmed as CC BY, so it was not traced."
+    },
+    {
+      "url": "https://cp.copernicus.org/articles/9/1417/2013/",
+      "reason": "Contoux et al. 2013 (CC BY) prescribes the lake on a climate-model grid; too coarse to serve as a shoreline and not an observation."
+    }
+  ],
+  "verification": "verification.json",
+  "tools": "tools/paleo/megachad/ (stages.json, build.ts, verify.py)"
+}

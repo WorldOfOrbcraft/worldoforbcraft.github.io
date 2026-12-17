@@ -1,0 +1,821 @@
+{
+  "version": 1,
+  "yearsBP": [
+    26000,
+    25500,
+    25000,
+    24500,
+    24000,
+    23500,
+    23000,
+    22500,
+    22000,
+    21500,
+    21000,
+    20500,
+    20000,
+    19500,
+    19000,
+    18500,
+    18000,
+    17500,
+    17000,
+    16500,
+    16000,
+    15500,
+    15000,
+    14500,
+    14000,
+    13500,
+    13000,
+    12500,
+    12000,
+    11500,
+    11000,
+    10500,
+    10000,
+    9500,
+    9000,
+    8500,
+    8000,
+    7500,
+    7000,
+    6500,
+    6000,
+    5500,
+    5000,
+    4500,
+    4000,
+    3500,
+    3000,
+    2500,
+    2000,
+    1500,
+    1000,
+    500,
+    0
+  ],
+  "arcSeconds": 120,
+  "regions": [
+    {
+      "id": "doggerland",
+      "zh": "多格兰 · 北海",
+      "en": "Doggerland · North Sea",
+      "bounds": [
+        -6,
+        49,
+        11,
+        59
+      ],
+      "focus": [
+        2,
+        54
+      ],
+      "noteZh": "看英格兰东侧的陆地怎样收缩，最后的浅滩在何处。",
+      "noteEn": "Track the shrinking land east of England and the banks left behind.",
+      "width": 510,
+      "height": 300,
+      "file": "doggerland.bin.gz",
+      "patterns": 1139,
+      "bytes": 37644,
+      "sha256": "bb13cc84b02042f354a8e05b42baafaa375e0086bdccbfdb2f44946a47e79548",
+      "decodedSha256": "f40f58d01cca9a859cbb94a7858083c7b0ff007b1d0a042453c50e8da29a1b1d"
+    },
+    {
+      "id": "beringia",
+      "zh": "白令陆桥",
+      "en": "Bering land bridge",
+      "bounds": [
+        158,
+        52,
+        211,
+        74
+      ],
+      "focus": [
+        190,
+        65
+      ],
+      "noteZh": "在楚科奇与阿拉斯加之间追踪陆桥。日界线西侧的窄条是源图缺口。",
+      "noteEn": "Follow the land between Chukotka and Alaska. The narrow strip west of 180° is a gap in the source.",
+      "width": 1590,
+      "height": 660,
+      "file": "beringia.bin.gz",
+      "patterns": 837,
+      "bytes": 119958,
+      "sha256": "07b6fa04481e62a2fc92d3096d4df61fd6e198ea9d4eb9add92951df991a06bd",
+      "decodedSha256": "e3a66cfc966b5911225414b3c8665ceee0fa49c9a4c804459b9184d62661849b"
+    },
+    {
+      "id": "sunda",
+      "zh": "巽他陆棚 · 爪哇海",
+      "en": "Sunda Shelf · Java Sea",
+      "bounds": [
+        94,
+        -11,
+        121,
+        10
+      ],
+      "focus": [
+        109,
+        -2
+      ],
+      "noteZh": "比较苏门答腊、爪哇与婆罗洲之间的连片陆地。",
+      "noteEn": "Compare the land spanning Sumatra, Java and Borneo.",
+      "width": 810,
+      "height": 630,
+      "file": "sunda.bin.gz",
+      "patterns": 170,
+      "bytes": 100258,
+      "sha256": "b8b2bc0e82a657d81ff6c18949aa358818cd671128d9c42b75c1c228338ba092",
+      "decodedSha256": "9c0778de745ddefb3b71990a00f98e445e508647cbc20c385fb4ca3f6bb4552e"
+    },
+    {
+      "id": "sahul",
+      "zh": "萨胡尔 · 托雷斯海峡",
+      "en": "Sahul · Torres Strait",
+      "bounds": [
+        126,
+        -21,
+        155,
+        1
+      ],
+      "focus": [
+        141,
+        -11
+      ],
+      "noteZh": "观察新几内亚与澳大利亚之间的低地。内陆低洼水域的盐度和通海情况需要独立证据。",
+      "noteEn": "Inspect the lowlands between Australia and New Guinea. Inland salinity and marine connections need separate evidence.",
+      "width": 870,
+      "height": 660,
+      "file": "sahul.bin.gz",
+      "patterns": 173,
+      "bytes": 76038,
+      "sha256": "552306e4aaac0fb9269c13b5284a2f302b4fa038905c3f6fe5c8f06fecb3bd9f",
+      "decodedSha256": "38f2f73847caf986e0fc1a77f944ffdea93e807c65aebe55b7a1deff6cea908b"
+    },
+    {
+      "id": "bass",
+      "zh": "巴斯海峡 · 塔斯马尼亚",
+      "en": "Bass Strait · Tasmania",
+      "bounds": [
+        140,
+        -45,
+        151,
+        -35
+      ],
+      "focus": [
+        146,
+        -40
+      ],
+      "noteZh": "辨认澳大利亚东南部和塔斯马尼亚之间分离的陆块。",
+      "noteEn": "Follow the separation of Tasmania from southeastern Australia.",
+      "width": 330,
+      "height": 300,
+      "file": "bass.bin.gz",
+      "patterns": 115,
+      "bytes": 11208,
+      "sha256": "b44b2faebf7453934956390e1266ac081e32ce2c8eec6b93c672366d4ff3a344",
+      "decodedSha256": "acd012036b43ac7f55c26d694ca0c74ac1ac2358533a0a2a208e66fc2a95cc64"
+    },
+    {
+      "id": "yellow-sea",
+      "zh": "黄海与渤海",
+      "en": "Yellow Sea · Bohai",
+      "bounds": [
+        116,
+        29,
+        128,
+        42
+      ],
+      "focus": [
+        122,
+        35
+      ],
+      "noteZh": "看辽东、山东和朝鲜半岛之间的浅海从哪里展开。",
+      "noteEn": "Track the shallow water between Liaodong, Shandong and Korea.",
+      "width": 360,
+      "height": 390,
+      "file": "yellow-sea.bin.gz",
+      "patterns": 166,
+      "bytes": 29457,
+      "sha256": "97e3de71e8ee3c92c9fa73c0159781fcdccb30c3c817cbf1e9290e38d024da28",
+      "decodedSha256": "16bd46075ab60fee8ce1f17508566091c18ddc2348c8d754155851f72cf7518c"
+    },
+    {
+      "id": "taiwan",
+      "zh": "台湾海峡",
+      "en": "Taiwan Strait",
+      "bounds": [
+        114,
+        20,
+        125,
+        29
+      ],
+      "focus": [
+        119.5,
+        24
+      ],
+      "noteZh": "从福建沿岸向东观察澎湖附近的水陆转换。",
+      "noteEn": "Follow the changing shelf off Fujian around the Penghu islands.",
+      "width": 330,
+      "height": 270,
+      "file": "taiwan.bin.gz",
+      "patterns": 159,
+      "bytes": 18561,
+      "sha256": "e6527ad9281529a00ae8500f731d81ca9f2fe251d696ec77c0b94ff66dd9a9f3",
+      "decodedSha256": "4c3e97d74afa5362c0aa3eef04fbe05c845208cb0f86a5b73925ce4782397439"
+    },
+    {
+      "id": "sundaland-north",
+      "zh": "泰国湾与马六甲海峡",
+      "en": "Gulf of Thailand · Malacca Strait",
+      "bounds": [
+        95,
+        -2,
+        111,
+        15
+      ],
+      "focus": [
+        102,
+        7
+      ],
+      "noteZh": "看马来半岛两侧的浅海如何扩展。",
+      "noteEn": "Compare transgression on either side of the Malay Peninsula.",
+      "width": 480,
+      "height": 510,
+      "file": "sundaland-north.bin.gz",
+      "patterns": 153,
+      "bytes": 65383,
+      "sha256": "5d62364eaa12e7ef61f48338fe1f6876d9902361fc898bffbabae716d0b024f4",
+      "decodedSha256": "7a07877a6ca668ed4659cf6ac2aa5b3d82d4420bdb1b065f0a2cd3262cbe496d"
+    },
+    {
+      "id": "japan",
+      "zh": "宗谷海峡与津轻海峡",
+      "en": "Sōya and Tsugaru straits",
+      "bounds": [
+        135,
+        37,
+        150,
+        50
+      ],
+      "focus": [
+        142,
+        43
+      ],
+      "noteZh": "比较北海道南北两条海峡。窄水道的连通无法精确到单个格点。",
+      "noteEn": "Compare the straits north and south of Hokkaido. Narrow passages are sensitive to grid resolution.",
+      "width": 450,
+      "height": 390,
+      "file": "japan.bin.gz",
+      "patterns": 301,
+      "bytes": 26791,
+      "sha256": "ec5cbdc67d88292b49efa51ab478ffb46b89722cad7772ce8e3d8ef00172785a",
+      "decodedSha256": "b568db7c9c6ea5ef31853f1946dd252c2a4fae4205fdc3e7fda1a547907dafc5"
+    },
+    {
+      "id": "persian-gulf",
+      "zh": "波斯湾与霍尔木兹海峡",
+      "en": "Persian Gulf · Hormuz",
+      "bounds": [
+        46,
+        22,
+        58,
+        32
+      ],
+      "focus": [
+        52,
+        27
+      ],
+      "noteZh": "从霍尔木兹海峡向西北追踪海湾扩展。",
+      "noteEn": "Trace the gulf northwestwards from the Strait of Hormuz.",
+      "width": 360,
+      "height": 300,
+      "file": "persian-gulf.bin.gz",
+      "patterns": 101,
+      "bytes": 12644,
+      "sha256": "4a535d363f549b93197f5f74f658c694ac8169c500bd881b9586f9a1c397256d",
+      "decodedSha256": "53798ec8f8bf821fd7e89c25e1aae9bb3e2f668d5c08a3fccc8ac07c7df8c19f"
+    },
+    {
+      "id": "red-sea",
+      "zh": "红海南口 · 曼德海峡",
+      "en": "Red Sea · Bab el-Mandeb",
+      "bounds": [
+        37,
+        9,
+        49,
+        18
+      ],
+      "focus": [
+        43,
+        13
+      ],
+      "noteZh": "比较两岸的间距。源格网无法确定最窄水道是否完全闭合。",
+      "noteEn": "Compare the coasts at the southern Red Sea. The grid cannot establish complete closure of narrow channels.",
+      "width": 360,
+      "height": 270,
+      "file": "red-sea.bin.gz",
+      "patterns": 118,
+      "bytes": 12126,
+      "sha256": "47beb463f50deecfb64fc43284c805b37e28a8fa700b865f40937ebec32a4966",
+      "decodedSha256": "b19b87b617b9f7f8c54092b8d740f1103bc58bbda1b7126416adda44dcd95d88"
+    },
+    {
+      "id": "adriatic",
+      "zh": "亚得里亚海 · 波河平原",
+      "en": "Adriatic · Po Plain",
+      "bounds": [
+        11,
+        40,
+        20,
+        47
+      ],
+      "focus": [
+        15,
+        44
+      ],
+      "noteZh": "看亚得里亚海北部露出的低地。模型没有复原古河道。",
+      "noteEn": "Follow the exposed northern Adriatic lowlands. River courses are not reconstructed.",
+      "width": 270,
+      "height": 210,
+      "file": "adriatic.bin.gz",
+      "patterns": 168,
+      "bytes": 9303,
+      "sha256": "df8e5d520613f10415addcbd5dcebf44033c60ffb12386c164ded14eefa79cd9",
+      "decodedSha256": "e1d785c7df32a87979444b45564050946793e24f0b8b51f6982db11d73a18af5"
+    },
+    {
+      "id": "aegean",
+      "zh": "爱琴海 · 基克拉泽斯",
+      "en": "Aegean · Cyclades",
+      "bounds": [
+        20,
+        34,
+        30,
+        42
+      ],
+      "focus": [
+        25,
+        37.5
+      ],
+      "noteZh": "岛屿连成大片陆地时，仍保留了哪些深水通道？",
+      "noteEn": "Which deep channels persisted when islands joined into larger land masses?",
+      "width": 300,
+      "height": 240,
+      "file": "aegean.bin.gz",
+      "patterns": 168,
+      "bytes": 13655,
+      "sha256": "bff6dcbe218fb780ebea39136e71daa6d9b243b769acf94c3a72ab39b0f094a7",
+      "decodedSha256": "07e6b1a6c8fb2329a5b541ffb809e283c4efa32c4b450aad3164d7df1f3c9cef"
+    },
+    {
+      "id": "agulhas",
+      "zh": "南非 · 厄加勒斯浅滩",
+      "en": "South Africa · Agulhas Bank",
+      "bounds": [
+        16,
+        -38,
+        29,
+        -31
+      ],
+      "focus": [
+        22,
+        -35
+      ],
+      "noteZh": "比较非洲南端露出的滨海平原和今天的浅海。",
+      "noteEn": "Compare the exposed coastal plain off southern Africa with the modern shelf.",
+      "width": 390,
+      "height": 210,
+      "file": "agulhas.bin.gz",
+      "patterns": 120,
+      "bytes": 8654,
+      "sha256": "96c35364afe2fd5b8dc4041f6e9f0629d2304151c05787b5ff83c42390d52c63",
+      "decodedSha256": "7ea4f6d183d2261ab8de3e83610e41494ccf8436f3b4ec2b805209b7914a366c"
+    },
+    {
+      "id": "florida",
+      "zh": "佛罗里达海台与巴哈马",
+      "en": "Florida Platform · Bahamas",
+      "bounds": [
+        -88,
+        22,
+        -74,
+        32
+      ],
+      "focus": [
+        -81,
+        26
+      ],
+      "noteZh": "对照佛罗里达半岛东西两岸和巴哈马浅滩。",
+      "noteEn": "Compare the two flanks of Florida and the Bahama Banks.",
+      "width": 420,
+      "height": 300,
+      "file": "florida.bin.gz",
+      "patterns": 110,
+      "bytes": 24910,
+      "sha256": "ebf0e4b09f6615bd81f57f07903a0bcf32c1d09ceea085c3e1550518e80af32a",
+      "decodedSha256": "59b28d3c784d39adbce8a0eaa8bb966ac3b5e97a39ec66339312f1cd9ca3251a"
+    },
+    {
+      "id": "patagonia",
+      "zh": "巴塔哥尼亚陆棚",
+      "en": "Patagonian Shelf",
+      "bounds": [
+        -72,
+        -57,
+        -54,
+        -43
+      ],
+      "focus": [
+        -65,
+        -51
+      ],
+      "noteZh": "从阿根廷大陆沿岸向外海追踪岸线后退。冰盖与冰缘没有单独标出。",
+      "noteEn": "Inspect the retreat of the Atlantic shoreline. Ice cover and ice margins are not shown separately.",
+      "width": 540,
+      "height": 420,
+      "file": "patagonia.bin.gz",
+      "patterns": 588,
+      "bytes": 45152,
+      "sha256": "0ceb9d0d0e023ec6364c447614c188874506ba729fa36cb5ba863f3f0073898f",
+      "decodedSha256": "3eae2e9044c6fbf313d342054c622e12e5e845b28354213725e2755d919b15d4"
+    },
+    {
+      "id": "grand-banks",
+      "zh": "纽芬兰大浅滩",
+      "en": "Grand Banks · Newfoundland",
+      "bounds": [
+        -62,
+        42,
+        -45,
+        53
+      ],
+      "focus": [
+        -53,
+        47
+      ],
+      "noteZh": "观察浅滩和深槽的格局。陆类可包括冰下区域。",
+      "noteEn": "Inspect the banks and deep troughs. Model land can include ice-covered ground.",
+      "width": 510,
+      "height": 330,
+      "file": "grand-banks.bin.gz",
+      "patterns": 1894,
+      "bytes": 47871,
+      "sha256": "f7f20ece73182e426fad2afeeb4bdb440173d2b26d81806405ffbe1f432ded23",
+      "decodedSha256": "c835937aa505f1fd8ac66c5071f0fc725c6b39a7ba161d3c6ef41e19de7e3a8c"
+    },
+    {
+      "id": "english-channel",
+      "zh": "英吉利海峡",
+      "en": "English Channel",
+      "bounds": [
+        -6,
+        47,
+        4,
+        53
+      ],
+      "focus": [
+        -1,
+        50.3
+      ],
+      "noteZh": "放大多佛海峡，比较英法之间的陆地和岛屿。",
+      "noteEn": "Compare Britain and northern France around the Strait of Dover.",
+      "width": 300,
+      "height": 180,
+      "file": "english-channel.bin.gz",
+      "patterns": 201,
+      "bytes": 9104,
+      "sha256": "7859ec3ebe3e059465ed48a78e4a98445e3cec5c1c04ad401dce17b3d2ca74b3",
+      "decodedSha256": "0b7f8107e1e313d382011d50a6355ecd1e242e25da940783aed0c24c0cfae0d6"
+    },
+    {
+      "id": "caribbean",
+      "zh": "加勒比海 · 大安的列斯",
+      "en": "Caribbean · Greater Antilles",
+      "bounds": [
+        -86,
+        16,
+        -64,
+        24
+      ],
+      "focus": [
+        -76,
+        20
+      ],
+      "noteZh": "辨认浅滩扩张和始终分隔岛群的深水。",
+      "noteEn": "Distinguish widening banks from deeper passages separating the islands.",
+      "width": 660,
+      "height": 240,
+      "file": "caribbean.bin.gz",
+      "patterns": 127,
+      "bytes": 18455,
+      "sha256": "470b54bb2fe5def6734efbd13506f91086c3662fb30532b86c31f4587ea24ee2",
+      "decodedSha256": "242d338947be1d158e474a298f1f7c5b65b2ad39f5c8535f69e96152c781a657"
+    },
+    {
+      "id": "india",
+      "zh": "保克海峡与斯里兰卡",
+      "en": "Palk Strait · Sri Lanka",
+      "bounds": [
+        76,
+        5,
+        84,
+        13
+      ],
+      "focus": [
+        79.7,
+        9.1
+      ],
+      "noteZh": "观察南印度与斯里兰卡之间浅滩的变化。",
+      "noteEn": "Inspect the changing banks between southern India and Sri Lanka.",
+      "width": 240,
+      "height": 240,
+      "file": "india.bin.gz",
+      "patterns": 110,
+      "bytes": 6484,
+      "sha256": "db399a8d6e12eb7e5d825a8b6ac55faa9c950b1239f9b1e4db10d51d86689fd5",
+      "decodedSha256": "5373b82eddad1415a6c78c1d490ce2d1f413ced99292ae772257c4c382fc9835"
+    }
+  ],
+  "sourceUrl": "https://doi.org/10.21942/uva.20029220.v1",
+  "credit": "De Groeve et al. (2022) · SLW140 2021 · University of Amsterdam",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "articleUrl": "https://doi.org/10.1111/geb.13573",
+  "sourceZip": "https://ndownloader.figshare.com/files/35772398",
+  "sourceSha256": "ba39673960f00f83cb882b700aa53b6a55b22675517736fbf79026cb488b69b4",
+  "classes": [
+    "land",
+    "shelf sea (0–140 m)",
+    "deeper than 140 m",
+    "outside the source grid"
+  ],
+  "sources": [
+    {
+      "yearsBP": 26000,
+      "member": "SLW260.tif",
+      "sha256": "7c5b3516b98e8dfb79ef27309a12121da778b7b8217ca4289762fc69ceb39653"
+    },
+    {
+      "yearsBP": 25500,
+      "member": "SLW255.tif",
+      "sha256": "d36477097a44f3414c5302f354c4b850aa4261f7d08b7243c9aa94938b6f43d0"
+    },
+    {
+      "yearsBP": 25000,
+      "member": "SLW250.tif",
+      "sha256": "004bca452bbb3a50868e860fc0468381293589667ed7fd5628aa66eaf3eee234"
+    },
+    {
+      "yearsBP": 24500,
+      "member": "SLW245.tif",
+      "sha256": "39604ceac48319bc6c0c605d298e54e6f8123cc4afca2f8cd1fcda9a622f4005"
+    },
+    {
+      "yearsBP": 24000,
+      "member": "SLW240.tif",
+      "sha256": "11077b9c1c308df15e6f53629f646da333ec317e0b271044b87fbc25893c4364"
+    },
+    {
+      "yearsBP": 23500,
+      "member": "SLW235.tif",
+      "sha256": "2aa36344dc577ff044d7341edc01b84ad474d7781fe37ffeb543cf4564361e12"
+    },
+    {
+      "yearsBP": 23000,
+      "member": "SLW230.tif",
+      "sha256": "a45a54a046b9f18074b5cbe957461113109a9a20f32431ec9a823a7bd2fe39c6"
+    },
+    {
+      "yearsBP": 22500,
+      "member": "SLW225.tif",
+      "sha256": "d6d60091b5329df22747ce1eb132de4de357d99408ab0db528665e915c9afb57"
+    },
+    {
+      "yearsBP": 22000,
+      "member": "SLW220.tif",
+      "sha256": "9e29478e558211808c929515bcbded4eb1d6c5192d6d5973d91496ea37113ff2"
+    },
+    {
+      "yearsBP": 21500,
+      "member": "SLW215.tif",
+      "sha256": "d6f1b8fb8e434ad4741146bd4761ebfc30fa898ea66e811b9febe65c7754395c"
+    },
+    {
+      "yearsBP": 21000,
+      "member": "SLW210.tif",
+      "sha256": "0c9fd4c1bc9731832e43c41d37fa2b5563d20e7fdd83b3823bcde421167f9f78"
+    },
+    {
+      "yearsBP": 20500,
+      "member": "SLW205.tif",
+      "sha256": "30e6b77dca35c5a5c1a5265a8c00317952336abf4b3da584629e965c09990b8c"
+    },
+    {
+      "yearsBP": 20000,
+      "member": "SLW200.tif",
+      "sha256": "45e8820fac048527f66084887fc81fdd47e8f6f119b647b74ce60548eb5265d0"
+    },
+    {
+      "yearsBP": 19500,
+      "member": "SLW195.tif",
+      "sha256": "79c8ea45c32554beaf5b2bed185dfe145ee2117c9eb52ed87c9ecf4bfa19ae0b"
+    },
+    {
+      "yearsBP": 19000,
+      "member": "SLW190.tif",
+      "sha256": "7d60fb5a45d8ea586bcd6b9aed376adf0f62da44d4dc5b52293feac3e21cc41f"
+    },
+    {
+      "yearsBP": 18500,
+      "member": "SLW185.tif",
+      "sha256": "f01ff143fe663bc26d666047178b5cb5420fff92d6d2039de28ed104eed69ea3"
+    },
+    {
+      "yearsBP": 18000,
+      "member": "SLW180.tif",
+      "sha256": "fa8b0913d96fb95d64ee6233f8a95ad9ae11eb64dde18ed004175c8673750228"
+    },
+    {
+      "yearsBP": 17500,
+      "member": "SLW175.tif",
+      "sha256": "9623e540f1396e4eb76a736b5ef8964239a22f5cdbebc25f431442244dd35f5a"
+    },
+    {
+      "yearsBP": 17000,
+      "member": "SLW170.tif",
+      "sha256": "861ab23f762bb11b122fc5cc43b85b1a7413ff82991f6e45597d30239e6f18d6"
+    },
+    {
+      "yearsBP": 16500,
+      "member": "SLW165.tif",
+      "sha256": "bccc420f8229110ca8008816d6bd1852f999777a5618a638cdef5abb5e780801"
+    },
+    {
+      "yearsBP": 16000,
+      "member": "SLW160.tif",
+      "sha256": "4bd7057efbf070e2d91da1a873ab64e109c588d0a052da4150712ca8148d3039"
+    },
+    {
+      "yearsBP": 15500,
+      "member": "SLW155.tif",
+      "sha256": "eb344a25d02f25d7b2e6bfdb035df53ac46456a73211261f26f82cc81c03c758"
+    },
+    {
+      "yearsBP": 15000,
+      "member": "SLW150.tif",
+      "sha256": "3b191da3849e1fccf4aef797130afe70d0bbf3a2ce4563d7ca5685f2e997d2f9"
+    },
+    {
+      "yearsBP": 14500,
+      "member": "SLW145.tif",
+      "sha256": "649c42e6996ad04cb4d42a72ebc29a04cf10debb85809925a79f8ccd48266f5c"
+    },
+    {
+      "yearsBP": 14000,
+      "member": "SLW140.tif",
+      "sha256": "cde8d95f9a13c3edb5d1ae8416b170329197c534d46908f34451e4fd3b7aaab4"
+    },
+    {
+      "yearsBP": 13500,
+      "member": "SLW135.tif",
+      "sha256": "101518aca7876193894863571e4455592c80e49c70f0d04b39cbbfbd67e3dfcb"
+    },
+    {
+      "yearsBP": 13000,
+      "member": "SLW130.tif",
+      "sha256": "5bb91c3175176dc60f3cd11f384950980e2055d1f04b495a5fdfb7e8237f7a40"
+    },
+    {
+      "yearsBP": 12500,
+      "member": "SLW125.tif",
+      "sha256": "7e1fddca6c10ba86636d506bc1d1401f9d81676b7fa0d37e844c6c1dcbab046e"
+    },
+    {
+      "yearsBP": 12000,
+      "member": "SLW120.tif",
+      "sha256": "3fa5ce02734b42df6120683a1489fb4dc1fdac23241848b9cdee02d835131eb7"
+    },
+    {
+      "yearsBP": 11500,
+      "member": "SLW115.tif",
+      "sha256": "da811608be208280163c23ea849bbbfb4649f47190ee3890634bdb1152dc4000"
+    },
+    {
+      "yearsBP": 11000,
+      "member": "SLW110.tif",
+      "sha256": "8f829a3bb7e61acf68c1fa9e2c0dbe1fe4194bcbd82d2f205182fffc72dd3df7"
+    },
+    {
+      "yearsBP": 10500,
+      "member": "SLW105.tif",
+      "sha256": "b9a675d48922e0bf52d364532f059b999ca6a00275d93dcae16ad5e7db491a75"
+    },
+    {
+      "yearsBP": 10000,
+      "member": "SLW100.tif",
+      "sha256": "adb5560dfcede81b6e5a81ec35c7d3029b6de28966088e8ae903e282f3c74787"
+    },
+    {
+      "yearsBP": 9500,
+      "member": "SLW095.tif",
+      "sha256": "2479c237af4407858640052728494f4643ddb476b9fa10189a62d727b6025044"
+    },
+    {
+      "yearsBP": 9000,
+      "member": "SLW090.tif",
+      "sha256": "30d9d6962506aed3b56bb95de4947fbedfe17d581e358d34bd6b3efca93ccfd6"
+    },
+    {
+      "yearsBP": 8500,
+      "member": "SLW085.tif",
+      "sha256": "6cc854374a1019feda255bb5f678493f2598c4a3d4f1c098a58cfd178028cf17"
+    },
+    {
+      "yearsBP": 8000,
+      "member": "SLW080.tif",
+      "sha256": "a67909c07a01d4f4cfae69b585193cda56207fe86d11f282d8ec53d2e8425fe5"
+    },
+    {
+      "yearsBP": 7500,
+      "member": "SLW075.tif",
+      "sha256": "2ef1873ab4fd7ed9469db12ca7616ea5bf43ab5187cb02b2dce26e1d75de5ad3"
+    },
+    {
+      "yearsBP": 7000,
+      "member": "SLW070.tif",
+      "sha256": "9e6c6698828c6dfe4fcf1deda4926f5a833d2de37a82ad7905f8f3f6b7a23632"
+    },
+    {
+      "yearsBP": 6500,
+      "member": "SLW065.tif",
+      "sha256": "2a61bb07395c81cceab523f0bd15364f37b87de7a4d46e81a605485c6200378b"
+    },
+    {
+      "yearsBP": 6000,
+      "member": "SLW060.tif",
+      "sha256": "ad0eb5f638f5bed1cd8f0520232a7f06b73fe4f6a5e313008ee96e30479bf6ee"
+    },
+    {
+      "yearsBP": 5500,
+      "member": "SLW055.tif",
+      "sha256": "613a732781e9769a6222ea7d4b0be2766b3dbfa1978882474889c6e307c55e21"
+    },
+    {
+      "yearsBP": 5000,
+      "member": "SLW050.tif",
+      "sha256": "350dafd29f5a635865ce14654f9e00d6ebe9b192d6936df15c87547a13f6449a"
+    },
+    {
+      "yearsBP": 4500,
+      "member": "SLW045.tif",
+      "sha256": "414e17ed065314f3e35d7aa88f65ec588cf60465e036695fce04e1f0fd8ab24a"
+    },
+    {
+      "yearsBP": 4000,
+      "member": "SLW040.tif",
+      "sha256": "b73c3c08fe76f4e45e71be02dfc03297a63bd8efbfeb343b2ac0ca6d2b7a5b50"
+    },
+    {
+      "yearsBP": 3500,
+      "member": "SLW035.tif",
+      "sha256": "e6bc75dce75b7d658157a91bbd6f53f9068a6a680812285aefb067176c50c136"
+    },
+    {
+      "yearsBP": 3000,
+      "member": "SLW030.tif",
+      "sha256": "27139cab4126b4881eb0a328bd2d341bd46ebf26dbd62bc0eceb1955b30c1a86"
+    },
+    {
+      "yearsBP": 2500,
+      "member": "SLW025.tif",
+      "sha256": "03d0a72520b5c8fced9190d310b2a669e43bbdb19f326488ea19e943c6c47618"
+    },
+    {
+      "yearsBP": 2000,
+      "member": "SLW020.tif",
+      "sha256": "713ac7e86249a4c74c1f0c4e47406742c3714c3d859c37e025a75af958f18739"
+    },
+    {
+      "yearsBP": 1500,
+      "member": "SLW015.tif",
+      "sha256": "d72fff75117c633a96c1ab6b1e9319954c4632a43adafe7235866d7f15a05cc7"
+    },
+    {
+      "yearsBP": 1000,
+      "member": "SLW010.tif",
+      "sha256": "29149ef617d428d56e27ad60cd94b530d21f9509f4e2e54f4f7f8bb32fbd080b"
+    },
+    {
+      "yearsBP": 500,
+      "member": "SLW005.tif",
+      "sha256": "3e21fbc8524b8f39f6bc4989fca6897bdd5a316fa7d98ab586afe3ef9fd2b28d"
+    },
+    {
+      "yearsBP": 0,
+      "member": "SLW000.tif",
+      "sha256": "e0aca12dbf6cbc402633512acba7fb5e803fe9506658398c0d319794be5bbd1b"
+    }
+  ]
+}

@@ -42,4 +42,6 @@ The [bilingual data page](../credits.html) includes source credits and limits fo
 - [Sun and Moon directions](lighting.md) and [ephemeris data](../assets/lighting/earth.bin).
 - [PALEOMAP and PaleoMIST](../packs/paleo/epochs/README.md), [Messinian geometry](../packs/paleo/messinian/README.md), [Paratethys extents](../packs/paleo/paratethys/README.md).
 - [Two-basin experiment on the modern seabed](../packs/paleo/mediterranean/manifest.json) with separate west and east water levels.
+- [Agassiz](../packs/paleo/agassiz/README.md), [Bonneville](../packs/paleo/bonneville/README.md), [Mega-Chad](../packs/paleo/megachad/README.md) and [Aral Sea](../packs/paleo/aral/README.md) use different source methods. The optional [modern locator](../packs/paleo/reference/README.md) carries no elevation measurements.
+- [Continental shelves](../packs/paleo/shelves/README.md) preserve the original categorical grid and mark longitude columns outside source coverage.
 - [Software notices](../app/NOTICES.txt) generated from the browser and worker bundles.

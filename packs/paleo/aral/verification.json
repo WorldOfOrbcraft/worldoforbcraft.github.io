@@ -1,0 +1,269 @@
+{
+  "checkedWith": "tools/paleo/aral/verify.py (rasterio/GDAL windowed reads and rasterize, shapely, numpy); independent of build.py and common.py",
+  "totalBytes": 5308969,
+  "stages": [
+    {
+      "id": "y1989",
+      "year": 1989,
+      "bytes": 2508997,
+      "features": 2,
+      "holes": 495,
+      "indexAreaKm2": 39407,
+      "burnedKm2": 39410.6,
+      "laeaPolygonKm2": 39410.5,
+      "class3InMaskKm2": 38941.2,
+      "precision": 0.9813,
+      "recall": 0.9931,
+      "drawnOverSeasonalKm2": 715.5,
+      "drawnOverNotWaterKm2": 13.8,
+      "drawnOverNoDataKm2": 6.77,
+      "drawnOverNeverWaterKm2": 0.8,
+      "drawnOutsideMaskKm2": 0.0,
+      "seasonalInMaskKm2": 2325.4,
+      "noDataInMaskKm2": 480.83,
+      "basins": {
+        "small+west+east+tshchebas+central": 39316.5,
+        "other": 90.9
+      },
+      "literatureCrossCheck": {
+        "literatureDate": "1989",
+        "literatureKm2": {
+          "all": 39734,
+          "large": 36930,
+          "small": 2804
+        },
+        "gswAnnualPermanentKm2": {
+          "small+west+east+tshchebas+central": 39316.5,
+          "other": 90.9
+        },
+        "allRatio": 0.992
+      }
+    },
+    {
+      "id": "y2000",
+      "year": 2000,
+      "bytes": 735582,
+      "features": 3,
+      "holes": 44,
+      "indexAreaKm2": 26298,
+      "burnedKm2": 26298.6,
+      "laeaPolygonKm2": 26298.4,
+      "class3InMaskKm2": 26338.6,
+      "precision": 0.9968,
+      "recall": 0.9953,
+      "drawnOverSeasonalKm2": 78.3,
+      "drawnOverNotWaterKm2": 6.6,
+      "drawnOverNoDataKm2": 0.0,
+      "drawnOverNeverWaterKm2": 0.0,
+      "drawnOutsideMaskKm2": 0.0,
+      "seasonalInMaskKm2": 2465.6,
+      "noDataInMaskKm2": 26.32,
+      "basins": {
+        "small": 2898.6,
+        "west+east+tshchebas+central": 23249.8,
+        "other": 149.7
+      }
+    },
+    {
+      "id": "y2006",
+      "year": 2006,
+      "bytes": 695042,
+      "features": 5,
+      "holes": 31,
+      "indexAreaKm2": 16609,
+      "burnedKm2": 16609.6,
+      "laeaPolygonKm2": 16609.5,
+      "class3InMaskKm2": 16640.8,
+      "precision": 0.9947,
+      "recall": 0.9929,
+      "drawnOverSeasonalKm2": 87.3,
+      "drawnOverNotWaterKm2": 0.3,
+      "drawnOverNoDataKm2": 0.0,
+      "drawnOverNeverWaterKm2": 0.01,
+      "drawnOutsideMaskKm2": 0.0,
+      "seasonalInMaskKm2": 4308.2,
+      "noDataInMaskKm2": 106.77,
+      "basins": {
+        "small": 3368.8,
+        "west+east": 12612.2,
+        "tshchebas": 373.6,
+        "central": 189.0,
+        "other": 64.9
+      }
+    },
+    {
+      "id": "y2009",
+      "year": 2009,
+      "bytes": 569378,
+      "features": 4,
+      "holes": 34,
+      "indexAreaKm2": 8927,
+      "burnedKm2": 8927.5,
+      "laeaPolygonKm2": 8927.5,
+      "class3InMaskKm2": 8969.7,
+      "precision": 0.9925,
+      "recall": 0.9879,
+      "drawnOverSeasonalKm2": 65.8,
+      "drawnOverNotWaterKm2": 0.8,
+      "drawnOverNoDataKm2": 0.0,
+      "drawnOverNeverWaterKm2": 0.14,
+      "drawnOutsideMaskKm2": 0.017,
+      "seasonalInMaskKm2": 4984.2,
+      "noDataInMaskKm2": 16.49,
+      "basins": {
+        "small": 3280.7,
+        "west+east": 5260.5,
+        "tshchebas": 342.4,
+        "other": 43.3
+      },
+      "literatureCrossCheck": {
+        "literatureDate": "2009-09-22",
+        "literatureKm2": {
+          "all": 7146,
+          "west": 3588,
+          "east": 516,
+          "tshchebas": 292,
+          "small": 3200
+        },
+        "gswAnnualPermanentKm2": {
+          "small": 3280.7,
+          "west+east": 5260.5,
+          "tshchebas": 342.4,
+          "other": 43.3
+        },
+        "allRatio": 1.249,
+        "smallRatio": 1.025,
+        "tshchebasRatio": 1.173
+      }
+    },
+    {
+      "id": "y2014",
+      "year": 2014,
+      "bytes": 227876,
+      "features": 5,
+      "holes": 13,
+      "indexAreaKm2": 7282,
+      "burnedKm2": 7282.4,
+      "laeaPolygonKm2": 7282.3,
+      "class3InMaskKm2": 7296.6,
+      "precision": 0.9977,
+      "recall": 0.9957,
+      "drawnOverSeasonalKm2": 15.8,
+      "drawnOverNotWaterKm2": 0.9,
+      "drawnOverNoDataKm2": 0.13,
+      "drawnOverNeverWaterKm2": 0.17,
+      "drawnOutsideMaskKm2": 0.017,
+      "seasonalInMaskKm2": 2992.7,
+      "noDataInMaskKm2": 15.07,
+      "basins": {
+        "small": 3313.4,
+        "west": 3421.2,
+        "tshchebas": 374.0,
+        "central": 126.4,
+        "other": 47.3
+      },
+      "literatureCrossCheck": {
+        "literatureDate": "2014-08-29 and 2014-11-25",
+        "literatureKm2": {
+          "all": 6990,
+          "west": 3120,
+          "east": 0,
+          "tshchebas": 372,
+          "small": 3197
+        },
+        "gswAnnualPermanentKm2": {
+          "small": 3313.4,
+          "west": 3421.2,
+          "tshchebas": 374.0,
+          "central": 126.4,
+          "other": 47.3
+        },
+        "allRatio": 1.042,
+        "smallRatio": 1.036,
+        "westRatio": 1.097,
+        "tshchebasRatio": 1.005,
+        "eastPermanentPresent": false
+      }
+    },
+    {
+      "id": "y2018",
+      "year": 2018,
+      "bytes": 409762,
+      "features": 5,
+      "holes": 31,
+      "indexAreaKm2": 8840,
+      "burnedKm2": 8840.7,
+      "laeaPolygonKm2": 8840.6,
+      "class3InMaskKm2": 8862.3,
+      "precision": 0.9955,
+      "recall": 0.9931,
+      "drawnOverSeasonalKm2": 38.4,
+      "drawnOverNotWaterKm2": 0.9,
+      "drawnOverNoDataKm2": 0.07,
+      "drawnOverNeverWaterKm2": 0.09,
+      "drawnOutsideMaskKm2": 0.017,
+      "seasonalInMaskKm2": 6242.6,
+      "noDataInMaskKm2": 6.86,
+      "basins": {
+        "small": 3263.8,
+        "west+east": 5001.5,
+        "tshchebas": 392.6,
+        "central": 160.7,
+        "other": 21.4
+      },
+      "literatureCrossCheck": {
+        "literatureDate": "2018-06-20 and 2018-06-21",
+        "literatureKm2": {
+          "all": 9668,
+          "west": 2894,
+          "east": 2537,
+          "tshchebas": 403,
+          "central": 422,
+          "small": 3412
+        },
+        "gswAnnualPermanentKm2": {
+          "small": 3263.8,
+          "west+east": 5001.5,
+          "tshchebas": 392.6,
+          "central": 160.7,
+          "other": 21.4
+        },
+        "allRatio": 0.914,
+        "smallRatio": 0.957,
+        "tshchebasRatio": 0.974
+      }
+    },
+    {
+      "id": "y2021",
+      "year": 2021,
+      "bytes": 162332,
+      "features": 4,
+      "holes": 5,
+      "indexAreaKm2": 5811,
+      "burnedKm2": 5811.0,
+      "laeaPolygonKm2": 5811.0,
+      "class3InMaskKm2": 5819.0,
+      "precision": 0.9981,
+      "recall": 0.9968,
+      "drawnOverSeasonalKm2": 10.3,
+      "drawnOverNotWaterKm2": 0.6,
+      "drawnOverNoDataKm2": 0.0,
+      "drawnOverNeverWaterKm2": 0.01,
+      "drawnOutsideMaskKm2": 0.013,
+      "seasonalInMaskKm2": 1142.7,
+      "noDataInMaskKm2": 0.11,
+      "basins": {
+        "small": 3186.4,
+        "west": 2210.0,
+        "tshchebas": 346.2,
+        "other": 68.6
+      }
+    }
+  ],
+  "failures": [],
+  "notes": [
+    "precision = share of drawn area that is GSW class 3; recall = share of class-3 area inside the mask that is drawn. Losses come from dropped < 1 km² patches and edge simplification; gains from filled < 0.25 km² gaps.",
+    "Cell areas here use the midpoint cos(lat) rule, build.py uses the exact sin difference; they agree to < 1e-6 relative at this pixel size.",
+    "Literature figures are single-date image measurements with their own basin boundaries; GSW stages are annual 'permanent water'. Ratios are expected to differ from 1, most in years when the shallow Eastern Basin fluctuates within the year."
+  ]
+}

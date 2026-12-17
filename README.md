@@ -15,6 +15,11 @@ Turn the globe, change the light, inspect the seafloor and compare ancient coast
 | [Continental drift / 大陆漂移](https://worldoforbcraft.github.io/#atlas=scotese) | Pick one of 109 PALEOMAP snapshots and inspect its source age. |
 | [Messinian / 地中海退缩](https://worldoforbcraft.github.io/#atlas=messinian) | Compare five model stages, then run a separate [drawdown experiment](https://worldoforbcraft.github.io/#atlas=mediterranean) on the modern seabed. |
 | [Paratethys / 副特提斯巨湖](https://worldoforbcraft.github.io/#atlas=paratethys) | Compare two georeferenced water extents and download their geometry with attribution. |
+| [Lake Agassiz / 阿加西冰湖](https://worldoforbcraft.github.io/#atlas=agassiz) | Follow 13 stages of ice retreat and the merging of Agassiz and Ojibway. |
+| [Bonneville / 博纳维尔湖](https://worldoforbcraft.github.io/#atlas=bonneville) | Compare the high shoreline with the modelled Provo stage and the 2016 Great Salt Lake. |
+| [Mega-Chad / 巨乍得湖](https://worldoforbcraft.github.io/#atlas=megachad) | Compare a connected northern basin with the southern remnant at three published water levels on modern relief. |
+| [Aral Sea / 咸海](https://worldoforbcraft.github.io/#atlas=aral) | Inspect annual permanent water in 2014 against 1989. Look for water returning in 2018. |
+| [Beringia / 白令陆桥](https://worldoforbcraft.github.io/#atlas=shelves&region=beringia&bp=20000) | Compare the shelf at 20,000 years BP with the modern coastline or explore one of 19 other regions. |
 
 Drag to turn, pinch or scroll to zoom, click to probe. Hold `Q` and tap, drag, flick or circle to experiment with forces. Right-drag always moves the camera. Share copies the view, including the selected location and date. Transient effects and permission to fetch external layers stay local. Save a PNG of the Earth or export a layered SVG or a GeoJSON shoreline from Deep time.
 

@@ -1,0 +1,168 @@
+{
+  "schema": "orbcraft.paleo.bonneville/1",
+  "id": "bonneville-lake-history",
+  "version": 1,
+  "nameEn": "Lake Bonneville: highstand, Provo stage and the Great Salt Lake today",
+  "nameZh": "博纳维尔湖：最高湖面、普罗沃阶段与今日大盐湖",
+  "planet": {
+    "id": "earth",
+    "radiusM": 6371008.8,
+    "coordinates": "body-fixed-east-north-degrees",
+    "frame": "present-day geographic coordinates (WGS 84 lon/lat); no plate rotation applied, horizontal displacement since 18 ka is negligible against the map precision; vertical rebound is handled as stated in each stage"
+  },
+  "view": {
+    "defaultStage": "bonneville-highstand",
+    "center": [
+      -112.943,
+      40.511
+    ],
+    "bounds": [
+      -114.5,
+      37.76,
+      -111.31,
+      42.7
+    ],
+    "note": "Centre is the centroid of the highstand outline; bounds are its bounding box plus 0.15 degrees."
+  },
+  "stages": [
+    {
+      "id": "bonneville-highstand",
+      "labelEn": "Lake Bonneville highstand (~18 ka)",
+      "labelZh": "博纳维尔湖 · 最高湖面（约 1.8 万年前）",
+      "levelM": 1551,
+      "ageMa": 0.018,
+      "levelNote": "Rebound-corrected still-water level of the highstand: 1551.1 m on the lake-level curve of Austermann et al. 2019 (Fig. 1B, after Oviatt 2015); the lowest measured shoreline features, at the basin margin, stand 1551-1553 m. The vertical datum of the curve is not stated (the shoreline data of the same release use NAVD 88). The polygon is NOT a contour at that level: the high shoreline stands at 1551-1626 m today (274 measured features) because the basin floor rebounded by up to about 75 m after the lake fell, so it traces the deformed shoreline as mapped by Chen & Maloof 2017.",
+      "ageNote": "About 18 ka, the age the source text (Austermann et al. 2019, citing Oviatt 2015) gives for the maximum extent; it is rounded to the nearest ka there. The Bonneville Flood through Red Rock Pass followed at about the same time and ended this stage.",
+      "kind": "observed-outline",
+      "source": "ugrc-bonneville",
+      "file": "stages/bonneville-highstand.geojson",
+      "areaKm2": 51493,
+      "sha256": "335eb92c05c7a210bb54d81654db46ef37bae6bf6786e9c2f89cc51bd3d71510"
+    },
+    {
+      "id": "provo-stage",
+      "labelEn": "Provo stage after the Bonneville Flood (~15 ka)",
+      "labelZh": "博纳维尔洪水后的普罗沃阶段（约 1.5 万年前）",
+      "levelM": 1452,
+      "ageMa": 0.015,
+      "levelNote": "Rebound-adjusted Provo level of the model's lake-level curve: 1451.6 m (rounded here to 1452), about 100 m below the highstand; the curve drops to about 1437 m right after the flood and then climbs to this plateau. Measured Provo shoreline features stand 1441-1502 m today. The extent is a model reconstruction: this level minus the palaeotopography of the Austermann et al. 2019 glacial-isostatic model (modern surface minus modelled rebound), not a modern contour. The level is uncertain by several metres (model-versus-field RMS about 5 m).",
+      "ageNote": "15 ka is the model time slice. The source places the Provo stage until about 15 ka (Oviatt 2015, as cited by Austermann et al. 2019); the curve holds the 1451.6 m plateau from 15.6 to 14.5 ka, so 15 ka is a representative time, not a dated shoreline.",
+      "kind": "model-reconstruction",
+      "source": "austermann-2019",
+      "file": "stages/provo-stage.geojson",
+      "areaKm2": 37882,
+      "sha256": "9c8857728ee53969452ed64930e3b1ac5bea5649e70370fc422e94db85693313",
+      "derivation": {
+        "modelTimeKa": 15.0,
+        "levelCurveM": 1451.58,
+        "grid": {
+          "cells": [
+            330,
+            300
+          ],
+          "cellDegrees": [
+            0.01672,
+            0.01672
+          ]
+        },
+        "shoreline": "marching squares on (level - palaeotopography), sub-cell, limited to the model lake mask grown by one cell",
+        "droppedParts": {
+          "count": 4,
+          "areaKm2": 8.77,
+          "rule": "components below 10 km2 (about 4 cells)"
+        },
+        "modelLakeVolumeKm3": 4893
+      }
+    },
+    {
+      "id": "great-salt-lake-2016",
+      "labelEn": "Great Salt Lake, autumn 2016 (modern reference)",
+      "labelZh": "大盐湖 · 2016 年秋（现代对照）",
+      "levelM": null,
+      "ageMa": 0,
+      "dateLabel": "2016",
+      "levelNote": "Two arms with different water surfaces at LiDAR acquisition: south arm 1278.66 m (4195.08 ft), north arm 1277.65 m (4191.77 ft), from the layer's elev_m attribute. UGRC states that the lake was at a historical low then. levelM is null because there is no single level.",
+      "ageNote": "Not a palaeo age: a dated modern reference. The shoreline comes from the Great Salt Lake LiDAR collected September-November 2016 (UGRC project page); ageMa 0 marks the present.",
+      "kind": "modern-reference",
+      "source": "ugrc-gsl-2016",
+      "file": "stages/great-salt-lake-2016.geojson",
+      "areaKm2": 2472,
+      "sha256": "00e5150a55a3512a92031b3e04d8af5e1c032528ff2b3b031f00ccf31e074e6c"
+    }
+  ],
+  "sourceUrl": "https://gis.utah.gov/products/sgid/water/historic-lake-bonneville/",
+  "credit": "Highstand outline: Utah Geospatial Resource Center (UGRC), \"Utah Historic Lake Bonneville\", derived from the classified shoreline polylines of C. Y. Chen and A. C. Maloof, \"Revisiting the deformed high shoreline of Lake Bonneville\", Quaternary Science Reviews 159, 169-189 (2017), CC BY 4.0. Provo extent: derived from J. Austermann, C. Y. Chen, H. C. P. Lau, A. C. Maloof and K. Latychev, \"Constraints on mantle viscosity and Laurentide ice sheet evolution from pluvial paleolake shorelines in the western United States\", Earth and Planetary Science Letters 532, 116006 (2020), datasets Zenodo 10.5281/zenodo.3576251, CC BY 4.0. Modern reference: UGRC, \"Utah Great Salt Lake Water Level 2016\" (2016 LiDAR project), CC BY 4.0. Simplification, contouring and packaging by Orbcraft (tools/paleo/bonneville).",
+  "license": {
+    "geometry": "CC-BY-4.0",
+    "geometryUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "geometryNote": "All three stage files are adaptations of CC BY 4.0 data. Changes: highstand simplified with Douglas-Peucker at 10 m and rewound to RFC 7946; Provo traced from model fields at sub-cell resolution; Great Salt Lake simplified at 5 m. Attribute UGRC, Chen & Maloof, and Austermann et al. UGRC supplies its data 'as is' with no warranty (its licence text is kept in the item metadata).",
+    "notShipped": "No third-party file is redistributed. The Adams & Bills (2016) polygons on the Utah DNR ArcGIS Online (licence text 'cite authors', chapter copyrighted by Elsevier) were used only as a local cross-check by verify.py."
+  },
+  "sources": [
+    {
+      "id": "ugrc-bonneville",
+      "name": "UGRC Utah Historic Lake Bonneville",
+      "url": "https://gis.utah.gov/products/sgid/water/historic-lake-bonneville/",
+      "service": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/HistoricLakeBonneville/FeatureServer/0",
+      "locator": "ArcGIS item fb95503ddf904428af3f308eca0eff6e, layer 0, one polygon (OBJECTID 1) with 330 rings (329 holes) and 1,215,582 vertices; queried with where=1=1, outSR=4326, f=geojson on 2026-12-17. Method reference: doi:10.1016/j.quascirev.2016.12.019.",
+      "license": "CC BY 4.0 (item licence text); UGRC data disclaimer: as is, no warranty",
+      "accuracy": "No horizontal accuracy is stated. The polygon follows the dGPS-surveyed, classified shoreline polylines of Chen & Maloof (2017); the raw ring spacing is about 7 m. The source exterior ring and one hole self-touch at a vertex, which the simplified file no longer has.",
+      "use": "bonneville-highstand"
+    },
+    {
+      "id": "austermann-2019",
+      "name": "Austermann et al. 2019 datasets (glacial-isostatic model of Lake Bonneville)",
+      "url": "https://doi.org/10.5281/zenodo.3576251",
+      "paper": "https://doi.org/10.1016/j.epsl.2019.116006",
+      "locator": "Zenodo record 3576251 v1.0: LakeBonneville_NAICE_l20.ump02p25.lmp5VM5.mat (variables lake_level, time_lake, LATT, LONT, topo_lake, RSL_lake, lake, lake_volume; time slice 15.0 ka, index 155) and Bonneville_Provo_Sehoo_shoreline_feature_elev_Austermann2019_EPSL.xlsx (shoreline elevations); ages quoted from the paper's introduction and Fig. 1.",
+      "license": "CC BY 4.0 (Zenodo record metadata)",
+      "accuracy": "Best-fit model of the paper (NAICE ice model, 20 km elastic lithosphere, stated viscosity profile). Grid 0.0167 deg (about 1.9 km north-south by 1.4 km east-west). Modelled rebound reproduces 274 Bonneville and 112 Provo measured shoreline elevations with RMS 3.8 m and 5.1 m (verify.py).",
+      "use": "provo-stage; levels; verification"
+    },
+    {
+      "id": "ugrc-gsl-2016",
+      "name": "UGRC Utah Great Salt Lake Water Level 2016",
+      "url": "https://gis.utah.gov/products/sgid/water/great-salt-lake/",
+      "service": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/GSLWaterLevel2016/FeatureServer/0",
+      "locator": "ArcGIS item 015723bdb92447f788471450c8fcab16, layer 0, two polygons (South, North), queried on 2026-12-17; derived from the lake-pond breaklines of the 2016 Great Salt Lake & Utah Lake LiDAR project (collected September-November 2016).",
+      "license": "CC BY 4.0 (item licence text); UGRC data disclaimer: as is, no warranty",
+      "accuracy": "LiDAR QL1/QL2 with 10 cm vertical RMSE (project page); horizontal shoreline accuracy not stated.",
+      "use": "great-salt-lake-2016"
+    },
+    {
+      "id": "oviatt-2015",
+      "name": "Oviatt 2015, Chronology of Lake Bonneville",
+      "url": "https://doi.org/10.1016/j.quascirev.2014.12.016",
+      "locator": "Quaternary Science Reviews 110, 166-171. Cited through Austermann et al. 2019 for the ~18 ka highstand, the ~15 ka end of the Provo stage and the lake-level curve; not downloaded or redistributed.",
+      "license": "Publisher copyright; no text or data reproduced",
+      "accuracy": "Radiocarbon-based chronology; ages rounded to ka in the citing paper.",
+      "use": "ageMa notes"
+    }
+  ],
+  "isostasy": {
+    "statement": "After the lake fell, the basin floor rebounded unevenly (largest under the deepest water). Shoreline features of the same lake level therefore stand at different heights today. Highstand features span 1551-1626 m and Provo features 1441-1502 m; only 7 % of the Bonneville and 13 % of the Provo features lie within 5 m of a single constant elevation. No stage was made by contouring a modern elevation model.",
+    "highstand": "traced along the deformed shoreline (observation); no rebound model needed for its outline",
+    "provo": "palaeotopography = modern surface minus modelled rebound (model variable RSL_lake) at 15 ka"
+  },
+  "verification": "verification.json",
+  "tools": "tools/paleo/bonneville/ (fetch.py, extract.py, index.py, verify.py)",
+  "candidatesNotUsed": [
+    {
+      "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/ArcGIS/rest/services/Provo_Level_Lake_Bonneville/FeatureServer",
+      "reason": "Adams & Bills (2016) rebound-corrected Provo polygon on Utah DNR ArcGIS Online. Its licence text only says 'cite authors', with the chapter copyrighted by Elsevier, and it is a re-post of the authors' data, so redistribution rights are not clear. Used only as a local cross-check, not shipped."
+    },
+    {
+      "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/ArcGIS/rest/services/Bonneville_Level_Lake_Bonneville/FeatureServer",
+      "reason": "Same source and licence status for the highstand level; cross-check only."
+    }
+  ],
+  "limitations": [
+    "Only the highstand outline is an observation (surveyed shoreline polylines). The Provo extent is a glacial-isostatic model reconstruction on a 1.4-1.9 km grid and is not a mapped shoreline; its coastline is blocky at that scale and small islands, bays and fjords narrower than about 2 km are not resolved.",
+    "The Provo level (1451.6 m) is a model-curve value, uncertain by several metres (model-versus-field RMS about 5 m); on gently sloping margins a few metres of level move the shoreline by kilometres. The lowest Provo features, at the northern and eastern margins, stand 1441-1448 m, a few metres below the curve plateau.",
+    "Ages are rounded in the source: about 18 ka for the highstand and about 15 ka for Provo; 15 ka is a representative time inside a plateau that spans roughly 15.6-14.5 ka. Intermediate stages (the 22-19 ka transgression, the Bonneville Flood trough near 1437 m at 17.9 ka, the post-Provo regression) are not mapped.",
+    "The 2016 Great Salt Lake polygon is a dated modern reference at a historic low (south arm 1278.7 m). It is not a palaeo stage, and the lake has changed level since; it excludes small ponds outside the two main arms.",
+    "Highstand: the vertices were simplified from 1,215,582 to 83,279 (Douglas-Peucker, 10 m tolerance, topology preserving; the farthest source vertex is 11.9 m from the published outline including coordinate rounding), changing area by 0.006 %. The raw polygon is kept in .local only.",
+    "The highstand water extent is the area enclosed by the shoreline, including islands as holes; it does not show depth, tributary lakes outside the basin or the Snake River outflow channel.",
+    "Heights are metres above the datum of the source (NAVD 88 for the measured shoreline data); the lake-level curve's datum is not stated. Coordinates are WGS 84 as served; no horizontal rebound or tectonic displacement is restored."
+  ]
+}

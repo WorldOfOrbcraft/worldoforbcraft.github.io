@@ -294,12 +294,12 @@ function start(){
   function stopCast(){
     keyHeld=false;arm(false)
   }
-  async function openAtlas(series:AtlasMode='scotese'){
+  async function openAtlas(series:AtlasMode='scotese',region?:string,yearsBP?:number){
     if(modal)return
     setPanel();stopCast();nav.stop();modal=true
     try{
       const {openPaleoExplorer}=await import('@dajiaohuang/orbcraft/paleo/explorer')
-      await openPaleoExplorer({baseUrl:'./packs/paleo/',series,lang:state.lang,signal,
+      await openPaleoExplorer({baseUrl:'./packs/paleo/',series,region,yearsBP,lang:state.lang,signal,
         worker:()=>new Worker('./app/atlas-worker.js',{type:'module'})})
     }catch(error){toast(t('无法打开古地球图集','Could not open ancient Earth')+' · '+String(error))}
     finally{modal=false;last=0;change();el('ancient').focus({preventScroll:true})}
@@ -450,8 +450,11 @@ function start(){
   }).catch(()=>{
     if(!signal.aborted)toast(t('快速地形预览不可用，继续读取分区数据','Relief preview unavailable. Loading the regional grid.'))
   })
-  const deep=new URLSearchParams(location.hash.slice(1)).get('atlas')
-  if(deep&&['scotese','paleomist','messinian','paratethys','mediterranean'].includes(deep))void openAtlas(deep as AtlasMode)
+  const link=new URLSearchParams(location.hash.slice(1))
+  const deep=link.get('atlas'),year=link.get('bp')
+  if(deep&&['scotese','paleomist','messinian','paratethys','agassiz','megachad','bonneville','aral','mediterranean','shelves'].includes(deep)){
+    void openAtlas(deep as AtlasMode,link.get('region')||undefined,year&&/^\d{1,9}$/.test(year)?Number(year):undefined)
+  }
 }
 try{start()}catch(error){
   const node=el('loading')

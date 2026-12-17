@@ -1,0 +1,427 @@
+{
+  "id": "agassiz-ojibway-deglacial",
+  "version": 1,
+  "nameEn": "Glacial Lake Agassiz and Lake Ojibway",
+  "nameZh": "阿加西冰湖与奥吉布韦冰湖",
+  "planet": {
+    "id": "earth",
+    "radiusM": 6371008.8,
+    "coordinates": "body-fixed-east-north-degrees",
+    "frame": "present-day geographic coordinates (source datum NAD27, not shifted; <0.1 km here); no isostatic or tectonic horizontal restoration"
+  },
+  "defaultStage": "c14-7-8ka",
+  "timeline": [
+    "c14-12-0ka",
+    "c14-11-5ka",
+    "c14-11-0ka",
+    "c14-10-5ka",
+    "c14-10-25ka",
+    "c14-10-0ka",
+    "c14-9-6ka",
+    "c14-9-5ka",
+    "c14-9-0ka",
+    "c14-8-5ka",
+    "c14-8-0ka",
+    "c14-7-8ka",
+    "c14-7-7ka"
+  ],
+  "bbox": [
+    -109.416,
+    45.892,
+    -73.891,
+    59.835
+  ],
+  "focus": {
+    "longitude": -95.54,
+    "latitude": 53.91,
+    "note": "an interior point of the default stage; its bbox centre may lie on dry land"
+  },
+  "stages": [
+    {
+      "id": "c14-7-8ka",
+      "labelEn": "Lake Agassiz–Ojibway · 8.6 cal ka BP",
+      "labelZh": "阿加西—奥吉布韦湖 · 距今 8.6 千年",
+      "levelM": null,
+      "ageMa": 0.0086,
+      "ageRangeBP": [
+        8600,
+        8600
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 7.8 14C ka BP; calendar age printed on the OF 1574 sheet: 8.6 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-7-8ka.geojson",
+      "sha256": "3e33cc7f80ac60d92eee1f981187d89da7992037f8eb1bef2c3b68f576513264",
+      "areaKm2": 669175,
+      "sourceSlice": "ice78k.shp"
+    },
+    {
+      "id": "c14-12-0ka",
+      "labelEn": "Lake Agassiz · 14.1 cal ka BP",
+      "labelZh": "阿加西湖 · 距今 14.1 千年",
+      "levelM": null,
+      "ageMa": 0.0141,
+      "ageRangeBP": [
+        14100,
+        14100
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 12 14C ka BP; calendar age printed on the OF 1574 sheet: 14.1 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-12-0ka.geojson",
+      "sha256": "bb44eb5ceca1d4e5992e3b9bf32930ce8ae0ba4cff9337a7be100a12eba403bb",
+      "areaKm2": 55403,
+      "sourceSlice": "ice12k.shp"
+    },
+    {
+      "id": "c14-11-5ka",
+      "labelEn": "Lake Agassiz · 13.45 cal ka BP",
+      "labelZh": "阿加西湖 · 距今 13.45 千年",
+      "levelM": null,
+      "ageMa": 0.01345,
+      "ageRangeBP": [
+        13450,
+        13450
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 11.5 14C ka BP; calendar age printed on the OF 1574 sheet: 13.45 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-11-5ka.geojson",
+      "sha256": "12b03f7b3ee3b6b8034049ac73abce44730bc9f4f90aaafbb4c8bb5f4a946108",
+      "areaKm2": 56154,
+      "sourceSlice": "ice115k.shp"
+    },
+    {
+      "id": "c14-11-0ka",
+      "labelEn": "Lake Agassiz · 13 cal ka BP",
+      "labelZh": "阿加西湖 · 距今 13 千年",
+      "levelM": null,
+      "ageMa": 0.013,
+      "ageRangeBP": [
+        13000,
+        13000
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 11 14C ka BP; calendar age printed on the OF 1574 sheet: 13 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-11-0ka.geojson",
+      "sha256": "0dacb40f4580e4415c1c2275618801f269e49f4e420cecac0bd124386024108b",
+      "areaKm2": 124356,
+      "sourceSlice": "ice11k.shp"
+    },
+    {
+      "id": "c14-10-5ka",
+      "labelEn": "Lake Agassiz · 12.65–12.75 cal ka BP",
+      "labelZh": "阿加西湖 · 距今 12.65–12.75 千年",
+      "levelM": null,
+      "ageMa": null,
+      "ageRangeBP": [
+        12650,
+        12750
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 10.5 14C ka BP; calendar age printed on the OF 1574 sheet: 12.65–12.75 cal ka BP (a range, so ageMa is null). Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-10-5ka.geojson",
+      "sha256": "24c47b503a3d50f3183595dbbb7976a4ff5fee5b27d4fc703f92d05b8396fa0d",
+      "areaKm2": 253206,
+      "sourceSlice": "ice105k.shp"
+    },
+    {
+      "id": "c14-10-25ka",
+      "labelEn": "Lake Agassiz · 11.95–12.05 cal ka BP",
+      "labelZh": "阿加西湖 · 距今 11.95–12.05 千年",
+      "levelM": null,
+      "ageMa": null,
+      "ageRangeBP": [
+        11950,
+        12050
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 10.25 14C ka BP; calendar age printed on the OF 1574 sheet: 11.95–12.05 cal ka BP (a range, so ageMa is null). Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-10-25ka.geojson",
+      "sha256": "1730e3189b871a333465f5a054671c742fa8b5ba6667e01880a13c8334579fb9",
+      "areaKm2": 277653,
+      "sourceSlice": "ice1025k.shp"
+    },
+    {
+      "id": "c14-10-0ka",
+      "labelEn": "Lake Agassiz · 11.35–11.55 cal ka BP",
+      "labelZh": "阿加西湖 · 距今 11.35–11.55 千年",
+      "levelM": null,
+      "ageMa": null,
+      "ageRangeBP": [
+        11350,
+        11550
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 10 14C ka BP; calendar age printed on the OF 1574 sheet: 11.35–11.55 cal ka BP (a range, so ageMa is null). Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-10-0ka.geojson",
+      "sha256": "54043bf7e568c4b2c170389dd26aa28764919138f07edb712923e201eb5a9970",
+      "areaKm2": 382563,
+      "sourceSlice": "ice10k.shp"
+    },
+    {
+      "id": "c14-9-6ka",
+      "labelEn": "Lake Agassiz · 10.95–11.05 cal ka BP",
+      "labelZh": "阿加西湖 · 距今 10.95–11.05 千年",
+      "levelM": null,
+      "ageMa": null,
+      "ageRangeBP": [
+        10950,
+        11050
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 9.6 14C ka BP; calendar age printed on the OF 1574 sheet: 10.95–11.05 cal ka BP (a range, so ageMa is null). Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-9-6ka.geojson",
+      "sha256": "f256b3c2a4be347d0afc8e2b0d86d6f496d9befd2473ecb9f56165a44db53f06",
+      "areaKm2": 425606,
+      "sourceSlice": "ice96k.shp"
+    },
+    {
+      "id": "c14-9-5ka",
+      "labelEn": "Lake Agassiz + Barlow–Ojibway · 10.7–10.75 cal ka BP",
+      "labelZh": "阿加西湖＋巴洛—奥吉布韦湖 · 距今 10.7–10.75 千年",
+      "levelM": null,
+      "ageMa": null,
+      "ageRangeBP": [
+        10700,
+        10750
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 9.5 14C ka BP; calendar age printed on the OF 1574 sheet: 10.7–10.75 cal ka BP (a range, so ageMa is null). Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-9-5ka.geojson",
+      "sha256": "874e9404bad6b535c80822f5f34119648139a53c502ab4cff016c4d82067411a",
+      "areaKm2": {
+        "agassiz": 436459,
+        "barlowOjibway": 9968,
+        "total": 446427
+      },
+      "sourceSlice": "ice95k.shp"
+    },
+    {
+      "id": "c14-9-0ka",
+      "labelEn": "Lake Agassiz + Barlow–Ojibway · 10.2 cal ka BP",
+      "labelZh": "阿加西湖＋巴洛—奥吉布韦湖 · 距今 10.2 千年",
+      "levelM": null,
+      "ageMa": 0.0102,
+      "ageRangeBP": [
+        10200,
+        10200
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 9 14C ka BP; calendar age printed on the OF 1574 sheet: 10.2 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-9-0ka.geojson",
+      "sha256": "240cf37846df7ec54d8980da2aff619867de2083380c329f3d8a03aaf2a32fd4",
+      "areaKm2": {
+        "agassiz": 251785,
+        "barlowOjibway": 9478,
+        "total": 261263
+      },
+      "sourceSlice": "ice9k.shp"
+    },
+    {
+      "id": "c14-8-5ka",
+      "labelEn": "Lake Agassiz + Barlow–Ojibway · 9.5 cal ka BP",
+      "labelZh": "阿加西湖＋巴洛—奥吉布韦湖 · 距今 9.5 千年",
+      "levelM": null,
+      "ageMa": 0.0095,
+      "ageRangeBP": [
+        9500,
+        9500
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 8.5 14C ka BP; calendar age printed on the OF 1574 sheet: 9.5 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-8-5ka.geojson",
+      "sha256": "1b89d57bd1be5c882cd990fb5c9bebe7896f380158e16f98dfff34661f05c83b",
+      "areaKm2": {
+        "agassiz": 235588,
+        "barlowOjibway": 114158,
+        "total": 349746
+      },
+      "sourceSlice": "ice85k.shp"
+    },
+    {
+      "id": "c14-8-0ka",
+      "labelEn": "Lake Agassiz–Ojibway · 8.98 cal ka BP",
+      "labelZh": "阿加西—奥吉布韦湖 · 距今 8.98 千年",
+      "levelM": null,
+      "ageMa": 0.00898,
+      "ageRangeBP": [
+        8980,
+        8980
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 8 14C ka BP; calendar age printed on the OF 1574 sheet: 8.98 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-8-0ka.geojson",
+      "sha256": "558ea41ac80d6c76dcc02c8437b88d86575fb5a533a06e56eaf05f598b8cb4de",
+      "areaKm2": 529717,
+      "sourceSlice": "ice8k.shp"
+    },
+    {
+      "id": "c14-7-7ka",
+      "labelEn": "Lake Agassiz–Ojibway · 8.45 cal ka BP",
+      "labelZh": "阿加西—奥吉布韦湖 · 距今 8.45 千年",
+      "levelM": null,
+      "ageMa": 0.00845,
+      "ageRangeBP": [
+        8450,
+        8450
+      ],
+      "levelNote": "No single level: the source maps extent, not elevation, and the Agassiz water plane was tilted by differential isostatic rebound (strandlines rise north-eastward).",
+      "ageNote": "Time slice 7.7 14C ka BP; calendar age printed on the OF 1574 sheet: 8.45 cal ka BP. Conversion is the 2003 one; post-2003 calibrations and chronologies differ.",
+      "file": "stages/c14-7-7ka.geojson",
+      "sha256": "37925ab8e80dd5812097f84aaa4a88249e7cf00e602cf9a9864ff2145533a0d4",
+      "areaKm2": 635726,
+      "sourceSlice": "ice77k.shp"
+    }
+  ],
+  "sourceUrl": "https://ostrnrcan-dostrncan.canada.ca/handle/1845/187029",
+  "doi": "10.4095/214399",
+  "credit": "Derived from Dyke, A. S., Moore, A. & Robertson, L. 2003. Deglaciation of North America. Geological Survey of Canada, Open File 1574 (doi:10.4095/214399), shapefiles data/shp/icexxk.shp, polygons with SYMB = 'LAKE'. Contains information licensed under the Open Government Licence – Canada. Changes by Orbcraft: LAKE polygons dissolved into connected water bodies, Lake Agassiz and Barlow–Ojibway bodies selected by seed points, reprojected from Lambert conformal conic (Clarke 1866 / NAD27) to geographic degrees; no vertex removed or drawn.",
+  "license": "OGL-Canada-2.0",
+  "licenseUrl": "https://open.canada.ca/en/open-government-licence-canada",
+  "licenseNote": "The NRCan Open Science and Technology Repository record (handle 1845/187029, field dc.rights.license, read 2026-12-17) states the Open Government Licence – Canada, which permits copying, adaptation and redistribution with attribution. The archive also contains the original 2003 CD-ROM licence.txt (single-computer, no-redistribution terms); this derived product uses the current item-specific grant from NRCan. The NRCan ORIGINAL bundle links this exact ZIP (d2cb4ec4-5fd9-4c2e-aa49-457d066081b9) to item f14cbb1e-1a72-4fb9-ae32-4f72c3d8fa98. We do not redistribute the original archive or claim the older licence was revoked.",
+  "attribution": "Contains information licensed under the Open Government Licence – Canada. Source: Dyke, Moore & Robertson 2003, GSC Open File 1574.",
+  "dem": null,
+  "demNote": "No DEM is used or shipped. Extents are the source's mapped lake polygons for each time slice, constrained by dated shorelines and ice margins; no present-day elevation model was flooded and no isostatic surface was reconstructed by Orbcraft.",
+  "sourceScale": "Compiled on 1:7.5 million Atlas of Canada base maps; a 0.3 mm line is about 2 km on the ground.",
+  "projection": "Source: Lambert conformal conic, standard parallels 49° N and 77° N, central meridian 95° W, latitude of origin 49° N, Clarke 1866, NAD27, no false easting/northing (from the .prj and metadata1574.htm). Converted with the exact ellipsoidal inverse; the NAD27→WGS84 datum shift (well under 0.1 km here) is not applied.",
+  "candidatesNotUsed": [
+    {
+      "url": "https://doi.org/10.1016/j.quascirev.2020.106223",
+      "reason": "Dalton et al. 2020 update the ice-margin isochrones of the same map series. They do not replace the OF 1574 lake polygons used here, so they are cited only as a newer ice-margin chronology."
+    },
+    {
+      "url": "https://doi.org/10.1006/qres.2000.2157",
+      "reason": "Leverington, Mann & Teller (2000; 2002, doi:10.1006/qres.2001.2311) modelled Agassiz bathymetry and volume per stage in GIS from palaeotopography, but no openly licensed vector or grid release was found and their figures are journal copyright."
+    }
+  ],
+  "fallbackNote": "The Baltic Ice Lake fallback was not used: an openly licensed, dated, multi-slice vector source exists for Agassiz and Ojibway.",
+  "limitations": [
+    "Each stage is one synchronous time slice drawn by the source authors, not an envelope of maximum strandlines. Stages were not combined across slices.",
+    "Lake levels are not given. The source maps extent, not elevation, and the Agassiz water plane was tilted by differential glacio-isostatic rebound, so levelM is null for every stage. No DEM was used and no present-day elevations were flooded.",
+    "Ages are the source's: 14C time slices with the calendar equivalents printed on the 2003 sheets. Where the sheet prints a calendar range, ageMa is null and the range is in ageNote and the label. Later work has revised the chronology, including the timing of the final drainage. The source places it between the 7.7 and 7.6 14C ka slices (8.45–8.4 cal ka BP), and several later studies put it nearer 8.2 cal ka BP.",
+    "The polygons are a continental compilation on a 1:7.5 million base. Boundary precision is a few kilometres at best, and small islands and narrow channels are generalised as in the source.",
+    "Lake bodies were selected automatically: Agassiz is the connected LAKE body that contains a Red River–Lake Winnipeg–Hudson Bay Lowland seed point and exceeds 50,000 km². Where the source draws adjacent proglacial water as part of the same connected body, it is kept and not split by hand.",
+    "Barlow–Ojibway is shown only where it is a separate body larger than 5,000 km² in the Abitibi–Timiskaming–James Bay box (9.5, 9.0 and 8.5 14C ka). The about 3,000 km² Lake Barlow at 9.6 14C ka is below that threshold and omitted. From 8.0 14C ka the source draws one confluent Agassiz–Ojibway body.",
+    "Water over the present Hudson Bay and James Bay lowlands is the ice-dammed lake on isostatically depressed ground as drawn by the source. It is not an error, and a modern coastline is not a valid check there.",
+    "Positions are present-day NAD27 geographic coordinates. Ice-margin positions come from the same 2003 series; Dalton et al. (2020) later revised the margins and are not used here.",
+    "Areas are spherical (R = 6,371,008.8 m) and differ from the planar Lambert areas stored in the source attribute table by the projection scale factor (about 1–3 %)."
+  ],
+  "sourceArchive": {
+    "file": "of_1574.zip",
+    "url": "https://ostr-backend-prod.azure.cloud.nrcan-rncan.gc.ca/server/api/core/bitstreams/d2cb4ec4-5fd9-4c2e-aa49-457d066081b9/content",
+    "bytes": 124697722,
+    "sha256": "b5ee00dadd0f4e6965cef254315464218b45ba61271c6b52c0be7d56ce41d414",
+    "layers": "data/shp/icexxk.shp, attribute SYMB = 'LAKE'",
+    "shapefileSha256": {
+      "ice12k.shp": "69942db9c8509f3be4fa45a2ca3ed76f0d94fcbbd5a158534b8527dfa2119ecf",
+      "ice12k.shx": "bf9379937f3c1f144e4387a5203e41b43a44d1d9245a38535b7e348ec33367e1",
+      "ice12k.dbf": "e8bce4a264ca821aba4cae98c86957ccac57ce86269583d63a0937a34b6222a1",
+      "ice12k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice115k.shp": "14cc7ce2c419c4aad18c5138ccad5e7c942fdff38184e7901870b8290fcb4b1a",
+      "ice115k.shx": "823c9c8e98ad76f3514418e67822a905c6e33ed2b4d2765f4eb353d30abc844c",
+      "ice115k.dbf": "7dee15a93a03a676cb69bad4f396d41cd4d5b26ca515b3a70545b0a3ac803c0f",
+      "ice115k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice11k.shp": "7314d8707f75082e98a200ae83f8f2f9857a5f2feb477da06fff1acfc05f8721",
+      "ice11k.shx": "d289a88322f9ca747ff4faf49236b71e04d7f03baf43d505250e8ae4b0915b42",
+      "ice11k.dbf": "b2b8f4eb0a38e48efc77e7eda9bac2511d5c1197b39caf537779df07cacf5cb3",
+      "ice11k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice105k.shp": "61d66a70cc9a0294f46c9fbe6484eeefaa9f5efc5d1ac70d3eba890dd27037c5",
+      "ice105k.shx": "ea65a84b74200ea056c4f53c05d12ad7b40aca975cdd1e02e3a09dbf1c647453",
+      "ice105k.dbf": "4c48c35d953cd98c0dfb82c1468309d19a192839db0ae911c04c16b21ce8ecc5",
+      "ice105k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice1025k.shp": "122472c331f74ab6714b5d1e134c8236fdb0a9935c2d98defd7e40108b0a7057",
+      "ice1025k.shx": "382b878633ad4369fdcfa5dc1a7395c5cf50c9734daefef7792827fac9e614b4",
+      "ice1025k.dbf": "70d9855234279bb90ad4a746953516efb7f85d21ee5029a46ecea937d48eed27",
+      "ice1025k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice10k.shp": "66e65e1057bb23c798d9922e0fd35f7262a40ab4a37f8bf1c6c39e24f75ace9e",
+      "ice10k.shx": "2685e21d13e5ec6335ec76784e5c464b385ad43d9004accb7aefb496aed4cd60",
+      "ice10k.dbf": "288cd7e8b0d94731d984fb533ee59b0a8949a67243976651dd1a9a7824651f2b",
+      "ice10k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice96k.shp": "82fb8367666858fd01eeb0c4cf70884f27da4b3ecf4d365ea45b46678f2507fb",
+      "ice96k.shx": "f58bd7bf919ff007daee1852b44645bb0ce5cb9310a625bd5290db2de37c7d72",
+      "ice96k.dbf": "0a3ab97f320f3beb45d17c079cbfdd43663f73434e5deb2dacfa9318e6c47a24",
+      "ice96k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice95k.shp": "d256f5926b34c65f5ceee985fb097c341cb610d5d2c029c6b089a6b0dac62ca1",
+      "ice95k.shx": "288514bc461e03146f359b0ec177a17f99395d433e1cd493265b695572cf527d",
+      "ice95k.dbf": "90b15c1add6316a88290e3310698987735b8880c18bd05f0f16d62bc221e692b",
+      "ice95k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice9k.shp": "5eb9bc412a0322f05ef1fc911e7173a0f10abd63e93eaf0a88a7e0c41f7f3c34",
+      "ice9k.shx": "6e79a1fcd934bd532c6326216e7fa86c3a8967ae384315eb9d60ea0c4839550c",
+      "ice9k.dbf": "8fbf94cfa3deb176ffa733daeb77c3b9b13fe34c019799fd7a30f78e777312a1",
+      "ice9k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice85k.shp": "6b68931ed5323d6b085a8d145954a4b1789908d3c9b6e4c2924e8500ddae3070",
+      "ice85k.shx": "a973d7ddb4afab67cfa4bdf098f0236041b71e51c07e2504423578e64c75c50e",
+      "ice85k.dbf": "e774e03cd4a01782f1c8de35df6ab63fb9175e435ba31f5e6de94d9886dcadd1",
+      "ice85k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice8k.shp": "fc4fc2f042922c4c4825c5c9b65a229f97d292e86e2db3537e5cc707fed3095d",
+      "ice8k.shx": "5540946b9030997257fcfb39be052602d7cb11e8f0539f32259afec1095d5804",
+      "ice8k.dbf": "f4eaa8fa4f0225346aaacab59c2bd8cfbbb1c84c812738d6c4b5bf6c9ba777fd",
+      "ice8k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice78k.shp": "f0f966d4e7b92bf42171b74831e2c437ab8ef37cbf5f096c48d38e74762474b0",
+      "ice78k.shx": "703b9532edd576d4efb1ff1c0f4eb9d4a9a350692258f119ce36e3a98558854b",
+      "ice78k.dbf": "4240d6f1124be7e73ac38a56095083643062b2f4880c0c8272612dcb45449ce2",
+      "ice78k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc",
+      "ice77k.shp": "3687c91d297b5a2f4a2661bcc60086a9095a4fc8e81e06847ce75540bf519595",
+      "ice77k.shx": "a1c463b8d54ca1138bddcad28d2cb50ab82298e79c5ff5a02c15e4bf8019b4f8",
+      "ice77k.dbf": "eef00abfef173a21af58aae24b46221c5e8b4ba4db4ba6c35c4f49178636de39",
+      "ice77k.prj": "dfdc6fe313d5064ae2e14b91c3aa886085802e27e82562988de9f8e181959bbc"
+    }
+  },
+  "selection": {
+    "agassizSeedsLonLat": [
+      [
+        -96.8,
+        47.5
+      ],
+      [
+        -96.5,
+        48.5
+      ],
+      [
+        -97.0,
+        49.0
+      ],
+      [
+        -97.0,
+        50.5
+      ],
+      [
+        -97.5,
+        52.0
+      ],
+      [
+        -98.0,
+        53.0
+      ],
+      [
+        -96.0,
+        54.5
+      ],
+      [
+        -93.5,
+        52.0
+      ],
+      [
+        -92.0,
+        50.5
+      ],
+      [
+        -90.0,
+        52.5
+      ]
+    ],
+    "agassizMinKm2": 50000,
+    "ojibwayBoxLonLat": [
+      -82.0,
+      46.8,
+      -72.0,
+      52.0
+    ],
+    "ojibwayMinKm2": 5000,
+    "slicesWithoutAgassiz": [
+      "ice76k",
+      "ice72k",
+      "ice7k"
+    ]
+  },
+  "verification": "verification.json",
+  "tools": "tools/paleo/agassiz/ (fetch.py, extract.py, verify.py; common.py, meta.json)"
+}

@@ -1,0 +1,353 @@
+{
+  "checks": [
+    {
+      "check": "stage ids are unique and there are at least two stages",
+      "ok": true,
+      "detail": [
+        "bonneville-highstand",
+        "provo-stage",
+        "great-salt-lake-2016"
+      ]
+    },
+    {
+      "check": "first stage is the maximum extent",
+      "ok": true,
+      "detail": [
+        51493,
+        37882,
+        2472
+      ]
+    },
+    {
+      "check": "WaterStage fields have the expected types (levelM/ageMa number or null, notes present)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "index carries credit, sourceUrl, license and limitations",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "every source has url, locator, license and accuracy",
+      "ok": true,
+      "detail": [
+        "ugrc-bonneville",
+        "austermann-2019",
+        "ugrc-gsl-2016",
+        "oviatt-2015"
+      ]
+    },
+    {
+      "check": "bonneville-highstand: file < 4 MiB",
+      "ok": true,
+      "detail": "1814226 bytes"
+    },
+    {
+      "check": "bonneville-highstand: sha256 is the hash of the published file",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "bonneville-highstand: RFC 7946 FeatureCollection of Polygon/MultiPolygon",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "bonneville-highstand: rings closed, exterior counter-clockwise, holes clockwise, within range",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "bonneville-highstand: geometry valid (no self-intersection)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "bonneville-highstand: areaKm2 equals the spherical area of the file (R = 6371008.8 m)",
+      "ok": true,
+      "detail": "51493.5 vs 51493"
+    },
+    {
+      "check": "provo-stage: file < 4 MiB",
+      "ok": true,
+      "detail": "55958 bytes"
+    },
+    {
+      "check": "provo-stage: sha256 is the hash of the published file",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "provo-stage: RFC 7946 FeatureCollection of Polygon/MultiPolygon",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "provo-stage: rings closed, exterior counter-clockwise, holes clockwise, within range",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "provo-stage: geometry valid (no self-intersection)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "provo-stage: areaKm2 equals the spherical area of the file (R = 6371008.8 m)",
+      "ok": true,
+      "detail": "37881.5 vs 37882"
+    },
+    {
+      "check": "great-salt-lake-2016: file < 4 MiB",
+      "ok": true,
+      "detail": "312347 bytes"
+    },
+    {
+      "check": "great-salt-lake-2016: sha256 is the hash of the published file",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "great-salt-lake-2016: RFC 7946 FeatureCollection of Polygon/MultiPolygon",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "great-salt-lake-2016: rings closed, exterior counter-clockwise, holes clockwise, within range",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "great-salt-lake-2016: geometry valid (no self-intersection)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "great-salt-lake-2016: areaKm2 equals the spherical area of the file (R = 6371008.8 m)",
+      "ok": true,
+      "detail": "2472.4 vs 2472"
+    },
+    {
+      "check": "raw inputs match their SHA-256 receipts",
+      "ok": true,
+      "detail": "13 files"
+    },
+    {
+      "check": "model file matches the md5 published by Zenodo",
+      "ok": true,
+      "detail": "7c1651d86c0641849cc887898feb8081"
+    },
+    {
+      "check": "UGRC items state CC BY 4.0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "Zenodo record states cc-by-4.0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "UGRC credits Chen & Maloof for the highstand polygon",
+      "ok": true,
+      "detail": "Christine Y. Chen, Adam C. Maloof"
+    },
+    {
+      "check": "highstand keeps every hole of the source",
+      "ok": true,
+      "detail": "329 holes"
+    },
+    {
+      "check": "no source vertex is farther than ~1.25 x the 10 m simplification tolerance from the published outline",
+      "ok": true,
+      "detail": "max 11.94 m (target tolerance 10.0 m; includes 1 m coordinate rounding)"
+    },
+    {
+      "check": "highstand area differs from the source by < 0.05 %",
+      "ok": true,
+      "detail": "51493.5 vs 51490.2 km2"
+    },
+    {
+      "check": "highstand IoU with the source polygon > 0.999",
+      "ok": true,
+      "detail": "0.99960"
+    },
+    {
+      "check": "Great Salt Lake keeps both arms with their LiDAR-date water elevations",
+      "ok": true,
+      "detail": [
+        [
+          "South",
+          1278.66
+        ],
+        [
+          "North",
+          1277.65
+        ]
+      ]
+    },
+    {
+      "check": "Great Salt Lake areas differ from the source by < 0.2 %",
+      "ok": true,
+      "detail": "0.002 %"
+    },
+    {
+      "check": "highstand levelM is the 18 ka level of the model's lake-level curve (rounded)",
+      "ok": true,
+      "detail": "1551.12"
+    },
+    {
+      "check": "Provo levelM is the 15 ka level of the model's lake-level curve (rounded)",
+      "ok": true,
+      "detail": "1451.58"
+    },
+    {
+      "check": "ageMa matches the model time slices",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "Bonneville shoreline features: modelled rebound reproduces the measured elevations (RMS < 8 m)",
+      "ok": true,
+      "detail": "n=274, observed 1551-1626 m, RMS 3.8 m vs 35.7 m for a constant level"
+    },
+    {
+      "check": "Bonneville: a modern constant-elevation contour would miss most shoreline features (< 40 % within 5 m)",
+      "ok": true,
+      "detail": "7 % within 5 m of 1551 m"
+    },
+    {
+      "check": "Provo shoreline features: modelled rebound reproduces the measured elevations (RMS < 8 m)",
+      "ok": true,
+      "detail": "n=112, observed 1441-1502 m, RMS 5.1 m vs 22.9 m for a constant level"
+    },
+    {
+      "check": "Provo: a modern constant-elevation contour would miss most shoreline features (< 40 % within 5 m)",
+      "ok": true,
+      "detail": "13 % within 5 m of 1452 m"
+    },
+    {
+      "check": "same model procedure at 18 ka reproduces the observed UGRC highstand outline (IoU > 0.93)",
+      "ok": true,
+      "detail": "IoU 0.955, area 51074 vs 51490 km2"
+    },
+    {
+      "check": "model lake volume at 18 ka agrees with Chen & Maloof's 10,300 km3 (within 3 %)",
+      "ok": true,
+      "detail": "10187 km3"
+    },
+    {
+      "check": "Provo polygon agrees with the model's own lake mask on its grid (IoU > 0.85)",
+      "ok": true,
+      "detail": "IoU 0.912"
+    },
+    {
+      "check": "Provo polygon covers only cells whose palaeotopography is below the lake level (+1 m)",
+      "ok": true,
+      "detail": "1.000"
+    },
+    {
+      "check": "Provo lies inside the highstand (>= 0.95 of its area)",
+      "ok": true,
+      "detail": "1.000"
+    },
+    {
+      "check": "2016 Great Salt Lake lies inside the highstand and the Provo stage (>= 0.99)",
+      "ok": true,
+      "detail": "1.0000 / 1.000"
+    },
+    {
+      "check": "stage areas decrease: highstand > Provo > 2016 Great Salt Lake",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "Bonneville stage versus the Adams & Bills (2016) rebound-corrected polygon (local copy, not shipped) (IoU > 0.85)",
+      "ok": true,
+      "detail": "IoU 0.992, their area 51576 km2",
+      "optional": true
+    },
+    {
+      "check": "Provo stage versus the Adams & Bills (2016) rebound-corrected polygon (local copy, not shipped) (IoU > 0.85)",
+      "ok": true,
+      "detail": "IoU 0.960, their area 38149 km2",
+      "optional": true
+    },
+    {
+      "check": "quoted number reproduced: Bonneville RMS 3.8 m / constant-level 35.7 m",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "quoted number reproduced: Provo RMS 5.1 m / constant-level 22.9 m",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "quoted number reproduced: within 5 m: 7 % Bonneville, 13 % Provo",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "quoted number reproduced: farthest source vertex 11.9 m",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "quoted number reproduced: 18 ka model IoU 0.955, areas 51074 / 51490",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "quoted number reproduced: Adams & Bills IoU 0.992 / 0.960",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "numbers": {
+    "bonneville-highstand_areaKm2": 51493.5,
+    "provo-stage_areaKm2": 37881.5,
+    "great-salt-lake-2016_areaKm2": 2472.4,
+    "highstandIoUvsSource": 0.9996,
+    "highstandMaxDeviationM": 11.94,
+    "sourceExteriorValid": false,
+    "Bonneville": {
+      "n": 274,
+      "obsMinM": 1551.0,
+      "obsMaxM": 1626.0,
+      "rmsModelM": 3.83,
+      "rmsConstantLevelM": 35.73,
+      "shareWithin5mOfPalaeoLevel": 0.066
+    },
+    "Provo": {
+      "n": 112,
+      "obsMinM": 1441.0,
+      "obsMaxM": 1502.0,
+      "rmsModelM": 5.07,
+      "rmsConstantLevelM": 22.87,
+      "shareWithin5mOfPalaeoLevel": 0.134
+    },
+    "modelMethod18ka": {
+      "iouVsUgrc": 0.955,
+      "areaKm2": 51074,
+      "ugrcAreaKm2": 51490,
+      "volumeKm3": 10187
+    },
+    "provoCellMaskIoU": 0.912,
+    "nesting": {
+      "provoInsideHighstand": 1.0,
+      "gslInsideHighstand": 1.0,
+      "gslInsideProvo": 1.0
+    },
+    "adamsBillsBonneville": {
+      "iou": 0.992,
+      "areaKm2": 51576
+    },
+    "adamsBillsProvo": {
+      "iou": 0.96,
+      "areaKm2": 38149
+    }
+  },
+  "ok": true
+}

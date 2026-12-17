@@ -1,0 +1,473 @@
+{
+  "id": "aral-gsw-observed",
+  "version": 1,
+  "nameEn": "Aral Sea, observed 1989–2021 (JRC Global Surface Water)",
+  "nameZh": "咸海实测水域 1989–2021（JRC 全球地表水）",
+  "planet": {
+    "id": "earth",
+    "radiusM": 6371008.8,
+    "coordinates": "body-fixed-east-north-degrees",
+    "frame": "WGS 84 geographic (EPSG:4326) as distributed by JRC; Landsat geolocation, no shift applied"
+  },
+  "kind": "satellite-observation",
+  "defaultStage": "y2014",
+  "timeline": [
+    "y1989",
+    "y2000",
+    "y2006",
+    "y2009",
+    "y2014",
+    "y2018",
+    "y2021"
+  ],
+  "bbox": [
+    58.203,
+    43.9425,
+    61.53,
+    46.7848
+  ],
+  "focus": {
+    "longitude": 58.527,
+    "latitude": 45.215,
+    "note": "an interior point of the Western Basin in the default stage"
+  },
+  "stages": [
+    {
+      "id": "y1989",
+      "labelZh": "1989 年：大小咸海仅靠别尔格海峡相连",
+      "labelEn": "1989: Small and Large Aral joined only by the Berg Strait",
+      "ageMa": null,
+      "dateLabel": "1989",
+      "ageNote": "Calendar year 1989 aggregate of the Landsat 5 scenes GSW used (no single acquisition date). Literature dates the split into the Small (north) and Large (south) Aral to about 1987–1989 and Micklin et al. 2020 (Table 4.1) list them separately for 1989; in the GSW 1989 permanent-water class the two are still linked by a narrow channel through the Berg Strait (east of Kokaral), so they form one 8-connected feature here.",
+      "levelNote": "No water level: geometry is GSW class 3 (permanent water) for 1989: 38,721.3 km² of class-3 pixels, 39,407.4 km² drawn after filling enclosed gaps < 0.25 km² (686.1 km², mostly seasonal pixels). Separate water bodies: Small (North) Aral + Large Aral, Western Basin + Large Aral, Eastern Basin + Tshche-Bas Gulf + Central Aral 39,316.5 km²; Other sea-bed water (no basin seed) 90.9 km². Seasonal water (class 2, not drawn) 2,325.4 km²; missing observations inside the GSW maximum extent 480.58 km². Cross-check, Micklin et al. 2020 Table 4.1 (1989, km²): all 39,734, large 36,930, small 2,804.",
+      "levelNoteZh": "无水位：几何为 1989 年 GSW 第 3 类（永久水体），第 3 类像元 38,721.3 km²，填补 < 0.25 km² 的封闭空隙（686.1 km²，多为季节性像元）后绘出 39,407.4 km²。分离水体：小咸海（北咸海）＋大咸海西盆＋大咸海东盆＋切巴斯湾＋中咸海 39,316.5 km²；其他湖床水体（不含盆地种子点） 90.9 km²。季节性水体（第 2 类，未绘出）2,325.4 km²；GSW 最大范围内缺测 480.58 km²。 对照 Micklin 等 2020 表 4.1（1989，km²）：all 39,734, large 36,930, small 2,804。",
+      "levelM": null,
+      "file": "stages/y1989.geojson",
+      "sha256": "8176d33376f179e0c4831f614cef9ca58e9ffee081ab15979338d7a36671417e",
+      "areaKm2": 39407,
+      "permanentClassKm2": 38721,
+      "filledHolesKm2": 686.1,
+      "seasonalWaterKm2": 2325,
+      "noDataKm2": 480.58,
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1989/yearlyClassification1989-0000120000-0000920000.tif",
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1989/yearlyClassification1989-0000120000-0000960000.tif"
+      ]
+    },
+    {
+      "id": "y2000",
+      "labelZh": "2000 年：大咸海尚为一体",
+      "labelEn": "2000: Large Aral still one basin",
+      "ageMa": null,
+      "dateLabel": "2000",
+      "ageNote": "Calendar year 2000 aggregate (Landsat 5 and 7).",
+      "levelNote": "No water level: geometry is GSW class 3 (permanent water) for 2000: 26,232.0 km² of class-3 pixels, 26,298.1 km² drawn after filling enclosed gaps < 0.25 km² (66.1 km², mostly seasonal pixels). Separate water bodies: Small (North) Aral 2,898.6 km²; Large Aral, Western Basin + Large Aral, Eastern Basin + Tshche-Bas Gulf + Central Aral 23,249.8 km²; Other sea-bed water (no basin seed) 149.7 km². Seasonal water (class 2, not drawn) 2,465.6 km²; missing observations inside the GSW maximum extent 26.33 km².",
+      "levelNoteZh": "无水位：几何为 2000 年 GSW 第 3 类（永久水体），第 3 类像元 26,232.0 km²，填补 < 0.25 km² 的封闭空隙（66.1 km²，多为季节性像元）后绘出 26,298.1 km²。分离水体：小咸海（北咸海） 2,898.6 km²；大咸海西盆＋大咸海东盆＋切巴斯湾＋中咸海 23,249.8 km²；其他湖床水体（不含盆地种子点） 149.7 km²。季节性水体（第 2 类，未绘出）2,465.6 km²；GSW 最大范围内缺测 26.33 km²。",
+      "levelM": null,
+      "file": "stages/y2000.geojson",
+      "sha256": "3508543ffcc5d89daa3d9780d629a51bd64ca3e2b1c818d97b1601ad693e7cf6",
+      "areaKm2": 26298,
+      "permanentClassKm2": 26232,
+      "filledHolesKm2": 66.1,
+      "seasonalWaterKm2": 2466,
+      "noDataKm2": 26.33,
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2000/yearlyClassification2000-0000120000-0000920000.tif",
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2000/yearlyClassification2000-0000120000-0000960000.tif"
+      ]
+    },
+    {
+      "id": "y2006",
+      "labelZh": "2006 年：大咸海分裂为多片水体",
+      "labelEn": "2006: Large Aral split into separate water bodies",
+      "ageMa": null,
+      "dateLabel": "2006",
+      "ageNote": "Calendar year 2006 aggregate (Landsat 5 and 7 SLC-off). The Kokaral dike that holds the Small Aral was completed in August 2005 (Micklin et al. 2020). In the GSW permanent class the Western and Eastern Basins are still joined by a channel, while the Tshche-Bas Gulf and the Central Aral are separate.",
+      "levelNote": "No water level: geometry is GSW class 3 (permanent water) for 2006: 16,539.1 km² of class-3 pixels, 16,608.6 km² drawn after filling enclosed gaps < 0.25 km² (69.5 km², mostly seasonal pixels). Separate water bodies: Small (North) Aral 3,368.8 km²; Large Aral, Western Basin + Large Aral, Eastern Basin 12,612.2 km²; Tshche-Bas Gulf 373.6 km²; Central Aral 189.0 km²; Other sea-bed water (no basin seed) 64.9 km². Seasonal water (class 2, not drawn) 4,308.2 km²; missing observations inside the GSW maximum extent 106.83 km².",
+      "levelNoteZh": "无水位：几何为 2006 年 GSW 第 3 类（永久水体），第 3 类像元 16,539.1 km²，填补 < 0.25 km² 的封闭空隙（69.5 km²，多为季节性像元）后绘出 16,608.6 km²。分离水体：小咸海（北咸海） 3,368.8 km²；大咸海西盆＋大咸海东盆 12,612.2 km²；切巴斯湾 373.6 km²；中咸海 189.0 km²；其他湖床水体（不含盆地种子点） 64.9 km²。季节性水体（第 2 类，未绘出）4,308.2 km²；GSW 最大范围内缺测 106.83 km²。",
+      "levelM": null,
+      "file": "stages/y2006.geojson",
+      "sha256": "bc6a06890dae09b10ec1d359957bad45e3ab7221d1b20926a1bb4c7d1075c2d8",
+      "areaKm2": 16609,
+      "permanentClassKm2": 16539,
+      "filledHolesKm2": 69.5,
+      "seasonalWaterKm2": 4308,
+      "noDataKm2": 106.83,
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2006/yearlyClassification2006-0000120000-0000920000.tif",
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2006/yearlyClassification2006-0000120000-0000960000.tif"
+      ]
+    },
+    {
+      "id": "y2009",
+      "labelZh": "2009 年：东盆仅余西侧深槽",
+      "labelEn": "2009: Eastern Basin reduced to its western trough",
+      "ageMa": null,
+      "dateLabel": "2009",
+      "ageNote": "Calendar year 2009 aggregate (Landsat 5 and 7 SLC-off). Permanent water of the Eastern Basin survives only in its western trough, joined to the Western Basin by a narrow channel, so the two are one feature; Micklin et al. 2020 measured the Eastern Basin separately at 516 km² on 22 Sept 2009 (end of the dry season).",
+      "levelNote": "No water level: geometry is GSW class 3 (permanent water) for 2009: 8,874.5 km² of class-3 pixels, 8,927.0 km² drawn after filling enclosed gaps < 0.25 km² (52.5 km², mostly seasonal pixels). Separate water bodies: Small (North) Aral 3,280.7 km²; Large Aral, Western Basin + Large Aral, Eastern Basin 5,260.5 km²; Tshche-Bas Gulf 342.4 km²; Other sea-bed water (no basin seed) 43.3 km². Seasonal water (class 2, not drawn) 4,984.2 km²; missing observations inside the GSW maximum extent 16.49 km². Cross-check, Micklin et al. 2020 Table 4.1 (2009-09-22, km²): all 7,146, west 3,588, east 516, tshchebas 292, small 3,200.",
+      "levelNoteZh": "无水位：几何为 2009 年 GSW 第 3 类（永久水体），第 3 类像元 8,874.5 km²，填补 < 0.25 km² 的封闭空隙（52.5 km²，多为季节性像元）后绘出 8,927.0 km²。分离水体：小咸海（北咸海） 3,280.7 km²；大咸海西盆＋大咸海东盆 5,260.5 km²；切巴斯湾 342.4 km²；其他湖床水体（不含盆地种子点） 43.3 km²。季节性水体（第 2 类，未绘出）4,984.2 km²；GSW 最大范围内缺测 16.49 km²。 对照 Micklin 等 2020 表 4.1（2009-09-22，km²）：all 7,146, west 3,588, east 516, tshchebas 292, small 3,200。",
+      "levelM": null,
+      "file": "stages/y2009.geojson",
+      "sha256": "79205e9b64baad87d496f1c691bbc26dcc39a149731cd0cd38ebb5ef60533fbf",
+      "areaKm2": 8927,
+      "permanentClassKm2": 8874,
+      "filledHolesKm2": 52.5,
+      "seasonalWaterKm2": 4984,
+      "noDataKm2": 16.49,
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2009/yearlyClassification2009-0000120000-0000920000.tif",
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2009/yearlyClassification2009-0000120000-0000960000.tif"
+      ]
+    },
+    {
+      "id": "y2014",
+      "labelZh": "2014 年：东盆无永久水体",
+      "labelEn": "2014: no permanent water in the Eastern Basin",
+      "ageMa": null,
+      "dateLabel": "2014",
+      "ageNote": "Calendar year 2014 aggregate (Landsat 7 SLC-off and Landsat 8). Micklin et al. 2020 report that the Eastern Basin dried entirely in summer 2014. GSW shows only seasonal water there (spring flooding), not drawn; see seasonalWaterKm2.",
+      "levelNote": "No water level: geometry is GSW class 3 (permanent water) for 2014: 7,272.8 km² of class-3 pixels, 7,282.2 km² drawn after filling enclosed gaps < 0.25 km² (9.4 km², mostly seasonal pixels). Separate water bodies: Small (North) Aral 3,313.4 km²; Large Aral, Western Basin 3,421.2 km²; Tshche-Bas Gulf 374.0 km²; Central Aral 126.4 km²; Other sea-bed water (no basin seed) 47.3 km². Seasonal water (class 2, not drawn) 2,992.7 km²; missing observations inside the GSW maximum extent 15.07 km². Cross-check, Micklin et al. 2020 Table 4.1 (2014-08-29 and 2014-11-25, km²): all 6,990, west 3,120, east 0, tshchebas 372, small 3,197.",
+      "levelNoteZh": "无水位：几何为 2014 年 GSW 第 3 类（永久水体），第 3 类像元 7,272.8 km²，填补 < 0.25 km² 的封闭空隙（9.4 km²，多为季节性像元）后绘出 7,282.2 km²。分离水体：小咸海（北咸海） 3,313.4 km²；大咸海西盆 3,421.2 km²；切巴斯湾 374.0 km²；中咸海 126.4 km²；其他湖床水体（不含盆地种子点） 47.3 km²。季节性水体（第 2 类，未绘出）2,992.7 km²；GSW 最大范围内缺测 15.07 km²。 对照 Micklin 等 2020 表 4.1（2014-08-29 and 2014-11-25，km²）：all 6,990, west 3,120, east 0, tshchebas 372, small 3,197。",
+      "levelM": null,
+      "file": "stages/y2014.geojson",
+      "sha256": "a6c402e89c0a9c7bb205a00b9025d93683a6af8ed418124f8ce45d9a2fd76c63",
+      "areaKm2": 7282,
+      "permanentClassKm2": 7273,
+      "filledHolesKm2": 9.4,
+      "seasonalWaterKm2": 2993,
+      "noDataKm2": 15.07,
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2014/yearlyClassification2014-0000120000-0000920000.tif",
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2014/yearlyClassification2014-0000120000-0000960000.tif"
+      ]
+    },
+    {
+      "id": "y2018",
+      "labelZh": "2018 年：东盆深槽重现永久水体",
+      "labelEn": "2018: permanent water back in the eastern trough",
+      "ageMa": null,
+      "dateLabel": "2018",
+      "ageNote": "Calendar year 2018 aggregate (Landsat 7 SLC-off and Landsat 8). After wet years the eastern trough again holds water all year and is joined to the Western Basin by a channel; Micklin et al. 2020 measured 2537 km² for the Eastern Basin on 20–21 June 2018.",
+      "levelNote": "No water level: geometry is GSW class 3 (permanent water) for 2018: 8,813.1 km² of class-3 pixels, 8,840.1 km² drawn after filling enclosed gaps < 0.25 km² (27.0 km², mostly seasonal pixels). Separate water bodies: Small (North) Aral 3,263.8 km²; Large Aral, Western Basin + Large Aral, Eastern Basin 5,001.5 km²; Tshche-Bas Gulf 392.6 km²; Central Aral 160.7 km²; Other sea-bed water (no basin seed) 21.4 km². Seasonal water (class 2, not drawn) 6,242.8 km²; missing observations inside the GSW maximum extent 6.86 km². Cross-check, Micklin et al. 2020 Table 4.1 (2018-06-20 and 2018-06-21, km²): all 9,668, west 2,894, east 2,537, tshchebas 403, central 422, small 3,412.",
+      "levelNoteZh": "无水位：几何为 2018 年 GSW 第 3 类（永久水体），第 3 类像元 8,813.1 km²，填补 < 0.25 km² 的封闭空隙（27.0 km²，多为季节性像元）后绘出 8,840.1 km²。分离水体：小咸海（北咸海） 3,263.8 km²；大咸海西盆＋大咸海东盆 5,001.5 km²；切巴斯湾 392.6 km²；中咸海 160.7 km²；其他湖床水体（不含盆地种子点） 21.4 km²。季节性水体（第 2 类，未绘出）6,242.8 km²；GSW 最大范围内缺测 6.86 km²。 对照 Micklin 等 2020 表 4.1（2018-06-20 and 2018-06-21，km²）：all 9,668, west 2,894, east 2,537, tshchebas 403, central 422, small 3,412。",
+      "levelM": null,
+      "file": "stages/y2018.geojson",
+      "sha256": "5be9644a402c1902cfaa40e9a72309b6658fd0109934de753a629589437f56fa",
+      "areaKm2": 8840,
+      "permanentClassKm2": 8813,
+      "filledHolesKm2": 27.0,
+      "seasonalWaterKm2": 6243,
+      "noDataKm2": 6.86,
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2018/yearlyClassification2018-0000120000-0000920000.tif",
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2018/yearlyClassification2018-0000120000-0000960000.tif"
+      ]
+    },
+    {
+      "id": "y2021",
+      "labelZh": "2021 年：东盆再无永久水体",
+      "labelEn": "2021: Eastern Basin again without permanent water",
+      "ageMa": null,
+      "dateLabel": "2021",
+      "ageNote": "Calendar year 2021 aggregate (Landsat 7 SLC-off and Landsat 8); the last year of GSW v1.4. The Eastern Basin carries only seasonal water.",
+      "levelNote": "No water level: geometry is GSW class 3 (permanent water) for 2021: 5,805.8 km² of class-3 pixels, 5,811.1 km² drawn after filling enclosed gaps < 0.25 km² (5.3 km², mostly seasonal pixels). Separate water bodies: Small (North) Aral 3,186.4 km²; Large Aral, Western Basin 2,210.0 km²; Tshche-Bas Gulf 346.2 km²; Other sea-bed water (no basin seed) 68.6 km². Seasonal water (class 2, not drawn) 1,142.7 km²; missing observations inside the GSW maximum extent 0.11 km².",
+      "levelNoteZh": "无水位：几何为 2021 年 GSW 第 3 类（永久水体），第 3 类像元 5,805.8 km²，填补 < 0.25 km² 的封闭空隙（5.3 km²，多为季节性像元）后绘出 5,811.1 km²。分离水体：小咸海（北咸海） 3,186.4 km²；大咸海西盆 2,210.0 km²；切巴斯湾 346.2 km²；其他湖床水体（不含盆地种子点） 68.6 km²。季节性水体（第 2 类，未绘出）1,142.7 km²；GSW 最大范围内缺测 0.11 km²。",
+      "levelM": null,
+      "file": "stages/y2021.geojson",
+      "sha256": "c07ae4907e6f2ebf67ac7051eec2471b744389898200d8d8d9d35c395b259da0",
+      "areaKm2": 5811,
+      "permanentClassKm2": 5806,
+      "filledHolesKm2": 5.3,
+      "seasonalWaterKm2": 1143,
+      "noDataKm2": 0.11,
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2021/yearlyClassification2021_0000120000-0000920000.tif",
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2021/yearlyClassification2021_0000120000-0000960000.tif"
+      ]
+    }
+  ],
+  "sourceUrl": "https://global-surface-water.appspot.com/download",
+  "credit": "Source: EC JRC/Google. Pekel, J.-F., Cottam, A., Gorelick, N. & Belward, A. S. High-resolution mapping of global surface water and its long-term changes. Nature 540, 418–422 (2016), doi:10.1038/nature20584. Global Surface Water Yearly Water Classification History v1.4 (VER5-0), © European Union 1995–2021, CC BY 4.0. Changes: clipped to the Aral Sea bed, class 3 only, components < 1 km² removed, vectorised and simplified by Orbcraft.",
+  "license": {
+    "geometry": "CC-BY-4.0",
+    "geometryNote": "Derived from JRC GSW (CC BY 4.0, copyright.txt of the JRC FTP); attribution 'Source: EC JRC/Google' and the Pekel et al. 2016 citation must travel with the polygons. Literature areas are quoted only as numbers for cross-checking."
+  },
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "dataset": {
+    "name": "JRC Global Surface Water, Yearly Water Classification History, v1.4 (VER5-0, 1984–2021)",
+    "landingPage": "https://global-surface-water.appspot.com/download",
+    "ftp": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/",
+    "copyright": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/copyright.txt",
+    "copyrightSha256": "8a21a4c6c31a378cf73ec5d99b94edfb022e26383cf74defba991957f1d0f9c5",
+    "copyrightText": "(c) European Union, 1995-2021. Any copyright and/or sui generis right on the dataset is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Reuse is allowed provided appropriate credit is given and any changes are indicated.",
+    "retrieved": "2026-12-17",
+    "classes": {
+      "0": "no data",
+      "1": "not water",
+      "2": "seasonal water",
+      "3": "permanent water"
+    },
+    "grid": "0.00025° (≈ 28 m N–S, ≈ 19 m E–W at 45° N) EPSG:4326 GeoTIFF tiles, origin 50° E / 60° E, 50° N",
+    "maximumExtent": {
+      "files": [
+        "https://storage.googleapis.com/global-surface-water/downloads2021/extent/extent_50E_50Nv1_4_2021.tif",
+        "https://storage.googleapis.com/global-surface-water/downloads2021/extent/extent_60E_50Nv1_4_2021.tif"
+      ],
+      "sha256": {
+        "extent_50E_50Nv1_4_2021.tif": "3ee38c5872a3397c811d41ff563fc6c2d888c90ac0f0feed6d6d28fe095f0aab",
+        "extent_60E_50Nv1_4_2021.tif": "d3816db6cb107585f5339036c1d8925d2833360b071313fdebd7efd6325c67bb"
+      },
+      "use": "only to tell missing observations (class 0 inside the maximum extent) from never-water land (class 0 outside)"
+    },
+    "tiles": {
+      "1989": [
+        {
+          "file": "yearlyClassification1989-0000120000-0000920000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1989/yearlyClassification1989-0000120000-0000920000.tif",
+          "bytes": 18526454,
+          "sha256": "50a5a847c662fabc8275372a9f34e98eb45715d7f27e71e0f98eeb108a993761"
+        },
+        {
+          "file": "yearlyClassification1989-0000120000-0000960000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1989/yearlyClassification1989-0000120000-0000960000.tif",
+          "bytes": 18857616,
+          "sha256": "cd63260d9136a2440eb46ebebb848389692b347fbf11dfa4e3d5c9c97eb92d70"
+        }
+      ],
+      "2000": [
+        {
+          "file": "yearlyClassification2000-0000120000-0000920000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2000/yearlyClassification2000-0000120000-0000920000.tif",
+          "bytes": 22462994,
+          "sha256": "ead114d307be1730df977efb0b5953bbbd5a9345c41d98b50945e14e7ae2c688"
+        },
+        {
+          "file": "yearlyClassification2000-0000120000-0000960000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2000/yearlyClassification2000-0000120000-0000960000.tif",
+          "bytes": 20217205,
+          "sha256": "a36f0f5e02205468a254bba9cb52a4945978b194a9fbbe9e602b47882375e9d8"
+        }
+      ],
+      "2006": [
+        {
+          "file": "yearlyClassification2006-0000120000-0000920000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2006/yearlyClassification2006-0000120000-0000920000.tif",
+          "bytes": 22502700,
+          "sha256": "0fee5ec228118aca1f927a54062e9abe5d3d8d1e2853125146bb3e082f452214"
+        },
+        {
+          "file": "yearlyClassification2006-0000120000-0000960000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2006/yearlyClassification2006-0000120000-0000960000.tif",
+          "bytes": 20176557,
+          "sha256": "38dd5a43a7c49f833f194f67657ba1c144fc2520bedbfce6698f56f9fc203e77"
+        }
+      ],
+      "2009": [
+        {
+          "file": "yearlyClassification2009-0000120000-0000920000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2009/yearlyClassification2009-0000120000-0000920000.tif",
+          "bytes": 23548684,
+          "sha256": "26a83dcf401718db19eedf46b6ff138e6e478f89f1268ffc7b301cc9e451ba22"
+        },
+        {
+          "file": "yearlyClassification2009-0000120000-0000960000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2009/yearlyClassification2009-0000120000-0000960000.tif",
+          "bytes": 20605898,
+          "sha256": "a37345def3c2768ced8556cf1cd1268f9a0e345d4812ece896193a4e2e3dd754"
+        }
+      ],
+      "2014": [
+        {
+          "file": "yearlyClassification2014-0000120000-0000920000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2014/yearlyClassification2014-0000120000-0000920000.tif",
+          "bytes": 22679573,
+          "sha256": "f38fcd75cae1a97f32126e716c2bb0e7f2572a767ac8fbcaaed2bad86d2113ac"
+        },
+        {
+          "file": "yearlyClassification2014-0000120000-0000960000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2014/yearlyClassification2014-0000120000-0000960000.tif",
+          "bytes": 20187448,
+          "sha256": "84ecace9f3b3986d07584754f3359d8b9665c3cba1fa322d3f80bc2f5ca5a2a8"
+        }
+      ],
+      "2018": [
+        {
+          "file": "yearlyClassification2018-0000120000-0000920000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2018/yearlyClassification2018-0000120000-0000920000.tif",
+          "bytes": 23792047,
+          "sha256": "3dad08fafc4fc375032d6f37d7e362f471266f5ca5520a4eb85a7cfca33f0dd3"
+        },
+        {
+          "file": "yearlyClassification2018-0000120000-0000960000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2018/yearlyClassification2018-0000120000-0000960000.tif",
+          "bytes": 21234785,
+          "sha256": "04848154b920e129a595623548450b77e633ecef65b6d3b2d12b113da22a888e"
+        }
+      ],
+      "2021": [
+        {
+          "file": "yearlyClassification2021_0000120000-0000920000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2021/yearlyClassification2021_0000120000-0000920000.tif",
+          "bytes": 26139448,
+          "sha256": "40cdd7b324ba98fc4ce0ecad1628a0b06e41f9b66cad53cca41cc2ecafb5b3e1"
+        },
+        {
+          "file": "yearlyClassification2021_0000120000-0000960000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2021/yearlyClassification2021_0000120000-0000960000.tif",
+          "bytes": 23764472,
+          "sha256": "2720d96a8222073c745a2ed74d6ef01b3c1e2d817750a2de4450c7b5df5005c9"
+        }
+      ]
+    }
+  },
+  "method": {
+    "waterRule": "JRC GSW Yearly Water Classification History v1.4 (VER5-0) class 3 'permanent water' (water in every valid observation of that calendar year) inside the analysis mask; 8-connected water components < 1 km² dropped; enclosed non-water patches < 0.25 km² filled",
+    "clip": [
+      [
+        58.0,
+        47.0
+      ],
+      [
+        61.6,
+        47.0
+      ],
+      [
+        61.6,
+        46.6
+      ],
+      [
+        61.4,
+        46.3
+      ],
+      [
+        61.15,
+        46.16
+      ],
+      [
+        60.98,
+        46.1
+      ],
+      [
+        60.975,
+        45.9
+      ],
+      [
+        61.325,
+        45.5
+      ],
+      [
+        61.325,
+        44.75
+      ],
+      [
+        60.625,
+        44.3
+      ],
+      [
+        60.4,
+        44.125
+      ],
+      [
+        60.25,
+        44.025
+      ],
+      [
+        60.0,
+        43.9625
+      ],
+      [
+        59.6,
+        43.8875
+      ],
+      [
+        59.4,
+        43.9125
+      ],
+      [
+        58.75,
+        44.0125
+      ],
+      [
+        58.45,
+        44.075
+      ],
+      [
+        58.0,
+        44.1
+      ],
+      [
+        58.0,
+        47.0
+      ]
+    ],
+    "clipNote": "Authored analysis mask (lon/lat ring). It only separates the sea bed from the Amu Darya and Syr Darya delta lakes and channels, which the GSW maximum-extent layer joins to the sea. Drawn on the GSW 1984–2021 maximum water extent; edges cross river mouths and delta wetlands, never open water of the sea in 1989. Water outside it is counted in verification.json, not shipped.",
+    "seeds": {
+      "small": [
+        60.175,
+        46.5
+      ],
+      "west": [
+        58.375,
+        44.75
+      ],
+      "east": [
+        59.65,
+        45.3
+      ],
+      "tshchebas": [
+        59.7125,
+        46.2
+      ],
+      "central": [
+        59.97,
+        46.03
+      ]
+    },
+    "seedNote": "Seeds only name the separate water bodies (a feature lists every seed its connected water holds). They do not select or add water.",
+    "vectorisation": "rasterio.features.shapes on the exact pixel mask (8-connectivity), shapely simplify (Douglas–Peucker, preserve topology) with tolerance 0.0004° (1.6 pixels, ≤ 45 m), snapped to 1e-05°, exteriors counter-clockwise and holes clockwise (RFC 7946).",
+    "areas": "areaKm2 counts the drawn pixels (class 3 plus filled gaps; permanentClassKm2 is class 3 alone) on the sphere R = 6 371 008.8 m (pixelAreaKm2 per feature); polygonAreaKm2 is the simplified polygon area on the same sphere.",
+    "season": "Each stage is a calendar-year aggregate, not one acquisition: 'permanent' means water in every valid observation of that year, so it is the year's minimum persistent extent and is comparable between years. Different years use different Landsat sensors (5, 7, 8), and Landsat 7 SLC-off stripes after 2003 reduce observation counts."
+  },
+  "limitations": [
+    "Yearly aggregates, not single dates: no stage shows a particular day or season. Shallow areas that flood in spring and dry by summer (most of the 2014–2021 Eastern Basin) are seasonal water and are not drawn; their total is given as seasonalWaterKm2.",
+    "Class 0 inside the GSW maximum water extent means no valid observation, not dry land. noDataKm2 reports it per stage; it is never drawn as water and never treated as dry.",
+    "Landsat 30 m pixels; shoreline pixels are mixed and very shallow, turbid or saline water is the hardest case for the classifier. See Pekel et al. 2016 (Methods, validation) for the global commission and omission errors; no Aral-specific accuracy assessment was made here.",
+    "The analysis mask is authored: it cuts the Amu Darya and Syr Darya deltas and river channels with straight lines. Water outside it is reported in verification.json, not shipped. The Small Aral feature can include a short stretch of the Syr Darya channel inside the mask.",
+    "Display generalisation: water patches < 1 km² are dropped, enclosed gaps < 0.25 km² are filled (in 1989 about 230 000 speckle gaps, 686 km², 97% of them seasonal pixels in the shallow eastern margin), and edges are simplified by up to 0.0004° (≤ 45 m). Every amount is listed per stage in the index and in verification.json; the source rasters are unchanged.",
+    "Literature areas (Micklin et al. 2020) come from single-date MODIS/Landsat image measurements and use slightly different basin boundaries; they are a cross-check, not ground truth."
+  ],
+  "references": [
+    {
+      "cite": "Pekel, Cottam, Gorelick & Belward 2016, Nature 540:418–422",
+      "doi": "10.1038/nature20584",
+      "used": "Dataset description and class definitions; geometry source."
+    },
+    {
+      "cite": "Micklin, P., Aladin, N. V., Chida, T., Boroffka, N., Plotnikov, I. S., Krivonogov, S. & White, K. (2020). The Aral Sea: A Story of Devastation and Partial Recovery of a Large Lake. In S. Mischke (ed.), Large Asian Lakes in a Changing World, Springer Water, pp. 109–141, Table 4.1",
+      "doi": "10.1007/978-3-030-42254-7_4",
+      "url": "https://www.zin.ru/labs/brackish/pdfs/2020/The_Aral_Sea_A_Story_of_Devastation_and_Partial_Recovery_of_a_Large_Lake.pdf",
+      "used": "Table 4.1 areas for 1989, 2009, 2014, 2018, cross-check only. 1989 from Micklin (2010); 2009, 2014 and 2018 measured on MODIS 250 m and Landsat 8 natural-colour images with ImageJ (Table 4.1 sources note). Single dates, not annual aggregates."
+    }
+  ],
+  "candidatesNotUsed": [
+    {
+      "name": "GSW Monthly Water History (same FTP)",
+      "why": "Not downloaded: one calendar month has far fewer valid Landsat observations than a year (clouds, Landsat 7 SLC-off gaps, sparse 1980s–1990s acquisitions), so a same-month series would need gap handling that cannot assert dryness. The yearly classes give one consistent rule for every year."
+    },
+    {
+      "name": "NASA Earth Observatory 'World of Change: Shrinking Aral Sea' images",
+      "why": "Natural-colour imagery without a water classification; using them would mean dyeing by appearance."
+    },
+    {
+      "name": "GSW 2022–2024 (Landsat Collection 2)",
+      "why": "Different processing chain from the 1984–2021 v1.4 series; not mixed into one timeline."
+    }
+  ],
+  "verification": "verification.json",
+  "tools": [
+    "tools/paleo/aral/fetch.sh",
+    "tools/paleo/aral/build.py",
+    "tools/paleo/aral/verify.py"
+  ]
+}

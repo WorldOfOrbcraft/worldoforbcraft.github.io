@@ -111,7 +111,7 @@ export function chrome(lang:Lang){
   </div>
   <div class="section">
    <h3>${t('古地球','Ancient Earth')}</h3>
-   <div class="jump">${([['scotese',t('大陆漂移','Continental drift')],['paleomist',t('冰期地球','Ice sheets')],['messinian',t('地中海干涸','Messinian drawdown')],['paratethys',t('副特提斯巨湖','Paratethys megalake')]]).map(([id,name])=>`<button data-age="${id}">${name}${icon('arrow')}</button>`).join('')}</div>
+   <div class="jump">${([['scotese',t('大陆漂移','Continental drift')],['paleomist',t('冰期地球','Ice sheets')],['messinian',t('地中海干涸','Messinian drawdown')],['paratethys',t('副特提斯巨湖','Paratethys megalake')],['agassiz',t('阿加西冰湖','Lake Agassiz')],['megachad',t('巨乍得湖','Lake Mega-Chad')],['bonneville',t('博纳维尔湖','Lake Bonneville')],['aral',t('咸海退缩','Aral Sea')],['shelves',t('陆桥与海峡','Land bridges')],['mediterranean',t('降水位实验','Basin experiment')]]).map(([id,name])=>`<button data-age="${id}">${name}${icon('arrow')}</button>`).join('')}</div>
   </div>
   <div class="section">
    <h3>${t('资料与精度','Data & resolution')}</h3>
