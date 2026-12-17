@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Earth · Data and credits · 地球资料与署名</title>
+<link rel="icon" href="./earth.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070f1a;color:#c1d0df;font:16px/1.75 system-ui,sans-serif}
+main{margin:auto;max-width:56rem;padding:clamp(1.1rem,5vw,4rem)}
+header,footer{display:flex;align-items:baseline;gap:1.1em;flex-wrap:wrap}
+header>a{font-size:.88rem;font-weight:650;letter-spacing:.08em;text-decoration:none}
+a{color:#9ae1db;text-decoration-color:#447573;text-underline-offset:.2em}a:hover{color:white}
+h1,h2{color:#eff7ff;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4.5vw,2.9rem);margin:1.25em 0 .4em}h2{font-size:1.45rem;margin-top:0}
+h2 span{display:block;font-size:.85rem;letter-spacing:.06em;color:#9db6ce;margin:.4em 0 1.5em}
+section,footer{border-top:1px solid #293b4e;margin-top:2em;padding-top:2em}strong{color:#fff}
+p{margin:.8em 0}footer{font-size:.9rem}.note{color:#94a9bd;font-size:.94rem}
+</style>
+</head>
+<body><main>
+<header><a href="./">← ORBCRAFT &nbsp; / &nbsp; EARTH</a><a href="./#lang=zh" lang="zh-Hans">返回地球</a></header>
+<h1>Data and credits</h1>
+<p lang="zh-Hans">地球资料与署名。影像来自不同时期的合成，时间控制只改变光照。古岸线是重建结果，施力和热力是演示。请勿将地图用于导航或灾害预测。</p>
+<p>Earth combines archived observations, dated reconstructions and interactive experiments. The clock changes the illumination. It does not update weather, imagery or coastlines. Unsuitable for navigation or hazard assessment.</p>
+<section><h2>Surface and light <span lang="zh-Hans">地表影像与光照</span></h2>
+<p><strong>Day.</strong> Reto Stöckli, NASA Earth Observatory / Goddard Space Flight Center. <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">Blue Marble Next Generation</a>, Terra/MODIS, July 2004, with topography and bathymetry. Resampled into global previews and local tiles.</p>
+<p><strong>Night.</strong> NASA Earth Observatory image by Joshua Stevens, using <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">Black Marble</a> data from Miguel Román, NASA/GSFC. Suomi NPP VIIRS, 2016.</p>
+<p><strong>Clouds.</strong> Reto Stöckli and Robert Simmon, NASA GSFC, with the MODIS Atmosphere and Land Groups. <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">Blue Marble 2002</a>, based on a 2001 composite.</p>
+<p><strong>Sky.</strong> JPL DE440s, CSPICE, IERS finals2000A and ERFA supply the Sun and Moon directions. The sky background is decorative. <a href="./docs/lighting.md">Dates, assumptions and validation</a>.</p>
+</section>
+<section><h2>Terrain and water <span lang="zh-Hans">高程、海床和海水连通</span></h2>
+<p><a href="https://doi.org/10.25921/fd45-gt74">NOAA NCEI ETOPO 2022 v1</a>, CC0 1.0. Ice surface and ocean depths use the EGM2008 geoid. The local 60″ grid is rounded to metres. The displayed ocean threshold is the lowest pass connecting a grid cell to deep ocean across four neighbours. A finer height sample can differ from the whole cell.</p>
+<p lang="zh-Hans">地面低于海平面也可能与外海隔绝。网格通海水位来自 60″ 网格，缩小时可能使用 600″ 概览。狭窄海峡、堤坝、潮汐与风暴潮会影响实际淹没范围。</p>
+<p><a href="https://www.naturalearthdata.com/">Natural Earth</a> supplies places, simplified shores, lakes, rivers and administrative boundaries. Borders follow the dataset’s conventions and express no position on disputed territory.</p>
+<p>Near coasts use <a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG 2.3.7</a> by Paul Wessel and Walter H. F. Smith. The data were partitioned and re-encoded. <a href="./assets/coasts/README.txt">Source and changes</a> · <a href="./assets/coasts/COPYING.LESSERv3">LGPL v3</a> · <a href="./assets/coasts/COPYINGv3">GPL v3</a>.</p>
+</section>
+<section><h2>Optional close-ups <span lang="zh-Hans">可选联网细节</span></h2>
+<p lang="zh-Hans">联网细节默认关闭。开启后，当前视口对应的瓦片和范围请求会发往 NASA、NOAA 与 OpenTopography。关闭后页面恢复本地资料，分享视角不会替接收方开启联网细节。</p>
+<p>Copernicus DEM GLO-30 and GLO-90. © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, all rights reserved. Distributed via <a href="https://opentopography.org/">OpenTopography</a>. The surface model can include trees and buildings.</p>
+<p>NOAA ETOPO 2022, 15″ ice surface. Alternative coverage from <a href="https://doi.org/10.5285/f98b053b-0cbc-6c23-e053-6c86abc0af7b">GEBCO Compilation Group (2023), GEBCO 2023 Grid</a> via OpenTopography. GEBCO uses mean sea level. Vertical datums can differ.</p>
+<p>Landsat WELD (GWELDYR V031, 2000 annual composite) and Black Marble nighttime lights (VIIRS, 2016). We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media guidance</a>. No endorsement by any data provider is implied.</p>
+</section>
+<section><h2>Deep time <span lang="zh-Hans">古地球与区域水域</span></h2>
+<p><a href="./#atlas=scotese">Continental drift</a> draws on Scotese &amp; Wright (2018), <a href="https://doi.org/10.5281/zenodo.5460860">PALEOMAP PaleoDEMs</a>. The 0.1° archive spacing preserves the supplied grid. The product has a described scale of 1°. See the original age notes when archive names and internal ages disagree.</p>
+<p><a href="./#atlas=paleomist">Ice sheets</a> use E. J. Gowan, <a href="https://doi.pangaea.de/10.1594/PANGAEA.905800">PaleoMIST 1.0</a> (2019, updated 2021) and Gowan et al. (2021). Grounded ice is already included in the surface heights. Both global series were converted to binary grids with preview levels and shaded for display.</p>
+<p><a href="./#atlas=messinian">Messinian drawdown</a> follows the M0 model of <a href="https://doi.org/10.1126/sciadv.ads9752">García-Castellanos, Heida, Palcu, Bulian &amp; Sierro (2025)</a>. Water polygons were registered, traced and simplified from Figure 1 and movie S1. <a href="./#atlas=mediterranean">The separate basin experiment</a> uses modern ETOPO topography and drawdown magnitudes informed by <a href="https://doi.org/10.1038/s41467-024-53781-6">Aloisi et al. (2024)</a>. Complete drying is hypothetical.</p>
+<p><a href="./#atlas=paratethys">Paratethys</a> follows <a href="https://doi.org/10.1038/s41598-021-91001-z">Palcu, Patina, Şandric, Lazarev, Vasiliev, Stoica &amp; Krijgsman (2021)</a>. Two extents were georeferenced and vectorised from Figure 1. The highstand is undated. Only the central basin has the specified lowstand level.</p>
+<p class="note">Global reconstructions and the two sets of derived historical polygons are credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each download contains its own attribution and limits.</p>
+</section>
+<footer><a href="./">Earth · 地球</a><a href="./app/NOTICES.txt">Software notices</a><a href="https://github.com/WorldOfOrbcraft/worldoforbcraft.github.io/tree/main/docs">Build and source records</a></footer>
+</main></body></html>

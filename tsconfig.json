@@ -1,0 +1,91 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "skipLibCheck": true,
+    "paths": {
+      "@dajiaohuang/orbcraft/terrain/grid": ["../orbcraft/src/terrain/grid.ts"],
+      "@dajiaohuang/orbcraft/data/cache": ["../orbcraft/src/data/cache.ts"],
+      "@dajiaohuang/orbcraft/data/concurrency": ["../orbcraft/src/data/concurrency.ts"],
+      "@dajiaohuang/orbcraft/data/verified": ["../orbcraft/src/data/verified.ts"],
+      "@dajiaohuang/orbcraft/core/random": ["../orbcraft/src/core/random.ts"],
+      "@dajiaohuang/orbcraft/paleo/atlas": [
+        "../orbcraft/src/paleo/atlas.ts"
+      ],
+      "@dajiaohuang/orbcraft/paleo/worker": [
+        "../orbcraft/src/paleo/worker.ts"
+      ],
+      "@dajiaohuang/orbcraft/paleo/explorer": [
+        "../orbcraft/src/paleo/explorer.ts"
+      ],
+      "@dajiaohuang/orbcraft/production/relief-svg": [
+        "../orbcraft/src/production/reliefSvg.ts"
+      ],
+      "@dajiaohuang/orbcraft/terrain/epochs": [
+        "../orbcraft/src/terrain/epochs.ts"
+      ],
+      "@dajiaohuang/orbcraft/terrain/basins": [
+        "../orbcraft/src/terrain/basins.ts"
+      ],
+      "@dajiaohuang/orbcraft/data/hydro-tiles": [
+        "../orbcraft/src/data/hydroTiles.ts"
+      ],
+      "@dajiaohuang/orbcraft/solar/catalog": [
+        "../orbcraft/src/solar/catalog.ts"
+      ],
+      "@dajiaohuang/orbcraft/solar/surface": [
+        "../orbcraft/src/solar/surface.ts"
+      ],
+      "@dajiaohuang/orbcraft/geodesy/earth-lighting": [
+        "../orbcraft/src/geodesy/earthLighting.ts"
+      ],
+      "@dajiaohuang/orbcraft/data/image-window": [
+        "../orbcraft/src/data/imageWindow.ts"
+      ],
+      "@dajiaohuang/orbcraft/terrain/spill": [
+        "../orbcraft/src/terrain/spill.ts"
+      ],
+      "@dajiaohuang/orbcraft/data/relief-window": [
+        "../orbcraft/src/data/reliefWindow.ts"
+      ],
+      "@dajiaohuang/orbcraft": [
+        "../orbcraft/src/index.ts"
+      ],
+      "@dajiaohuang/orbcraft/gpu": [
+        "../orbcraft/src/gpu/index.ts"
+      ],
+      "@dajiaohuang/orbcraft/view/navigation": [
+        "../orbcraft/src/view/globeNavigation.ts"
+      ],
+      "@dajiaohuang/orbcraft/gpu/surface-tiles": [
+        "../orbcraft/src/gpu/surfaceTiles.ts"
+      ],
+      "@dajiaohuang/orbcraft/gpu/*": [
+        "../orbcraft/src/gpu/by-id/*"
+      ],
+      "@dajiaohuang/orbcraft/simulation/force-overlay": [
+        "../orbcraft/src/simulation/forceOverlay.ts"
+      ],
+      "@dajiaohuang/orbcraft/simulation/*": [
+        "../orbcraft/src/simulation/*"
+      ],
+      "@dajiaohuang/orbcraft/geodesy": [
+        "../orbcraft/src/geodesy/sphere.ts"
+      ],
+      "@dajiaohuang/orbcraft/guides": [
+        "../orbcraft/src/guides/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}

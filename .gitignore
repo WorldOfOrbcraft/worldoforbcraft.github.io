@@ -1,0 +1,12 @@
+.local/
+node_modules/
+.DS_Store
+*.log
+test-results/
+playwright-report/
+.env*
+__pycache__/
+*.pyc
+# The older 105.47 arcsecond tile set is a local comparison fixture only.
+/assets/elevation/*.bin.gz
+/assets/elevation/manifest.json

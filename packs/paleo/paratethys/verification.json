@@ -1,0 +1,189 @@
+{
+  "stages": {
+    "transgression-maximum": {
+      "areaKm2": 2666570,
+      "maskIoU": 0.9942,
+      "features": {
+        "paratethys": 2455845,
+        "pannon": 210726
+      },
+      "boundaryToOutlinePx": {
+        "median": 1.4,
+        "p90": 2.0
+      }
+    },
+    "regression-maximum": {
+      "areaKm2": 765032,
+      "maskIoU": 0.999,
+      "features": {
+        "black-sea": 291166,
+        "kuban-terek-caspian": 446111,
+        "dacian": 27755
+      },
+      "boundaryToOutlinePx": {
+        "median": 1.0,
+        "p90": 3.2
+      }
+    }
+  },
+  "tableS2Ratios": {
+    "transgressionWithPannon_vs_maxExtent12Ma": 0.939,
+    "transgressionWithoutPannon_vs_megalake10Ma": 0.954,
+    "regression_vs_remainingLakes7_9Ma": 0.947,
+    "blackSea_vs_blackSeaBasinMinus200m": 0.82
+  },
+  "meanLatitude": 45.15,
+  "checks": [
+    {
+      "check": "figure hash matches fetch receipt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "license and credit present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "no DEM claimed without data",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "index.json stage schema",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "limitations listed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "pixel->lon/lat->pixel round trip < 1e-6 px",
+      "ok": true,
+      "detail": "max 1.33e-12 px"
+    },
+    {
+      "check": "graticule fit RMS < 0.6 px",
+      "ok": true,
+      "detail": "0.354 px"
+    },
+    {
+      "check": "leave-one-meridian-out RMS < 1 px",
+      "ok": true,
+      "detail": "max 0.454 px"
+    },
+    {
+      "check": "modern coastline aligns better than ±3 px shifted controls",
+      "ok": true,
+      "detail": "within 1 px: fitted 0.67 vs best shifted 0.29; median 1.0 px"
+    },
+    {
+      "check": "500 km scale bar matches nominal map scale within 1.5 %",
+      "ok": true,
+      "detail": "+0.15 %"
+    },
+    {
+      "check": "graticule intersections land on stated lon/lat",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "transgression-maximum: FeatureCollection of Polygon/MultiPolygon with matching areas",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "transgression-maximum: rings closed, lon/lat in range",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "transgression-maximum: RFC 7946 winding (exterior CCW, holes CW)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "transgression-maximum: geometries valid",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "transgression-maximum: stage area equals index",
+      "ok": true,
+      "detail": "2,666,570 km²"
+    },
+    {
+      "check": "transgression-maximum: back-projected polygons vs source mask IoU ≥ 0.98",
+      "ok": true,
+      "detail": "IoU 0.9942"
+    },
+    {
+      "check": "regression-maximum: FeatureCollection of Polygon/MultiPolygon with matching areas",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "regression-maximum: rings closed, lon/lat in range",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "regression-maximum: RFC 7946 winding (exterior CCW, holes CW)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "regression-maximum: geometries valid",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "regression-maximum: stage area equals index",
+      "ok": true,
+      "detail": "765,032 km²"
+    },
+    {
+      "check": "regression-maximum: back-projected polygons vs source mask IoU ≥ 0.98",
+      "ok": true,
+      "detail": "IoU 0.9990"
+    },
+    {
+      "check": "transgression-maximum: exterior boundary median distance to teal transgression outline ≤ 1.5 px",
+      "ok": true,
+      "detail": "median 1.40, p90 2.00 px"
+    },
+    {
+      "check": "regression-maximum: exterior boundary median distance to regression outline stroke ≤ 1.5 px",
+      "ok": true,
+      "detail": "median 1.00, p90 3.20 px"
+    },
+    {
+      "check": "regression-maximum lies within transgression-maximum (< 0.5 % outside, planar degrees)",
+      "ok": true,
+      "detail": "0.008 %"
+    },
+    {
+      "check": "Table S2 ratio transgressionWithPannon_vs_maxExtent12Ma within 0.75–1.25",
+      "ok": true,
+      "detail": "0.939"
+    },
+    {
+      "check": "Table S2 ratio transgressionWithoutPannon_vs_megalake10Ma within 0.75–1.25",
+      "ok": true,
+      "detail": "0.954"
+    },
+    {
+      "check": "Table S2 ratio regression_vs_remainingLakes7_9Ma within 0.75–1.25",
+      "ok": true,
+      "detail": "0.947"
+    },
+    {
+      "check": "Table S2 ratio blackSea_vs_blackSeaBasinMinus200m within 0.75–1.25",
+      "ok": true,
+      "detail": "0.820"
+    }
+  ],
+  "passed": true
+}

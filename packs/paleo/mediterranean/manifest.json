@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "kind": "modern-relief-scenario",
+  "file": "basins.bin.gz",
+  "width": 3002,
+  "height": 1142,
+  "bounds": [
+    -10.01666666666668,
+    27.983333333333334,
+    40.01666666666665,
+    47.016666666666666
+  ],
+  "radiusM": 6371008.8,
+  "registration": "north-first-cell",
+  "encoding": "i16le elevation in m then u8 zone (0 unmanaged, 1 western, 2 eastern)",
+  "title": "Independent basin drawdown on the modern ETOPO grid",
+  "credit": "NOAA NCEI, ETOPO 2022 Ice Surface · 60 arc seconds · EGM2008",
+  "sourceUrl": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+  "sourceManifestSha256": "eaa9f34966d14ac05e464c5e44f284dcb3bbca640422cdbfadd48a9fa5453d7f",
+  "scenarioUrl": "https://doi.org/10.1038/s41467-024-53781-6",
+  "warning": "Modern topography and artificial cuts. Illustrative levels, not a reconstruction of the Messinian shoreline.",
+  "gates": [
+    [
+      [
+        -5.6,
+        35
+      ],
+      [
+        -5.6,
+        36.4
+      ]
+    ],
+    [
+      [
+        12.75,
+        36.5
+      ],
+      [
+        12.75,
+        37.8
+      ]
+    ],
+    [
+      [
+        10.2,
+        36.5
+      ],
+      [
+        12.75,
+        36.5
+      ]
+    ],
+    [
+      [
+        15.3,
+        38.1
+      ],
+      [
+        15.93,
+        38.1
+      ]
+    ],
+    [
+      [
+        28.5,
+        41.1
+      ],
+      [
+        29.7,
+        41.1
+      ]
+    ],
+    [
+      [
+        32,
+        30.5
+      ],
+      [
+        33,
+        30.5
+      ]
+    ]
+  ],
+  "seeds": [
+    [
+      3,
+      38
+    ],
+    [
+      20,
+      35
+    ]
+  ],
+  "checks": [
+    [
+      -8,
+      36,
+      0
+    ],
+    [
+      -4,
+      36,
+      1
+    ],
+    [
+      3,
+      38,
+      1
+    ],
+    [
+      8,
+      41.8,
+      1
+    ],
+    [
+      12.3,
+      40.7,
+      1
+    ],
+    [
+      17.7,
+      41.5,
+      2
+    ],
+    [
+      20,
+      35,
+      2
+    ],
+    [
+      24.2,
+      33,
+      2
+    ],
+    [
+      26.4,
+      37.9,
+      2
+    ],
+    [
+      33,
+      34,
+      2
+    ],
+    [
+      33,
+      28.4,
+      0
+    ],
+    [
+      34,
+      44,
+      0
+    ],
+    [
+      35.5,
+      31.5,
+      0
+    ]
+  ],
+  "cases": [
+    [
+      {
+        "areaM2": 858260869630.2424,
+        "volumeM3": 1424235718087971.5,
+        "exposedM2": 0,
+        "levelM": 0
+      },
+      {
+        "areaM2": 1661958340028.3496,
+        "volumeM3": 2434823566703240,
+        "exposedM2": 0,
+        "levelM": 0
+      }
+    ],
+    [
+      {
+        "areaM2": 585323025773.3108,
+        "volumeM3": 843363203802166.2,
+        "exposedM2": 272937843856.93164,
+        "levelM": -850
+      },
+      {
+        "areaM2": 704951260315.9697,
+        "volumeM3": 735368357705109.2,
+        "exposedM2": 957007079712.3799,
+        "levelM": -1700
+      }
+    ],
+    [
+      {
+        "areaM2": 585323025773.3108,
+        "volumeM3": 843363203802166.2,
+        "exposedM2": 272937843856.93164,
+        "levelM": -850
+      },
+      {
+        "areaM2": 585409856624.1581,
+        "volumeM3": 476921470668050.5,
+        "exposedM2": 1076548483404.1915,
+        "levelM": -2100
+      }
+    ],
+    [
+      {
+        "areaM2": 0,
+        "volumeM3": 0,
+        "exposedM2": 858260869630.2424,
+        "levelM": -5500
+      },
+      {
+        "areaM2": 0,
+        "volumeM3": 0,
+        "exposedM2": 1661958340028.3496,
+        "levelM": -5500
+      }
+    ]
+  ],
+  "bytes": 4846840,
+  "sha256": "69da1e901ae010f55e6828b00c73bbf2767c8c7dedae2aa42a2965bc79efb135",
+  "decodedSha256": "4ac901b4a15bd8b74a3dd40e6dc9c5624443d34f8f250525cf5a3e9a6a245d43"
+}

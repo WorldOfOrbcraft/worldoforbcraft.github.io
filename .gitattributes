@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.gz binary
+*.i16 binary
+*.bin binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.glb binary
+# Source manifests pin exact bytes, including line endings.
+assets/** -text
+packs/** -text

@@ -1,0 +1,70 @@
+{
+ "format": "orbcraft-coast-tiles",
+ "formatVersion": 1,
+ "title": "GSHHG 2.3.7 shorelines (ocean, Antarctic ice front, lakes, islands in lakes, ponds), cut into tiles",
+ "source": {
+  "name": "GSHHG — Global Self-consistent, Hierarchical, High-resolution Geography Database, version 2.3.7 (2017-06-15)",
+  "authors": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+  "url": "https://www.soest.hawaii.edu/pwessel/gshhg/",
+  "archive": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-bin-2.3.7.zip",
+  "archiveSha256": "28600e8f7a08645aab43079326df6504212ec5ccb2b4bcf3b5f4f12ed60e82bc",
+  "reference": "Wessel, P., and W. H. F. Smith (1996), A global, self-consistent, hierarchical, high-resolution shoreline database, J. Geophys. Res., 101(B4), 8741-8743, doi:10.1029/96JB00104",
+  "license": "LGPL-3.0-or-later (LICENSE.TXT and COPYING.LESSERv3 of the archive, copied here with the GPL-3.0 text it builds on)"
+ },
+ "modifications": "Polygons cut into per-tile polylines (each segment kept in every tile its longitude/latitude box touches); longitudes normalised to [-180, 180]; GSHHG level 6 (Antarctic grounding line) and the artificial antimeridian seam segments of the Antarctic polygons omitted. Vertex coordinates are unchanged integer micro-degrees.",
+ "coordinates": "WGS84 longitude/latitude, integer micro-degrees (1e-6 degree), east and north positive",
+ "encoding": {
+  "container": "gzip (RFC 1952), one stream per file; the file may also arrive already decoded",
+  "payload": "magic \"OCCT\" (u32 LE 0x5443434f), u8 version, u8 level char, u16 col, u16 row, u16 tile degrees, u32 pieces, u32 points, u32 reserved; per piece u8 class (GSHHG level, +16 river-lake), varint polygon id, varint point count; then zigzag LEB128 longitude deltas of every point, then latitude deltas, starting from the tile north-west corner",
+  "check": "each tile entry pins gzip bytes, payload bytes and payload SHA-256; each level index file is pinned by its SHA-256 here"
+ },
+ "classes": {
+  "1": "ocean shoreline (WVS)",
+  "2": "lake (WDBII)",
+  "3": "island in lake",
+  "4": "pond in island in lake",
+  "5": "Antarctic ice front (Bohlander and Scambos 2007)",
+  "18": "river-lake (WDBII)"
+ },
+ "tileOrigin": "col 0 starts at 180°W, row 0 at 90°N; col grows east, row grows south",
+ "levels": {
+  "h": {
+   "sourceFile": "gshhs_h.b",
+   "resolution": "high",
+   "tileDegrees": 8,
+   "tileTemplate": "h/{col}-{row}.bin.gz",
+   "index": "h/index.json",
+   "indexBytes": 52020,
+   "indexSha256": "1969eb04d15b45ccd44873a8327a4a3e71616681f39d956128fb583fd52f5930",
+   "tiles": 570,
+   "bytes": 8171111,
+   "maxTileBytes": 295682,
+   "points": 1929381,
+   "maxTilePoints": 79218,
+   "pieces": 155590,
+   "polygons": 153118,
+   "sourcePoints": 1924105,
+   "seamSegments": 0,
+   "skippedLevel6": 344
+  },
+  "f": {
+   "sourceFile": "gshhs_f.b",
+   "resolution": "full",
+   "tileDegrees": 2,
+   "tileTemplate": "f/{col}-{row}.bin.gz",
+   "index": "f/index.json",
+   "indexBytes": 368637,
+   "indexSha256": "e9c06ee40e1dcc324d754f0a7c5cb67b2e1b8139bb93fffbde16f1cd07df1693",
+   "tiles": 4018,
+   "bytes": 27033417,
+   "maxTileBytes": 201808,
+   "points": 10603280,
+   "maxTilePoints": 84442,
+   "pieces": 199667,
+   "polygons": 188268,
+   "sourcePoints": 10587854,
+   "seamSegments": 0,
+   "skippedLevel6": 344
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+  "$comment": "Pinned NASA source files for assets/surface. fetch.py downloads each file into .local/surface/src and refuses any file whose size or SHA-256 differs from this list.",
+  "sources": [
+    {
+      "id": "day",
+      "title": "Blue Marble: Next Generation with Topography and Bathymetry, July 2004 (world.topo.bathy.200407.3x21600x10800)",
+      "file": "world.topo.bathy.200407.3x21600x10800.jpg",
+      "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg",
+      "pageUrl": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/",
+      "geotiffUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800_geo.tif",
+      "geotiffHeadFile": "bmng_geo_head.bin",
+      "bytes": 27201049,
+      "sha256": "d225f1f35a6448a4d1d8f6de6e48f3433e470085b70a35800e64f384f269a7b0",
+      "width": 21600,
+      "height": 10800,
+      "credit": "Blue Marble: Next Generation was produced by Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center). Data: Terra/MODIS monthly composites (500 m), with shaded topography and bathymetry.",
+      "dataDate": "2004-07 (monthly composite of MODIS observations)"
+    },
+    {
+      "id": "night",
+      "title": "Earth at Night (Black Marble) 2016 Color Maps, 3 km, 13500x6750",
+      "file": "BlackMarble_2016_3km.jpg",
+      "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg",
+      "pageUrl": "https://visibleearth.nasa.gov/images/144898/earth-at-night-black-marble-2016-color-maps",
+      "geotiffUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km_geo.tif",
+      "geotiffHeadFile": "bm_geo_head.bin",
+      "bytes": 8106233,
+      "sha256": "230aac448ae68c358be433dd518888cccb3a85ccf66f7b44326441c324ad6725",
+      "width": 13500,
+      "height": 6750,
+      "credit": "NASA Earth Observatory image by Joshua Stevens (SSAI), using Suomi NPP VIIRS Black Marble data from Miguel Román (NASA/GSFC).",
+      "dataDate": "2016 (annual composite)"
+    },
+    {
+      "id": "clouds",
+      "title": "Blue Marble 2002 global cloud composite (cloud_combined_2048)",
+      "file": "cloud_combined_2048.jpg",
+      "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg",
+      "pageUrl": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "bytes": 829367,
+      "sha256": "daddaad84d7a33bbbc86cdda3f591099f57cee8607b7bcf3b67eb7e4f7a1c793",
+      "width": 2048,
+      "height": 1024,
+      "credit": "NASA Goddard Space Flight Center. Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon. Data: MODIS Atmosphere Group, MODIS Land Group.",
+      "dataDate": "2001 (composite of two days of visible imagery plus a third day of thermal infrared over the poles, per NASA)"
+    },
+    {
+      "id": "check-land",
+      "title": "Blue Marble 2002 land/ocean/ice without clouds, 2048 (cross-check only, not shipped)",
+      "file": "land_ocean_ice_2048.jpg",
+      "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.jpg",
+      "pageUrl": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "bytes": 266599,
+      "sha256": "d4dc80a6ef571939d0abe04a9bed3d3d1e6cd63e59514be1c5e43a6b069e6f1e",
+      "width": 2048,
+      "height": 1024,
+      "credit": "NASA Goddard Space Flight Center. Image by Reto Stöckli.",
+      "dataDate": "2001",
+      "optional": true
+    },
+    {
+      "id": "check-land-cloud",
+      "title": "Blue Marble 2002 land/ocean/ice with clouds, 2048 (cross-check only, not shipped)",
+      "file": "land_ocean_ice_cloud_2048.jpg",
+      "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_cloud_2048.jpg",
+      "pageUrl": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "bytes": 593729,
+      "sha256": "fb67ac030214c1891994c8f976e7f6c9cd5b0f21586aba8567250781a4fe708e",
+      "width": 2048,
+      "height": 1024,
+      "credit": "NASA Goddard Space Flight Center. Image by Reto Stöckli.",
+      "dataDate": "2001",
+      "optional": true
+    }
+  ],
+  "license": {
+    "summary": "NASA imagery, including texture maps, is generally not subject to copyright in the United States and may be used and redistributed with NASA acknowledged as the source. Use must not state or imply NASA endorsement. The NASA insignia, logotype and identifiers are not covered and are not shipped.",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "snapshotFile": "pages/nasa-media-usage-guidelines.html",
+    "checkedOn": "2026-12-17"
+  }
+}

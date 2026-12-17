@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070d">
+<meta name="description" content="Turn the Earth, follow sunlight and explore relief, ancient seas and changing coastlines. An interactive globe built with Orbcraft.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://gibs.earthdata.nasa.gov https://www.ngdc.noaa.gov https://opentopography.s3.sdsc.edu; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Earth · Orbcraft</title>
+<link rel="icon" href="./earth.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./earth.css">
+<link rel="preload" href="./assets/surface/day-1024.jpg" as="fetch" crossorigin>
+<script type="module" src="./app/main.js"></script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="earth" aria-hidden="true"></canvas>
+  <canvas id="vectors" aria-hidden="true"></canvas>
+  <canvas id="input" tabindex="0" role="application" aria-label="Earth · 地球"></canvas>
+  <div id="aura" aria-hidden="true"></div>
+  <div id="hud"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="loading" role="status"><span></span>ORBCRAFT</div>
+  <noscript>Enable JavaScript to use the globe. 需要 JavaScript 才能使用交互地球。</noscript>
+</main>
+</body>
+</html>

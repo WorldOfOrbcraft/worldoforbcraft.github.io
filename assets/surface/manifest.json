@@ -1,0 +1,158 @@
+{
+  "schema": "worldoforbcraft-surface/1",
+  "width": 16384,
+  "height": 8192,
+  "columns": 32,
+  "rows": 16,
+  "tileSize": 512,
+  "tilePattern": "tiles/{col}-{row}.jpg",
+  "tileOrigin": "top-left",
+  "tileIndexBase": 0,
+  "source": "Blue Marble: Next Generation with Topography and Bathymetry, July 2004 (world.topo.bathy.200407.3x21600x10800)",
+  "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/",
+  "projection": "equirectangular (plate carree, EPSG:4326 geographic), pixel edges on the extent, north up",
+  "extent": {
+    "west": -180,
+    "south": -90,
+    "east": 180,
+    "north": 90,
+    "unit": "degrees"
+  },
+  "tiles": {
+    "count": 512,
+    "bytes": 25147627,
+    "format": "jpeg",
+    "indexSha256": "1c8c58312562eb99a9d071840c7f28d2d01634bd8a06de33f9fa5b29b0629e21",
+    "hashesFile": "SHA256SUMS"
+  },
+  "layers": {
+    "day": {
+      "role": "daylight surface colour with shaded topography and bathymetry",
+      "source": {
+        "title": "Blue Marble: Next Generation with Topography and Bathymetry, July 2004 (world.topo.bathy.200407.3x21600x10800)",
+        "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg",
+        "pageUrl": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/",
+        "bytes": 27201049,
+        "sha256": "d225f1f35a6448a4d1d8f6de6e48f3433e470085b70a35800e64f384f269a7b0",
+        "width": 21600,
+        "height": 10800,
+        "credit": "Blue Marble: Next Generation was produced by Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center). Data: Terra/MODIS monthly composites (500 m), with shaded topography and bathymetry.",
+        "dataDate": "2004-07 (monthly composite of MODIS observations)"
+      },
+      "files": [
+        {
+          "file": "day-1024.jpg",
+          "width": 1024,
+          "height": 512,
+          "mode": "RGB",
+          "bytes": 241236,
+          "sha256": "848662226315984abdfe86e785230bd636860aeeaecc434cb6388fde3387f010"
+        },
+        {
+          "file": "day-4096.jpg",
+          "width": 4096,
+          "height": 2048,
+          "mode": "RGB",
+          "bytes": 2813990,
+          "sha256": "5188e9e881af1abe823621491a4d4c319071a78ef17f6139209c2bc0d5687e7f"
+        },
+        {
+          "file": "day-8192.jpg",
+          "width": 8192,
+          "height": 4096,
+          "mode": "RGB",
+          "bytes": 9399065,
+          "sha256": "668632b090d80be10f0fd251231969e6f8fa917da68992c2042fd0db570eb2e8"
+        }
+      ],
+      "tiledWidth": 16384
+    },
+    "night": {
+      "role": "night-time lights (RGB display image as published by NASA)",
+      "source": {
+        "title": "Earth at Night (Black Marble) 2016 Color Maps, 3 km, 13500x6750",
+        "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg",
+        "pageUrl": "https://visibleearth.nasa.gov/images/144898/earth-at-night-black-marble-2016-color-maps",
+        "bytes": 8106233,
+        "sha256": "230aac448ae68c358be433dd518888cccb3a85ccf66f7b44326441c324ad6725",
+        "width": 13500,
+        "height": 6750,
+        "credit": "NASA Earth Observatory image by Joshua Stevens (SSAI), using Suomi NPP VIIRS Black Marble data from Miguel Román (NASA/GSFC).",
+        "dataDate": "2016 (annual composite)"
+      },
+      "files": [
+        {
+          "file": "night.jpg",
+          "width": 4096,
+          "height": 2048,
+          "mode": "RGB",
+          "bytes": 839251,
+          "sha256": "65e8c98eda6ff4430dd7d29fd1c61c9e3f54364279a695ebc5b6d0781d3fa2d1"
+        }
+      ]
+    },
+    "clouds": {
+      "role": "cloud cover, single channel: white = cloud, black = clear; usable as alpha or mask",
+      "source": {
+        "title": "Blue Marble 2002 global cloud composite (cloud_combined_2048)",
+        "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg",
+        "pageUrl": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+        "bytes": 829367,
+        "sha256": "daddaad84d7a33bbbc86cdda3f591099f57cee8607b7bcf3b67eb7e4f7a1c793",
+        "width": 2048,
+        "height": 1024,
+        "credit": "NASA Goddard Space Flight Center. Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon. Data: MODIS Atmosphere Group, MODIS Land Group.",
+        "dataDate": "2001 (composite of two days of visible imagery plus a third day of thermal infrared over the poles, per NASA)"
+      },
+      "files": [
+        {
+          "file": "clouds.jpg",
+          "width": 2048,
+          "height": 1024,
+          "mode": "L",
+          "bytes": 864340,
+          "sha256": "3da132db26d0fcfeca34b53da5fc046b547af1e0902cb2f3f767c84be3e4c3c9"
+        }
+      ],
+      "note": "NASA's 2001-era composite, not the same date as the day or night layers; illustrative cloud layer, not a forecast or current weather."
+    }
+  },
+  "license": {
+    "summary": "NASA imagery, including texture maps, is generally not subject to copyright in the United States and may be used and redistributed with NASA acknowledged as the source. Use must not state or imply NASA endorsement. The NASA insignia, logotype and identifiers are not covered and are not shipped.",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "snapshotFile": "pages/nasa-media-usage-guidelines.html",
+    "checkedOn": "2026-12-17"
+  },
+  "processing": {
+    "script": "tools/surface/build.py",
+    "resampling": "Pillow Lanczos, each size resampled directly from the original",
+    "jpeg": {
+      "day": {
+        "quality": 95,
+        "optimize": true,
+        "progressive": true,
+        "subsampling": "4:4:4"
+      },
+      "tiles": {
+        "quality": 93,
+        "optimize": true,
+        "progressive": false,
+        "subsampling": "4:4:4"
+      },
+      "night": {
+        "quality": 92,
+        "optimize": true,
+        "progressive": true,
+        "subsampling": "4:4:4"
+      },
+      "clouds": {
+        "quality": 95,
+        "optimize": true,
+        "progressive": true
+      }
+    },
+    "pillow": "12.0.0",
+    "generativeImagery": false,
+    "note": "No data other than NASA's was added; only resampling, tiling and JPEG re-encoding. Byte-identical output requires the same Pillow/libjpeg build."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "orbcraft-hydro-spill",
+  "formatVersion": 1,
+  "title": "Static sea-water connectivity of Earth (spill levels) on the ETOPO 2022 60-arc-second grid",
+  "width": 21600,
+  "height": 10800,
+  "cellSizeArcSeconds": 60,
+  "bounds": [
+    -180,
+    -90,
+    180,
+    90
+  ],
+  "registration": "cell-centre: column x, row y sample lon = -180 + (x + 0.5) / 60, lat = 90 - (y + 0.5) / 60 (degrees)",
+  "rowOrder": "north-to-south",
+  "columnOrder": "west-to-east",
+  "tileSize": 432,
+  "columns": 50,
+  "rows": 25,
+  "tileTemplate": "{col}-{row}.bin.gz",
+  "tileOrigin": "tile 0-0 is the north-west corner (columns 0..431, rows 0..431); col grows east, row grows south",
+  "encoding": {
+    "container": "gzip (RFC 1952), one stream per file",
+    "payload": "two consecutive planes of Int16 little-endian samples, heightM then spillExcessM, each row-major north-to-south and west-to-east",
+    "tilePayloadBytes": 746496,
+    "overviewPayloadBytes": 9331200
+  },
+  "planes": {
+    "spillExcessM": {
+      "units": "m",
+      "nodata": -32768,
+      "unreached": 32767,
+      "definition": "spillM - heightM; add heightM to recover spillM as defined below"
+    },
+    "heightM": {
+      "units": "m",
+      "quantization": "NOAA Float32 rounded half-to-even to whole metres (max error 0.5 m)",
+      "nodata": -32768
+    },
+    "spillM": {
+      "units": "m",
+      "nodata": -32768,
+      "unreached": 32767,
+      "definition": "Lowest uniform sea level (same datum as heightM) at which the cell is under water and joined to the open ocean through cells that are all under water: the minimum over four-connected paths from the ocean seeds of the maximum heightM on the path, the cell included. spillM >= heightM. A cell is open ocean at sea level L exactly when spillM <= L.",
+      "connectivity": "four neighbours; columns wrap at the antimeridian; each cell of the first and last row also joins the cell 180 degrees of longitude away in the same row (the step across the pole). Diagonal-only channels do not connect.",
+      "oceanSeeds": {
+        "anchors": [
+          {
+            "name": "Pacific, central equatorial",
+            "lon": -150,
+            "lat": 0,
+            "col": 1800,
+            "row": 5400,
+            "index": 116641800,
+            "heightM": -4461
+          },
+          {
+            "name": "Atlantic, Sargasso abyssal plain",
+            "lon": -60,
+            "lat": 30,
+            "col": 7200,
+            "row": 3600,
+            "index": 77767200,
+            "heightM": -5400
+          },
+          {
+            "name": "Indian, central basin",
+            "lon": 80,
+            "lat": -20,
+            "col": 15600,
+            "row": 6600,
+            "index": 142575600,
+            "heightM": -4891
+          },
+          {
+            "name": "Southern, Weddell-Enderby abyss",
+            "lon": 0,
+            "lat": -60,
+            "col": 10800,
+            "row": 9000,
+            "index": 194410800,
+            "heightM": -5295
+          },
+          {
+            "name": "Arctic, near North Pole",
+            "lon": 0,
+            "lat": 89.9,
+            "col": 10800,
+            "row": 5,
+            "index": 118800,
+            "heightM": -4187
+          }
+        ],
+        "seedComponentMaxM": -1000,
+        "rule": "Every cell joined to an anchor through cells at or below seedComponentMaxM is open ocean with spillM = heightM. Results above seedComponentMaxM do not depend on this rule."
+      },
+      "closedDepressions": "Basins not joined to the seeds (Caspian, Dead Sea, Qattara, Death Valley and smaller sinks) take the level of their lowest outlet, so they stay dry at today's sea level even where heightM < 0.",
+      "solver": {
+        "module": "@dajiaohuang/orbcraft src/terrain/spill.ts",
+        "function": "spillLevelsI16",
+        "sha256": "2853c929ecffccdbcb9ff50d269674d3aa62db2aa22d5142f6e7be531eb66539",
+        "orbcraftCommit": "20289d6b162867ede69b6780b8863066aad56d3a",
+        "solverUncommitted": true
+      }
+    }
+  },
+  "overview": {
+    "path": "overview.bin.gz",
+    "width": 2160,
+    "height": 1080,
+    "factor": 10,
+    "aggregation": "each plane separately: lower median (order statistic 50 of 100) of the valid cells of each 10 x 10 block; keeps spillM >= heightM; registration as above at 600 arc-seconds",
+    "payloadSha256": "4934df7f3b08e7b031d5e91b1de71f248ad5a0e641a0a01c89eb41ed7dcf1da3"
+  },
+  "tilesPayloadSha256": "0b5a2dcbe4e377d76ab999b8e27f03d20d5dc13657368d4ab96f1eeb59b7e1fc",
+  "tilesPayloadSha256Order": "decompressed payloads concatenated in row-major tile order (row 0 col 0..49, then row 1, ...)",
+  "checksums": "SHA256SUMS (of the gzip files; gzip bytes depend on the zlib build, payload hashes do not)",
+  "horizontalDatum": "WGS 84",
+  "verticalDatum": "EGM2008 geoid (heights and sea levels relative to it)",
+  "source": {
+    "name": "NOAA NCEI ETOPO 2022 v1, 60 arc-second global relief, ice surface",
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif",
+    "reference": "https://doi.org/10.25921/fd45-gt74",
+    "license": "CC0-1.0",
+    "sha256": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e",
+    "bytes": 465969062,
+    "gridChecks": "Float32, deflate with floating-point predictor, 21600 x 10800, pixel scale 1/60 degree, tie point (-180, 90), nodata -99999",
+    "nodataCells": 0,
+    "rangeM": [
+      -10752,
+      8157
+    ],
+    "maxQuantizationErrorM": 0.5,
+    "note": "Read at full resolution from the single full-resolution image; no resampling. NOAA states the data are not for navigation."
+  },
+  "totals": {
+    "tiles": 1250,
+    "tileBytes": 293713167,
+    "largestTileBytes": 526804,
+    "overviewBytes": 3965457,
+    "assetBytes": 297678624
+  },
+  "build": {
+    "tool": "tools/hydro/build.ts",
+    "spillPlane": "excess",
+    "verify": "tools/hydro/verify.ts",
+    "gzipLevel": 9,
+    "docs": "docs/hydro.md"
+  }
+}

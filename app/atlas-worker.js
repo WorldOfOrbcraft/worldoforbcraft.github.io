@@ -1,0 +1,2 @@
+import{q,ge,ee}from"./part-0ypxn786.js";import{Ae}from"./part-nj1xpy4v.js";Ae(import.meta.url,["mmtatr22","0ypxn786","nj1xpy4v","wcm4hyms"],[["./atlas-worker.js",1,2],["./part-0ypxn786.js",2],["./part-nj1xpy4v.js"],["./part-wcm4hyms.js",2]],0);
+function f(){let a=ee(),o=ge(async(t,{signal:e})=>t.kind==="svg"?q(t):a.paint(t,e),{transfer(t,e){if(e.kind==="svg")return[];let r=t,s=[r.pixels.buffer,r.water.buffer];if(e.kind==="epoch")s.push(r.heights.buffer);if(r.ice)s.push(r.ice.buffer);if(r.exposed)s.push(r.exposed.buffer);return s}});return()=>{o(),a.dispose()}}f();
