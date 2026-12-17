@@ -6,7 +6,7 @@
 // Optional details (earthDetail.ts) add hydro connectivity, a fine DEM, fine imagery and basin zones the caller loads;
 // they are uploaded once per identity and released as soon as they are no longer passed.
 import {globeScale,globeLatitudeLimit} from '@dajiaohuang/orbcraft/view/navigation'
-import {inverseUniforms} from '@dajiaohuang/orbcraft/gpu'
+import {bindEclipse,inverseUniforms,type EclipseField} from '@dajiaohuang/orbcraft/gpu'
 import type {GlslInverse} from '@dajiaohuang/orbcraft/gpu'
 import {inverse as orthographic} from '@dajiaohuang/orbcraft/gpu/orthographic'
 import {inverse as equalEarth} from '@dajiaohuang/orbcraft/gpu/equal-earth'
@@ -35,6 +35,7 @@ export interface EarthView {
   time: number
   /** Subsolar longitude and latitude, degrees. */
   sun: [number, number]
+  eclipse?: EclipseField
   /** Cloud opacity 0..1. */
   clouds: number
   atmosphere: boolean
@@ -418,6 +419,7 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     gl.uniform1f(p.uFlat, view.projection === 'orthographic' ? 0 : 1)
     const sunLon = view.sun[0] * DEG, sunLat = view.sun[1] * DEG
     gl.uniform3f(p.uSun, Math.cos(sunLat) * Math.cos(sunLon), Math.cos(sunLat) * Math.sin(sunLon), Math.sin(sunLat))
+    bindEclipse(gl,p,view.eclipse)
     gl.uniform1f(p.uLighting, view.lighting ? 1 : 0)
     // Kept small so float precision holds over long sessions; every animated term is periodic or slow.
     gl.uniform1f(p.uTime, view.time % 3600)

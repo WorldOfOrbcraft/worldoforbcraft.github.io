@@ -3,7 +3,8 @@
 // and the atmosphere. Colour work happens in linear light and is encoded to sRGB once, premultiplied for a transparent
 // canvas. Scientific inputs (Blue Marble, Black Marble, ETOPO) and the illustrative force fields are kept apart: the
 // force layers only ever add to or tint the imagery, and the thermal mode is a display palette, not a measurement.
-import {inverseShader} from '@dajiaohuang/orbcraft/gpu'
+import {polarSquared} from './eclipse'
+import {eclipseGLSL,eclipseUniformNames,inverseShader} from '@dajiaohuang/orbcraft/gpu'
 import type {GlslInverse} from '@dajiaohuang/orbcraft/gpu'
 import {surfaceTileShader} from './surfaceTiles'
 import {earthDetailShader} from './earthDetailShader'
@@ -12,6 +13,7 @@ export const MAX_STORMS = 12
 
 /** Uniform names read by `createEarth`; the probe variant uses the projection ones only. */
 export const earthUniformNames = [
+  ...eclipseUniformNames,
   'uScreen', 'uOrigin', 'uRotation', 'uDevice', 'uFlat', 'uSun', 'uLighting', 'uTime', 'uMode', 'uClouds',
   'uAtmosphere', 'uSeaLevel', 'uGrid', 'uScale', 'uHas', 'uDetail', 'uImagery', 'uStormCount', 'uStormCentre', 'uStormShape',
   'uDay', 'uNight', 'uCloud', 'uElevation', 'uDelta', 'uWave', 'uWind', 'uHeat', 'uShake', 'uTileAtlas', 'uTileIndex',
@@ -36,6 +38,7 @@ ${ortho ? '#define ORTHO 1' : ''}
 ${options.probe ? '#define PROBE 1' : ''}
 ${options.detail !== false && !options.probe ? '#define DETAIL 1' : ''}
 #define MAX_STORMS ${MAX_STORMS}
+${eclipseGLSL}
 const float PI=3.141592653589793;
 const float TAU=6.283185307179586;
 const float EARTH_M=6371008.8;
@@ -383,6 +386,13 @@ void main(){
     col=mix(col,cloudCol,cloudA);
   }
 
+  // Direct sunlight and cloud cover share a lunar shadow. Keep emission
+  // from the heat field, night lights and the thermal palette independent.
+  if(lighting&&mu>0.&&ocCasterCount>0&&(uMode==0||uMode==2)){
+    const float q=${polarSquared};
+    vec3 position=vec3(up.xy,q*up.z)*inversesqrt(1.-(1.-q)*up.z*up.z);
+    col*=.012+.988*ocVisibility(position);
+  }
   // Molten rock, impact melt and their glow, unaffected by sunlight; the glow also lights nearby cloud.
   if(hasForce>.5&&uMode!=3){
     float k=uMode==2?.6:1.;

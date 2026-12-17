@@ -1,0 +1,60 @@
+/** Measure the displayed pixels, including the Canvas renderer on machines without WebGL. */
+export async function checkEclipse({page,check,click,shot,mobile,run,canvas}){
+  const text=id=>page.locator('#'+id).innerText()
+  const {width,height}=page.viewportSize()
+  const x=Math.floor(width/2),y=Math.floor(height/2)
+  const brightness=async()=>{
+    const crop=await page.screenshot({clip:{x:x-2,y:y-2,width:5,height:5}})
+    return page.evaluate(async data=>{
+      const pixels=await createImageBitmap(new Blob([new Uint8Array(data)],{type:'image/png'}))
+      const ctx=new OffscreenCanvas(5,5).getContext('2d')
+      ctx.drawImage(pixels,0,0)
+      pixels.close()
+      const rgb=ctx.getImageData(0,0,5,5).data
+      let sum=0
+      for(let i=0;i<rgb.length;i+=4)sum+=.2126*rgb[i]+.7152*rgb[i+1]+.0722*rgb[i+2]
+      return sum/25
+    },[...crop])
+  }
+  check(/2024-04-08\s+18:54/.test(await text('utc')),'central-line time from link')
+  check(/Canvas|兼容/.test(await text('backend'))===canvas,'chosen renderer active')
+  const dark=await brightness()
+  await click('#time')
+  await page.waitForFunction(()=>document.getElementById('shadow-note').textContent.endsWith('100%'))
+  await shot('total-controls')
+  await click('#hide-time')
+  check((await text('minutesOut')).includes('100%'),'compact controls on central line')
+  await click('#play-shadow')
+  await page.waitForFunction(()=>document.getElementById('minutes').valueAsNumber< -70)
+  await click('#play-shadow')
+  await page.waitForFunction(()=>document.getElementById('play-shadow').dataset.playing==='false')
+  check((await text('utc')).includes('17:'),'3-hour replay begins before totality and pauses')
+  const slider=page.locator('#minutes')
+  await slider.focus();await slider.press('Home')
+  await page.waitForFunction(()=>document.getElementById('utc').textContent.includes('17:24'))
+  await page.waitForTimeout(550)
+  const bright=await brightness()
+  run.centralLuma={dark,bright}
+  console.log('central luma',run.centralLuma)
+  check(bright>20&&dark<bright*.72,'totality darkens rendered ground')
+  await shot('clear')
+  await click('#time');await click('#annular-2023')
+  await page.waitForFunction(()=>/90\.\d%/.test(document.getElementById('minutesOut').textContent))
+  await page.waitForTimeout(1200)
+  check(/90\.\d%/.test(await text('minutesOut')),'annular eclipse keeps visible sunlight')
+  await shot('annular')
+  if(mobile)await page.touchscreen.tap(x,y)
+  else await page.mouse.click(x,y)
+  await page.locator('#probe').waitFor()
+  check(/90\.\d%/.test(await text('eclipse-probe')),'local sample reports disc area')
+  await shot('probe')
+  await click('#unpin')
+  await click('#time');await click('#total-2024')
+  await page.waitForFunction(()=>document.getElementById('minutesOut').textContent.endsWith('100%'))
+  await page.waitForTimeout(650)
+  await shot('total')
+  await click('#close-passage')
+  await page.locator('.modes').waitFor({state:'visible'})
+  check(await page.locator('.modes').isVisible(),'closing playback restores map modes')
+  check(!run.external.length,'no external ephemeris service')
+}

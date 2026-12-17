@@ -1,3 +1,4 @@
+import {passages} from './eclipse'
 import {globeLatitudeLimit} from '@dajiaohuang/orbcraft/view/navigation'
 import {lightingRange} from '@dajiaohuang/orbcraft/geodesy/earth-lighting'
 import type {EarthProjection, EarthView} from './earth'
@@ -46,16 +47,17 @@ export function readSession(hash:string,width:number,height:number,language:stri
   }
   const option=<T extends string>(name:string,set:readonly T[],fallback:T)=>set.find(item=>item===p.get(name))??fallback
   const lang=option('lang',['zh','en'] as const,language.toLowerCase().startsWith('zh')?'zh':'en')
+  const passage=passages.find(e=>e.id===p.get('event'))
   const projection=option('map',maps,'orthographic')
   const layers:Layers={coasts:false,lakes:false,rivers:false,borders:false,cities:false,grid:false,lighting:true,atmosphere:true,remote:false}
   for(const id of flags)if(id!=='remote')layers[id]=Boolean(num(id,Number(layers[id]),0,1))
   const view:EarthView={
-    width,height,projection,mode:option('mode',modes,'natural'),latitude:constrainLatitude(projection,num('lat',23,-90,90)),
-    longitude:num('lon',29,-180,180),zoom:num('z',fitZoom({width,height,projection}),0,14),atmosphere:layers.atmosphere,
+    width,height,projection,mode:option('mode',modes,'natural'),latitude:constrainLatitude(projection,num('lat',passage?.lat??23,-90,90)),
+    longitude:num('lon',passage?.lon??29,-180,180),zoom:num('z',fitZoom({width,height,projection})+(passage ? .45 : 0),0,14),atmosphere:layers.atmosphere,
     time:0,clouds:num('clouds',.52,0,1),seaLevel:num('sea',0,-1000,200),grid:layers.grid,lighting:layers.lighting,
     sun:[-13,0],
   }
-  const utc=num('t',Date.UTC(2026,2,20,13),...lightingRange)
+  const utc=num('t',passage?.utc??Date.UTC(2026,2,20,13),...lightingRange)
   const point=readCoordinates(p.get('pin')??'')
   return {lang,view,layers,utc,point}
 }

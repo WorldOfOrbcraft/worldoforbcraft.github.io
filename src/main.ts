@@ -1,3 +1,4 @@
+import {formatCoverage,lunarShadow,obscuration,passageAt,passages,span} from './eclipse'
 import {createEarthLighting, lightingRange, type EarthLighting} from '@dajiaohuang/orbcraft/geodesy/earth-lighting'
 import {createEarth, type Earth} from './earth'
 import {createCanvasEarth} from './canvasEarth'
@@ -35,6 +36,7 @@ function start(){
   const session=new AbortController(),{signal}=session
   let keyHeld=false,enabled=false,power:typeof powers[number]='auto',strength=1,radius=5
   let panned=false,hintTimer:number|undefined,toastTimer:number|undefined
+  let replay=!!passageAt(state.utc)
   let daySpeed=0,playUntil=0,live=false,light:EarthLighting|undefined,lightAt:ReturnType<typeof createEarthLighting>|undefined
   let firstLight=true,glost=false,pointNeedsTile=Boolean(state.point),clockFault=false
   let geo=projectionFor(view),showingProbe=false
@@ -107,6 +109,7 @@ function start(){
     if(lightAt){
       light=lightAt(state.utc)
       view.sun=light.sun
+      view.eclipse=lunarShadow(light)
     }
     change()
   }
@@ -189,6 +192,8 @@ function start(){
     pointNeedsTile=false
     say('place',selected?(state.lang==='zh'?selected.zh||selected.name:selected.name):t('地表采样','Surface sample'))
     say('location',coords(p.lon,p.lat,5))
+    const covered=obscuration(view.eclipse,p.lon,p.lat)
+    say('eclipse-probe',covered||passageAt(state.utc)?t('日面遮挡 ','Solar disc covered ')+formatCoverage(covered):'')
     say('height',here?Math.round(here.height).toLocaleString(state.lang)+' m':t('读取高程…','Reading height…'))
     const m=fields.field.sample(p.lon,p.lat)
     const sim=m&&Math.abs(m.heightDelta)>.5?t('模拟地形变化 ','Simulated change ')+Math.round(m.heightDelta)+' m':''
@@ -213,13 +218,34 @@ function start(){
     const metric=[resolution,extra.summary].filter(Boolean).join(' · ')
     say('backend',glost?t('正在恢复图形设备','Restoring graphics'):(webgl?'':t('兼容模式 · 近景仅探针','Canvas · detail in probe only')))
     say('quality',view.zoom>3||view.mode==='relief'||layers.remote?metric:busy?t('细化中','Refining'):'')
+    const playing=daySpeed>0,passage=passageAt(state.utc)
+    const visible=view.lighting&&(view.mode==='natural'||view.mode==='relief')
+    const fraction=obscuration(view.eclipse,view.longitude,view.latitude)
+    el('passage').hidden=!replay||!passage||!light||!visible||!!panel
+    if(replay&&passage){
+      readout('minutes',String(Math.round((state.utc-passage.utc)/60_000)))
+      input('minutes').setAttribute('aria-valuetext',stamp.slice(11)+' UTC')
+      say('passage-title',t(passage.zh,passage.en))
+      say('minutesOut',t('中心 ','Centre ')+formatCoverage(fraction))
+      const button=el('play-shadow')
+      button.title=playing?t('暂停','Pause'):state.utc===passage.utc||state.utc===passage.utc+span?t('回放 3 小时','Replay 3 hours'):t('播放至过境结束','Play to end')
+      button.setAttribute('aria-label',button.title)
+      if(button.dataset.playing!==String(playing)){
+        button.dataset.playing=String(playing)
+        button.innerHTML=icon(playing?'pause':'play')
+      }
+    }
     if(panel==='time'){
       if(document.activeElement!==input('instant'))readout('instant',stamp)
       if(document.activeElement!==input('hours'))readout('hours',String(Math.floor(state.utc/60000)%1440))
       say('hoursOut',stamp.slice(11)+' UTC')
       say('ephemeris',light?t('月相亮面 ','Moon illuminated ')+Math.round(light.illuminated*100)+'% · '+t('月距 ','Distance ')+Math.round(light.moonDistanceKm).toLocaleString(state.lang)+' km':clockFault?t('天文数据载入失败。已关掉日照。','Ephemeris unavailable. Lighting is off.'):t('正在读取星历','Reading ephemeris'))
       say('ephemeris-warning',state.utc>=Date.UTC(2027,11,18)?t('该日期使用固定自转时差，日照方位误差未知。','The Earth rotation offset is frozen for this date. Direction error is unknown.'):'')
-      const playing=daySpeed>0
+      for(const e of passages)input(e.id).disabled=!light
+      say('shadow-note',!light?'':passage||fraction?
+        t('视野中心 · 日面遮挡 ','At centre · Solar disc covered ')+formatCoverage(fraction)+
+          (visible?'':t('。在自然或地形模式下开启日照可见月影。','. Enable lighting in Natural or Relief to see the shadow.')):
+        t('选择日期前往中心线，点按地表可查看当地日面遮挡比例。','Choose a date to fly to the central line. Tap the map to sample local coverage.'))
       if(el('clock').dataset.playing!==String(playing)){
         el('clock').dataset.playing=String(playing)
         el('clock').innerHTML=icon(playing?'pause':'play')+(playing?t('暂停','Pause'):t('播放一天','Play day'))
@@ -387,8 +413,33 @@ function start(){
     on('release',stopCast)
     on('undo',()=>{fields.undo();change()})
     on('reset',()=>{fields.clear();change()})
+    for(const e of passages)on(e.id,()=>{
+      stopCast();unpin();nav.stop()
+      layers.lighting=view.lighting=input('lighting').checked=true
+      view.mode='natural';view.projection='orthographic'
+      replay=true;setDate(e.utc);fly(e.lon,e.lat,fitZoom(view)+.45);cameraChanged();updateFocus()
+      setPanel();readouts();el('play-shadow').focus({preventScroll:true})
+    })
+    on('close-passage',()=>{
+      daySpeed=0;replay=false;interfaceDirty=true;wake()
+      el('time').focus({preventScroll:true})
+    })
+    input('minutes').oninput=()=>{
+      const e=passageAt(state.utc)
+      if(e)setDate(e.utc+input('minutes').valueAsNumber*60_000)
+    }
+    on('play-shadow',()=>{
+      const e=passageAt(state.utc)
+      if(!e)return
+      if(daySpeed)daySpeed=0
+      else{
+        if(state.utc===e.utc||state.utc===e.utc+span)setDate(e.utc-span)
+        live=false;daySpeed=2*span/24;playUntil=e.utc+span
+      }
+      interfaceDirty=true;wake()
+    })
     on('now',()=>setDate(Date.now(),true))
-    on('clock',()=>{live=false;daySpeed=daySpeed?0:3600000;playUntil=Math.min(state.utc+86400000,lightingRange[1]);interfaceDirty=true;wake()})
+    on('clock',()=>{replay=false;live=false;daySpeed=daySpeed?0:3600000;playUntil=Math.min(state.utc+86400000,lightingRange[1]);interfaceDirty=true;wake()})
     input('hours').oninput=()=>setDate(Math.floor(state.utc/86400000)*86400000+input('hours').valueAsNumber*60000)
     input('instant').onchange=()=>setDate(input('instant').valueAsNumber)
     setPanel(panel);updateFocus();readouts()
@@ -407,6 +458,7 @@ function start(){
     if(key==='escape'){
       if(casting())stopCast()
       else if(panel)setPanel()
+      else if(!state.point&&!el('passage').hidden)el('close-passage').click()
       else unpin()
       return
     }

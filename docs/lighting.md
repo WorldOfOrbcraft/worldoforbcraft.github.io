@@ -28,3 +28,26 @@ from public JPL and IERS data. Cite JPL DE440 and the IERS when you publish resu
 
 To refresh the pack (after a new leap second, or to extend UT1), rebuild it with Orbcraft
 `tools/solar/lighting/build.py` and a newer finals2000A, then replace this file and update the hash above.
+
+## Solar eclipses
+
+Open [the 2024 total eclipse](https://worldoforbcraft.github.io/#lang=en&event=total-2024) or
+[the 2023 annular eclipse](https://worldoforbcraft.github.io/#lang=en&event=annular-2023).
+Under Illumination, choosing either date moves to the event's central line. The bottom
+bar replays a three-hour window in 24 seconds or steps through it minute by minute.
+Tap the globe for the local percentage. The bar shows the percentage at the map centre.
+
+The bookmarks come from the NASA GSFC path tables for
+[8 April 2024, 18:54 UT](https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2024Apr08Tpath.html)
+and [14 October 2023, 17:30 UT](https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2023Oct14Apath.html).
+The clock supplies the two geocentric positions at every UTC instant, also outside these examples.
+Both rendering paths convert the map's geodetic normal to a point on the reference ellipsoid.
+Orbcraft subtracts the local position from each light or caster position to compute parallax,
+then computes the area fraction covered on a uniform bright disc. Only the daylight side is considered.
+The Moon is a sphere. The model omits mountains, limb darkening and refraction. A small residual
+brightness is retained for display. Local percentages describe the geometry independently of that
+brightness, atmospheric effects and the historical cloud image. Use the NASA tables for contact times.
+
+Run `rtk proxy node tools/check-earth.mjs --eclipse` after the site build.
+Add `--canvas` to test the fallback or `--live` for Pages. The check samples the rendered centre,
+exercises the timeline, switches events and reads a point on both desktop and phone layouts.

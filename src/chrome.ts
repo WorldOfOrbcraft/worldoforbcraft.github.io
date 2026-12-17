@@ -1,3 +1,4 @@
+import {passages} from './eclipse'
 import {icon,type Icon} from './symbols'
 import type {EarthMode, EarthProjection} from './earth'
 import type {NavigationTool} from './navigation'
@@ -58,6 +59,13 @@ export function chrome(lang:Lang){
  <div class="glass zoom">${tool('home','home',t('回到全景','Whole Earth'))}${tool('plus','plus',t('放大','Zoom in'))}${tool('minus','minus',t('缩小','Zoom out'))}</div>
  <div class="bottom">
    <div class="hint" id="hint"></div>
+   <div class="glass" id="passage" hidden>
+    ${tool('play-shadow','play',t('回放 3 小时','Replay 3 hours'))}
+    <label><span><span id="passage-title"></span><output id="minutesOut" for="minutes" dir="ltr"></output></span>
+     <input type="range" id="minutes" min="-90" max="90" step="1" aria-label="${t('月影过境时间','Eclipse time')}">
+    </label>
+    ${tool('close-passage','close',t('收起回放','Close replay'))}
+   </div>
    <div class="glass modes" role="group" aria-label="${t('底图','Base map')}">
     ${modes.map(mode=>`<button type="button" data-mode="${mode}">${icon(mode)}<span>${l(mode)}</span></button>`).join('')}
    </div>
@@ -69,7 +77,7 @@ export function chrome(lang:Lang){
  <div id="probe" class="glass" hidden>
    <div class="panel-head"><h2 id="place"></h2>${tool('unpin','close',t('取消标记','Remove pin'))}</div>
    <div id="location" dir="ltr"></div><strong id="height"></strong>
-   <div id="spill"></div><div id="sim"></div><small id="probe-source"></small>
+   <div id="spill"></div><div id="eclipse-probe"></div><div id="sim"></div><small id="probe-source"></small>
    <button type="button" id="approach" class="text-button">${t('拉近这里','Zoom to point')} ${icon('arrow')}</button>
  </div>
  <div class="status" aria-live="polite"><span id="backend"></span><span id="quality"></span></div>
@@ -90,6 +98,11 @@ export function chrome(lang:Lang){
    ${range('hours',t('时刻','Time of day'),0,1439)}
    <div class="row"><button type="button" class="button" id="now">${t('此刻','Now')}</button><button type="button" class="button" id="clock"></button></div>
    <p id="ephemeris"></p><p id="ephemeris-warning"></p>
+  </div>
+  <div class="section">
+   <div>${t('月影过境','Solar eclipses')}</div>
+   <div class="row">${passages.map(e=>`<button type="button" class="button" id="${e.id}">${t(e.zh,e.en)}</button>`).join('')}</div>
+   <p id="shadow-note"></p>
   </div>
   <div class="section">${toggle('lighting')+toggle('atmosphere')+range('clouds',t('云层','Cloud cover'),0,100)}
    <p>${t('日期控制日照方向。地表、云与夜光分别为 2004、2002 和 2016 年的合成影像。','The date sets the Sun’s direction. Surface, cloud and night imagery are composites from 2004, 2002 and 2016.')}</p>

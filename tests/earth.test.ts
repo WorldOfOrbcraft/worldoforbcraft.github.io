@@ -59,7 +59,8 @@ test('each fragment carries its own inverse, and only the globe defines the limb
     expect(source).toContain('vec3 sampleDetail(')
     expect(source.includes('#define ORTHO 1')).toBe(id === 'orthographic')
     expect(source).not.toContain('#define PROBE 1')
-    for (const name of earthUniformNames) expect(source).toContain(name)
+    // Array uniforms are looked up by their first element and declared with their capacity.
+    for (const name of earthUniformNames) expect(source).toContain(name === 'ocCasters[0]' ? 'ocCasters[4]' : name)
   }
   expect(earthFragment(EARTH_INVERSES.mercator, {probe: true})).toContain('#define PROBE 1')
   expect(earthVertex).toContain('gl_VertexID')

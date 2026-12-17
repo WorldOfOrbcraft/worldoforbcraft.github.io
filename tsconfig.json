@@ -44,6 +44,9 @@
       "@dajiaohuang/orbcraft/solar/surface": [
         "../orbcraft/src/solar/surface.ts"
       ],
+      "@dajiaohuang/orbcraft/geodesy/bodies": [
+        "../orbcraft/src/geodesy/bodies.ts"
+      ],
       "@dajiaohuang/orbcraft/geodesy/earth-lighting": [
         "../orbcraft/src/geodesy/earthLighting.ts"
       ],

@@ -19,6 +19,7 @@
 // images are kept at 1024 × 512 with a box-filtered pyramid (about 2.8 MB each) and resolved from the pyramid by
 // footprint, so a zoomed-out view does not shimmer; the day image is the only fetch at start (one 241 kB file), the night
 // image is fetched only when the night side or the night mode is actually shown.
+import {transmission} from './eclipse'
 import {geoPath} from 'd3-geo'
 import type {PlanetForces} from '@dajiaohuang/orbcraft/simulation/forces'
 import {gridStep, pixelsPerRadian} from './earth'
@@ -189,6 +190,7 @@ function thermal(t: number) {
 interface Fields { w: number, h: number, delta?: Float32Array, wave?: Float32Array, heat?: Float32Array, shake?: Float32Array }
 
 interface ShadeParams {
+  eclipse?: EarthView['eclipse']
   mode: 0 | 1 | 2 | 3
   lighting: boolean
   atmosphere: boolean
@@ -393,6 +395,10 @@ function shade(p: ShadeParams, rw: number, rh: number, dir: Float32Array, mask: 
       }
     }
 
+    if (p.eclipse && lit0 && mu>0 && (mode===0||mode===2)) {
+      const visible = .012 + .988*transmission(p.eclipse,x,y,z)
+      cr*=visible;cg*=visible;cb*=visible
+    }
     // Molten rock and impact melt (a simplified glow, no crack texture), then seismic shimmer.
     if (heatF && mode !== 3) {
       const heat = grid(heatF, fw, fh, u, v)
@@ -460,6 +466,7 @@ function surface(width: number, height: number, readback: boolean): Surface | un
 }
 
 interface Key {
+  eclipse?: EarthView['eclipse']
   projection: string, width: number, height: number, longitude: number, latitude: number, zoom: number
   cw: number, ch: number, mode: number, lighting: boolean, atmosphere: boolean, sunLon: number, sunLat: number, sea: number
   forces?: PlanetForces, terrain: number, wave: number, heat: number, shake: number, overview?: Int16Array
@@ -469,7 +476,7 @@ interface Key {
 function sameKey(a: Key, b: Key): boolean {
   return a.projection === b.projection && a.width === b.width && a.height === b.height && a.longitude === b.longitude
     && a.latitude === b.latitude && a.zoom === b.zoom && a.cw === b.cw && a.ch === b.ch && a.mode === b.mode
-    && a.lighting === b.lighting && a.atmosphere === b.atmosphere && a.sunLon === b.sunLon && a.sunLat === b.sunLat
+    && a.eclipse === b.eclipse && a.lighting === b.lighting && a.atmosphere === b.atmosphere && a.sunLon === b.sunLon && a.sunLat === b.sunLat
     && a.sea === b.sea && a.forces === b.forces && a.terrain === b.terrain && a.wave === b.wave && a.heat === b.heat
     && a.shake === b.shake && a.overview === b.overview && a.epoch === b.epoch
 }
@@ -599,7 +606,7 @@ export function createCanvasEarth(canvas: HTMLCanvasElement, onChange: () => voi
     const mode = MODE_IDS[view.mode] ?? 0
     const key: Key = {
       projection: view.projection, width: cssW, height: cssH, longitude: view.longitude, latitude: view.latitude, zoom: view.zoom,
-      cw, ch, mode, lighting: !!view.lighting, atmosphere: !!view.atmosphere, sunLon: sun[0], sunLat: sun[1],
+      cw, ch, mode, eclipse:view.eclipse, lighting: !!view.lighting, atmosphere: !!view.atmosphere, sunLon: sun[0], sunLat: sun[1],
       sea: Number.isFinite(view.seaLevel) ? view.seaLevel : 0, forces: fields ? forces : undefined,
       terrain: fields ? forces.revision.terrain : 0, wave: fields ? forces.revision.wave : 0, heat: fields ? forces.revision.heat : 0,
       shake: fields ? forces.revision.shake : 0, overview: ovr, epoch,
@@ -634,7 +641,7 @@ export function createCanvasEarth(canvas: HTMLCanvasElement, onChange: () => voi
       const level = Math.max(0, Math.round(lod + .3))
       const stats = shade({
         mode, lighting: key.lighting, atmosphere: key.atmosphere, ortho: view.projection === 'orthographic',
-        sun: [cp * cl, cp * sl, sp], camera: [Math.cos(camLat) * Math.cos(camLon), Math.cos(camLat) * Math.sin(camLon), Math.sin(camLat)],
+        eclipse:view.eclipse, sun: [cp * cl, cp * sl, sp], camera: [Math.cos(camLat) * Math.cos(camLon), Math.cos(camLat) * Math.sin(camLon), Math.sin(camLat)],
         camLon, sea: key.sea, time: (view.time || 0) % 3600, day: images.day, night: images.night, overview: ovr,
         dayLevel: level, nightLevel: level, fields,
       }, rw, rh, directions.dir, directions.mask, image.data)

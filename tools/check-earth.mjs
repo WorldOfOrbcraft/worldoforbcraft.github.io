@@ -1,5 +1,5 @@
 // Exercise the actual Pages build, including its module worker, on a secure origin.
-// node tools/check-earth.mjs [--live] [--remote] [--quick] [--canvas] [--swift]
+// node tools/check-earth.mjs [--live] [--remote] [--quick] [--canvas] [--swift] [--eclipse]
 import {chromium} from '../../orbcraft/node_modules/playwright/index.mjs'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {resolve,sep,extname} from 'node:path'
@@ -39,8 +39,8 @@ try{
   const check=(ok,msg)=>{assert.ok(ok,msg);console.log('ok',name,msg);run.checks.push(msg)}
   const click=selector=>page.locator(selector).first().click()
   try{
-    await page.goto(site+(opt('remote')?'#lon=7.65&lat=45.98&z=11.6':''))
-    await page.locator('.modes').waitFor()
+    await page.goto(site+(opt('remote')?'#lon=7.65&lat=45.98&z=11.6':opt('eclipse')?'#event=total-2024':''))
+    await page.locator('.modes').waitFor({state:opt('eclipse')?'attached':'visible'})
     await page.locator('#loading').waitFor({state:'hidden'})
     run.timing.interactive=Date.now()-start
     // The first globe is interactive while high-resolution layers stream from Pages.
@@ -57,6 +57,11 @@ try{
     check(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'no horizontal overflow')
     check(!run.external.length,'only local assets by default')
     check(!run.files.some(f=>f.includes('paleo/')),'no ancient frames before opening')
+    if(opt('eclipse')){
+      const {checkEclipse}=await import('./eclipse-flow.mjs')
+      await checkEclipse({page,check,click,shot,mobile,run,canvas:opt('canvas')})
+      continue
+    }
     if(opt('quick'))continue
     const runChecks=await import('./earth-flow.mjs')
     await runChecks.exercise({page,check,click,shot,context,mobile,run,folder,remote:opt('remote'),canvas:opt('canvas')})

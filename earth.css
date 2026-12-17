@@ -68,6 +68,15 @@ kbd{font:12px/17px var(--mono);min-width:18px;padding:0 3px;background:#a2c6ed10
 .hint,#hud .locator,.status{color:#c1d1e2;font-size:12px;font-weight:440;text-shadow:0 1px 4px #000,0 2px 12px #000}
 .hint{margin:0 auto 13px;white-space:nowrap;opacity:.88;letter-spacing:.015em;transition:opacity .35s}
 .hint.dim{opacity:0}
+#passage{width:100%;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:17px}
+#passage .tool{width:44px;height:44px;flex-shrink:0}
+#passage #play-shadow{background:#d5edff;color:#071c2e;border-radius:14px}
+#passage label{flex:1;min-width:0;display:grid;grid-template-rows:18px 28px;padding-top:3px}
+#passage label>span{display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:12px}
+#passage input{height:28px}
+#minutesOut{font:12px var(--mono);color:var(--blue)}
+#passage:not([hidden])~.modes,.bottom:has(#passage:not([hidden])) .hint{display:none}
+#passage:not([hidden]){width:min(416px,calc(100vw - 24px))}
 .modes{padding:5px;gap:3px;border-radius:20px}
 .modes button{height:40px;padding:0 17px;font-weight:510;white-space:nowrap;font-size:13px;letter-spacing:.015em;color:#becfe0;border-radius:14px}
 .modes button[aria-pressed=true]{color:#071c2e;background:#d5edff;box-shadow:0 1px 10px #4caaff1a}
@@ -167,6 +176,7 @@ h3,.date{font-size:13px;line-height:1.5;font-weight:520}
  #home{margin:0 3px 0 0}
  #home::after{display:none}
  .bottom{max-width:calc(100% - 24px);width:392px}
+ #passage:not([hidden]){width:100%}
  .modes{width:100%;padding:4px;gap:1px;border-radius:17px}
  .modes button{flex:1 1 0;padding:0 4px;font-size:11.5px;gap:5px;line-height:1;height:42px}
  .modes svg{width:16px}
