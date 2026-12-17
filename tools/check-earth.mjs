@@ -16,9 +16,15 @@ try{
   const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},
     locale:mobile?'zh-CN':'en-US',hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1,acceptDownloads:true})
   const name=mobile?'mobile':'desktop'
-  const run={name,errors:[],checks:[],external:[],files:[]};report.push(run)
+  const run={name,errors:[],checks:[],external:[],files:[],timing:{},requests:[]};report.push(run)
   const page=await context.newPage()
   page.setDefaultTimeout(18000)
+  const start=Date.now()
+  page.on('requestfinished',req=>{
+    if(!req.url().startsWith(site))return
+    const {responseStart,responseEnd}=req.timing()
+    run.requests.push({file:req.url().slice(site.length),headers:Math.round(responseStart),finished:Math.round(responseEnd)})
+  })
   page.on('pageerror',e=>{console.log(e.stack);run.errors.push(String(e))})
   page.on('console',msg=>{if(['warning','error'].includes(msg.type()))console.log(msg.type(),msg.text().slice(0,280));if(msg.type()==='error')run.errors.push(msg.text())})
   page.on('request',req=>{const url=req.url();if(url.startsWith(site))run.files.push(url.slice(site.length));else if(/^https?:/.test(url))run.external.push(url)})
@@ -36,7 +42,11 @@ try{
     await page.goto(site+(opt('remote')?'#lon=7.65&lat=45.98&z=11.6':''))
     await page.locator('.modes').waitFor()
     await page.locator('#loading').waitFor({state:'hidden'})
-    await page.waitForFunction(()=>!document.querySelector('#quality')?.classList.contains('loading'))
+    run.timing.interactive=Date.now()-start
+    // The first globe is interactive while high-resolution layers stream from Pages.
+    await page.waitForFunction(()=>!document.querySelector('#quality')?.classList.contains('loading'),null,{timeout:opt('live')?60000:18000})
+    run.timing.refined=Date.now()-start
+    console.log('time to interaction and refinement (ms)',name,run.timing)
     await page.waitForTimeout(500)
     await shot('start')
     if(!mobile&&opt('cover')){

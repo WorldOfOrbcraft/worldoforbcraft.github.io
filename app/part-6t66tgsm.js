@@ -1,4 +1,4 @@
-import{re,h,O,Z,ie,oe,w,F,b,D,L}from"./part-tnh568cp.js";import{ae,se,J,j,X,le}from"./part-0ypxn786.js";import{r,m,a,S}from"./part-nj1xpy4v.js";function ft(o,i,u,e,c=!1,T=0,x=u.height){let n=Z(o),f=c&&u.camera&&o.scale()<1e6&&(i==="natural-earth"||i==="equal-earth"||i==="equirectangular")?O(i,{longitude:0,latitude:0,zoom:u.camera.zoom},u.viewport):void 0,E=u.viewport.width/2,g=[0,0];for(let A=Math.max(0,T);A<Math.min(x,u.height);A++){g[1]=(A+0.5)*u.viewport.height/u.height;let R=0;if(f?.invert){let I=f.invert([E,g[1]]);if(I&&Math.abs(I[1])<89.99){let B=f([180,I[1]]);if(B&&Math.abs(B[1]-g[1])<0.000001)R=B[0]-E-0.5}}for(let I=0;I<u.width;I++){if(g[0]=(I+0.5)*u.viewport.width/u.width,Math.abs(g[0]-E)<R){let _=o.invert(g);if(_&&Number.isFinite(_[0])&&Math.abs(_[1])<89.99){_[0]=r(_[0]),e((A*u.width+I)*4,_);continue}}let B=ie(o,i,g,n);if(B)e((A*u.width+I)*4,B)}}}function Ye(o,i,u,e,c,T){if(c&&T!==void 0)c.visit(T,o,i,u,e);else ft(o,i,u,e)}var Qe=`
+import{re,h,O,Z,ie,oe,w,F,b,D,L}from"./part-b1yxqr1m.js";import{ae,se,J,j,X,le}from"./part-0ypxn786.js";import{r,m,a,S}from"./part-nj1xpy4v.js";function ft(o,i,u,e,c=!1,T=0,x=u.height){let n=Z(o),f=c&&u.camera&&o.scale()<1e6&&(i==="natural-earth"||i==="equal-earth"||i==="equirectangular")?O(i,{longitude:0,latitude:0,zoom:u.camera.zoom},u.viewport):void 0,E=u.viewport.width/2,g=[0,0];for(let A=Math.max(0,T);A<Math.min(x,u.height);A++){g[1]=(A+0.5)*u.viewport.height/u.height;let R=0;if(f?.invert){let I=f.invert([E,g[1]]);if(I&&Math.abs(I[1])<89.99){let B=f([180,I[1]]);if(B&&Math.abs(B[1]-g[1])<0.000001)R=B[0]-E-0.5}}for(let I=0;I<u.width;I++){if(g[0]=(I+0.5)*u.viewport.width/u.width,Math.abs(g[0]-E)<R){let _=o.invert(g);if(_&&Number.isFinite(_[0])&&Math.abs(_[1])<89.99){_[0]=r(_[0]),e((A*u.width+I)*4,_);continue}}let B=ie(o,i,g,n);if(B)e((A*u.width+I)*4,B)}}}function Ye(o,i,u,e,c,T){if(c&&T!==void 0)c.visit(T,o,i,u,e);else ft(o,i,u,e)}var Qe=`
 :host {color-scheme:dark; --night:#08131d; --line:#cbe5f02a; --fog:#a6bac9; --bright:#98e7d7; --sand:#f1c196}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -59,21 +59,38 @@ select{width:100%;border:1px solid var(--line);background:#102331;padding-left:8
 details{font-size:12px;color:#adc2ce;overflow-wrap:anywhere}
 details p{margin-top:8px;white-space:pre-line}
 summary{cursor:pointer;color:#d7e4eb}
-#sources{display:grid;gap:5px;margin-top:10px}
+#sources{display:grid;gap:6px;margin-top:10px}
+#compare-wrap{display:flex;align-items:center;gap:8px;cursor:pointer}
+#compare{margin:0;accent-color:var(--bright)}
 #credit{font-size:11px;line-height:1.5;margin-top:auto;overflow-wrap:anywhere}
 #credit:empty{display:none}
 @media(max-width:780px),(max-height:540px){
   dialog{width:100%;height:100dvh;border:none;border-radius:0}
-  header{padding:7px 8px;gap:5px}
+  header{padding:6px;gap:6px}
   strong{display:none}
-  nav{gap:1px;scrollbar-width:none}
-  nav button{font-size:12px;padding:4px 6px}
-  .tools{top:8px;left:8px}
-  #probe{top:9px;right:8px;font-size:10px;max-width:49%;padding:4px 6px}
+  nav{gap:6px;scrollbar-width:none}
+  nav button{font-size:12px;padding:4px;letter-spacing:0}
+  button,select,.actions button,.tools button,#close,#prev,#next{min-width:40px;min-height:40px}
+  .tools{top:8px;left:8px;gap:6px}
+  #probe{top:9px;right:8px;font-size:10px;max-width:calc(100% - 208px);white-space:pre-line;overflow-wrap:anywhere;padding:4px 6px}
+  input[type=range]{height:40px}
+  #levels .actions{margin-top:6px}
+  summary,#compare-wrap{min-height:40px;padding:10px 0}
+  #sources a{min-height:40px;display:flex;align-items:center}
+  #compare{width:24px;height:24px;flex:none}
   aside{gap:10px;padding:14px 18px}
   footer{padding:8px 12px;gap:10px}
   .steps{gap:7px}
   #readout{font-size:11px;max-width:45%;white-space:normal;text-align:right}
+}
+@media(max-width:480px) and (orientation:portrait) {
+  dialog:lang(en) nav{flex-wrap:wrap}
+  dialog:lang(en) nav button{flex:auto}
+}
+@media(max-width:370px) and (orientation:portrait) {
+  nav{flex-wrap:wrap}
+  nav button{flex:auto}
+  #probe{top:62px;max-width:calc(100% - 16px)}
 }
 @media(max-width:780px) and (orientation:portrait) {
   main{grid-template-columns:100%;grid-template-rows:minmax(45%,1fr) min(40dvh,380px)}
