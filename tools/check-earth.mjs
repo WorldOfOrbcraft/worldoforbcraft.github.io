@@ -1,5 +1,5 @@
 // Exercise the actual Pages build, including its module worker, on a secure origin.
-// node tools/check-earth.mjs [--live] [--remote] [--quick] [--canvas] [--swift] [--eclipse]
+// node tools/check-earth.mjs [--live] [--remote] [--quick] [--canvas] [--swift] [--eclipse] [--water]
 import {chromium} from '../../orbcraft/node_modules/playwright/index.mjs'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {resolve,sep,extname} from 'node:path'
@@ -57,6 +57,11 @@ try{
     check(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),'no horizontal overflow')
     check(!run.external.length,'only local assets by default')
     check(!run.files.some(f=>f.includes('paleo/')),'no ancient frames before opening')
+    if(opt('water')){
+      const {checkWater}=await import('./water-flow.mjs')
+      await checkWater({page,check,click,shot,mobile,run,canvas:opt('canvas')})
+      continue
+    }
     if(opt('eclipse')){
       const {checkEclipse}=await import('./eclipse-flow.mjs')
       await checkEclipse({page,check,click,shot,mobile,run,canvas:opt('canvas')})

@@ -1,0 +1,42 @@
+{
+  "sourceUrl": "https://web.archive.org/web/20240509231232/https://neo.gsfc.nasa.gov/archive/bluemarble/bmng/landmask/",
+  "credit": "NASA Earth Observatory / NASA Goddard Space Flight Center; Blue Marble: Next Generation land/water mask from the MODIS land product internal mask (Stöckli, Vermote, Saleous, Simmon and Herring 2006, EOS 87(5):49, 55), distributed by NASA Earth Observations (NEO). Use does not imply NASA endorsement.",
+  "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "description": "Blue Marble: Next Generation water mask (world.watermask.21600x10800.png, NASA NEO archive bmng/landmask/, dated 2009-05-15 in the archived directory listing). The BMNG user's manual (section 1.5 Landmask, page 3) says the watermask uses the MODIS land product internal mask and separates all water bodies, including rivers, lakes and oceans, from land; the mask is time-invariant, uses the BMNG geographic (Plate Carrée, WGS84) grid of the same table, and stores land as 255 and water as 0 at 86400x43200, with subsampled PNG files. In this 21600x10800 PNG every value equals floor(255*n/16), where n is the number of land pixels in the matching 4x4 block of the 86400x43200 binary mask (checked for every pixel against the archived world.watermask.86400x43200.bin.gz), so its 17 grey levels are exact 1/16 land shares. It is a static land/water classification for a 2000s MODIS epoch, not a measurement of current shorelines, sea ice, tides, sea level, depth or water colour. Orbcraft published levels (widths 512, 2048, 4096, 8192, each the width of a colour level of this body, 2:1, pixel-is-area, edges on -180/+180 east-positive longitude and +90/-90 latitude, cell centres at -180 + (x + 0.5) * 360 / width east and 90 - (y + 0.5) * 180 / height north): raw unsigned 8-bit, one byte per cell, row-major from the north-west cell (west to east, north to south), wrapped in a bare gzip stream. 0 = land, 255 = water, a value between is the exact share of the cell's longitude-latitude footprint that the source marks as water, times 255, rounded to the nearest integer (ties to even); shares under 1/510 round to 0 and over 509/510 to 255. Computed directly from the 21600x10800 PNG whose sha256 is in this entry by exact area weights, never upsampled; there is no no-data value because the source covers every pixel. The sha256 in this entry identifies that source PNG; each level's sha256 identifies the published .u8.gz bytes and its decodedSha256 the decompressed grid (width*height bytes), for a client whose HTTP stack already gunzipped it. Meaning and limits: water here is a fixed geographic class (ocean, seas, lakes and the rivers the 500 m mask resolves), for showing open water where the colour layer is shown. It is independent of the colour image and its alpha: it never marks, fills or overrides missing colour, and where a colour level is transparent the renderer's no-data treatment wins. Ice shelves (Ross, Ronne-Filchner, Amery, Larsen) are land in this mask; perennial and seasonal sea ice are not represented, so the Arctic Ocean is water. Lakes and coastlines are those of the source epoch (for example the Aral Sea and Lake Eyre are drawn as water), not today's. Known source artefacts, kept unedited: (1) a false land wedge on the antimeridian's east edge: the last 12 columns (179.8E to 180E) hold 4508 pixels with land between 67.11S and 78.39S (3136 pixel-equivalents, against 313 in the first 12 columns west of 180), over open Ross Sea that the BMNG colour image shows as sea, and 1474 pixels with partial land between 83.64N and 89.94N where the west edge has none; north of 77.14S the edges disagree on 572 rows, so the antimeridian is discontinuous there; (2) a ring of partial water on the Antarctic plateau: the source row centred at 89.008S marks 20762 of 21600 pixels partly water (mostly 4 of 16 sub-pixels, 22.8% of the row), which shows as about 9% water (value 22-24) along 89.01S at the 8192 level; (3) the southernmost row (89.992S) has 14082 pixels with partial water, up to 73 at the 8192 level's last row. Kept as NASA published them; nothing is edited, so a renderer that must not show water there should mask those latitudes itself. Water covers 71.41% of the sphere's area at the 8192-wide level (71.41% in the source, area-weighted by cos(latitude)). Source documentation and the archived NEO directory listing are preserved under earth/evidence/.",
+  "downloadUrl": "https://web.archive.org/web/20240509231512id_/https://neo.gsfc.nasa.gov/archive/bluemarble/bmng/landmask/world.watermask.21600x10800.png",
+  "sha256": "a409f2595be648ecb85485fae03653cb6ab5e2e8f0d7a90353ff462e4b8e407e",
+  "levels": [
+    {
+      "file": "water-512.u8.gz",
+      "width": 512,
+      "height": 256,
+      "bytes": 29602,
+      "sha256": "3458e34487cc516de069203422c04e14748200179051d6185f87af22dacabf1a",
+      "decodedSha256": "e79d2d5f56458ab9493524cca508b9ddd4609a7bd4d0d2939e32035369771136"
+    },
+    {
+      "file": "water-2048.u8.gz",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 246949,
+      "sha256": "3f0e6cba4f39e6b3797c3d6fa65e5ce878f24a861c1170e11c6b5e789fcd4199",
+      "decodedSha256": "82e6026f6a1d1100162eb2f3e337909fe5a81e4698525c0d210644b37ab8830b"
+    },
+    {
+      "file": "water-4096.u8.gz",
+      "width": 4096,
+      "height": 2048,
+      "bytes": 669852,
+      "sha256": "2a68182325410df04bb08bf24ae9a1cfd73530dd3a8e97edc7d104f4fa2b1f5f",
+      "decodedSha256": "82ef0f08882b7f27a185d608902565ae9093d110b9c422ddbc5ff55d69800ef0"
+    },
+    {
+      "file": "water-8192.u8.gz",
+      "width": 8192,
+      "height": 4096,
+      "bytes": 1803794,
+      "sha256": "6a58bf4cec569c94856d28730f6bc9128724037eec723ea15657521695a320c4",
+      "decodedSha256": "96d421056832039fbf42e54d7f298f07444f81d1f997cd2ef4765041671219d0"
+    }
+  ]
+}

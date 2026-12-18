@@ -1,0 +1,2066 @@
+{
+  "id": "juye-gsw-observed",
+  "version": 1,
+  "nameEn": "East Juyan Lake (Sogo Nuur), dried and refilled, observed 1990–2021 (JRC Global Surface Water)",
+  "nameZh": "东居延海（苏泊淖尔）干涸与再蓄水实测 1990–2021（JRC 全球地表水）",
+  "planet": {
+    "id": "earth",
+    "radiusM": 6371008.8,
+    "coordinates": "body-fixed-east-north-degrees",
+    "frame": "WGS 84 geographic (EPSG:4326) as distributed by JRC; Landsat geolocation, no shift applied"
+  },
+  "kind": "satellite-observation",
+  "defaultStage": "y2019",
+  "timeline": [
+    "y1990",
+    "y1991",
+    "y1992",
+    "y1998",
+    "y2001",
+    "y2002",
+    "y2005",
+    "y2019",
+    "y2021"
+  ],
+  "bbox": [
+    101.1958,
+    42.2403,
+    101.3393,
+    42.3398
+  ],
+  "focus": {
+    "longitude": 101.251,
+    "latitude": 42.301,
+    "note": "an interior point of the permanent lake in the default stage"
+  },
+  "bed": {
+    "file": "stages/bed.geojson",
+    "sha256": "c905fcecbc745759afb6700dfd56dfc683902b5ff310ffef09e1c0353bb6c5a3",
+    "areaKm2": 63.5,
+    "seed": [
+      101.25,
+      42.29
+    ],
+    "rule": "The 8-connected component of the GSW 1984–2021 maximum water extent (extent = 1) that contains the seed. Data-derived, not drawn by hand: every pixel GSW ever saw as water and that touches the lake. It includes the short Donghe inlet reach at its southern tip."
+  },
+  "stateLegend": {
+    "permanent-water": "main layer has GSW class 3 water",
+    "seasonal-only": "main layer EMPTY; water existed for part of the year (context layer 'seasonal')",
+    "no-water-observed": "main layer EMPTY; no water reaching the detection floor in any valid observation of the year (sub-threshold pixels in the context layer 'belowThreshold'), backed by the monthly history (method.dryEvidence); the unobserved rest of the bed is in the context layer 'noData'",
+    "insufficient": "main layer EMPTY and dryness NOT asserted (no water class, but too little observed or no monthly evidence)"
+  },
+  "emptyStages": [
+    "y1992",
+    "y2001",
+    "y2002"
+  ],
+  "stages": [
+    {
+      "id": "y1990",
+      "labelZh": "1990 年：东居延海尚有湖面",
+      "labelEn": "1990: East Juyan still a lake",
+      "ageMa": null,
+      "dateLabel": "1990",
+      "ageNote": "Calendar year 1990 aggregate (Landsat 5). The first year in GSW v1.4 with most of the bed observed: 1984–1986 and 1989 have no valid observation on the bed, and in 1987–1988 about half of it, including the lake centre, is unobserved, so no earlier stage is shown. The GSW Monthly History observes the bed only in August and September 1990, so 'permanent' here means water in both of those months, not a measured year-round lake.",
+      "levelNote": "No water level (none measured or modelled). Permanent water drawn: 28.9 km², every GSW class 3 pixel on the bed along exact pixel edges (nothing dropped, filled or simplified). Seasonal water 2.7 km², observed not-water 20.4 km², no valid observation 11.6 km² of the 63.5 km² bed (82% observed). GSW Monthly History 1990: months observing at least half the bed: 8, 9 (2 of them April–October); months with water on the bed: 8, 9. Cross-check: Ma et al. 2024 give 54.39 km² for 1990 (NDWI lake extent); GSW permanent + seasonal on the bed is 31.6 km².",
+      "levelNoteZh": "无水位（未测量、未模拟）。绘出永久水体 28.9 km²，即湖床内全部 GSW 第 3 类像元，沿像元边界精确绘制（不删碎斑、不填空隙、不简化）。湖床 63.5 km² 中，季节性水体 2.7 km²，有观测非水 20.4 km²，无有效观测 11.6 km²（观测覆盖 82%）。 GSW 月度历史 1990：观测到一半以上湖床的月份：8、9（其中 4–10 月 2 个）；湖床有水的月份：8、9。 对照：Ma 等 2024 给出 1990 年 54.39 km²（NDWI 湖泊范围）；本湖床 GSW 永久＋季节性为 31.6 km²。",
+      "levelM": null,
+      "state": "permanent-water",
+      "empty": false,
+      "file": "stages/y1990.geojson",
+      "sha256": "082b131d8d0a4ffd7687e86d13e4967d0ee37198edd7907be03dcc607d75ed51",
+      "contextFile": "stages/y1990.context.geojson",
+      "contextSha256": "038295c07eebfbf4d7e1e1b07e697c7fe9cf0f4a6bb3bc006f60a99679ba1676",
+      "areaKm2": 28.9,
+      "permanentClassKm2": 28.9,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 2.7,
+      "noDataKm2": 11.55,
+      "observedNotWaterKm2": 20.4,
+      "observedFraction": 0.818,
+      "pixels": {
+        "permanent": 50523,
+        "seasonal": 4742,
+        "noData": 20201,
+        "notWater": 35597
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1990/yearlyClassification1990-0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          8,
+          9
+        ],
+        "openWaterSeasonMonthsObserved": [
+          8,
+          9
+        ],
+        "monthsWithWater": [
+          8,
+          9
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.996,
+          0.924,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          31.38,
+          30.05,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y1991",
+      "labelZh": "1991 年：湖面退缩",
+      "labelEn": "1991: shrinking",
+      "ageMa": null,
+      "dateLabel": "1991",
+      "ageNote": "Calendar year 1991 aggregate (Landsat 5). Only the centre holds water in every valid observation; more of the bed is water in only some of them (seasonal, see the context layer).",
+      "levelNote": "No water level (none measured or modelled). Permanent water drawn: 10.8 km², every GSW class 3 pixel on the bed along exact pixel edges (nothing dropped, filled or simplified). Seasonal water 12.2 km², observed not-water 34.2 km², no valid observation 6.3 km² of the 63.5 km² bed (90% observed). GSW Monthly History 1991: months observing at least half the bed: 3, 8, 9 (2 of them April–October); months with water on the bed: 3, 8, 9. Cross-check: Ma et al. 2024 give 31.72 km² for 1991 (NDWI lake extent); GSW permanent + seasonal on the bed is 23.0 km².",
+      "levelNoteZh": "无水位（未测量、未模拟）。绘出永久水体 10.8 km²，即湖床内全部 GSW 第 3 类像元，沿像元边界精确绘制（不删碎斑、不填空隙、不简化）。湖床 63.5 km² 中，季节性水体 12.2 km²，有观测非水 34.2 km²，无有效观测 6.3 km²（观测覆盖 90%）。 GSW 月度历史 1991：观测到一半以上湖床的月份：3、8、9（其中 4–10 月 2 个）；湖床有水的月份：3、8、9。 对照：Ma 等 2024 给出 1991 年 31.72 km²（NDWI 湖泊范围）；本湖床 GSW 永久＋季节性为 23.0 km²。",
+      "levelM": null,
+      "state": "permanent-water",
+      "empty": false,
+      "file": "stages/y1991.geojson",
+      "sha256": "bc40265eff9ad7fd00e005ff3413757df00d4bba974e31dff1c2b34f8fd0cbe5",
+      "contextFile": "stages/y1991.context.geojson",
+      "contextSha256": "eb2792ccf7277536c30ff898350e5dd0c39c871a64378572afa7579ca7f8f6cb",
+      "areaKm2": 10.8,
+      "permanentClassKm2": 10.8,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 12.2,
+      "noDataKm2": 6.33,
+      "observedNotWaterKm2": 34.2,
+      "observedFraction": 0.9,
+      "pixels": {
+        "permanent": 18827,
+        "seasonal": 21393,
+        "noData": 11079,
+        "notWater": 59764
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1991/yearlyClassification1991-0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          3,
+          8,
+          9
+        ],
+        "openWaterSeasonMonthsObserved": [
+          8,
+          9
+        ],
+        "monthsWithWater": [
+          3,
+          8,
+          9
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          0.0,
+          0.713,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.783,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          0.0,
+          20.66,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          10.76,
+          1.7,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y1992",
+      "labelZh": "1992 年：8、9 月观测未见达到阈值的湖面，14 个零散水像元另列",
+      "labelEn": "1992: no lake surface at the detection floor in the August–September observations; 14 scattered water pixels listed separately",
+      "ageMa": null,
+      "dateLabel": "1992",
+      "ageNote": "Calendar year 1992 aggregate (Landsat 5). No lake surface reaches the 0.05 km² detection floor: apart from 14 scattered pixels (0.008 km², 7 class 3 and 7 class 2), the observed bed is GSW class 1. Those 14 pixels are drawn separately in the context layer 'belowThreshold', one feature per class. The GSW Monthly History observes the whole bed in August and half of it in September 1992, with no water area reaching the floor in either; no other month is observed, so water earlier in the year cannot be ruled out. The unobserved part of the yearly product is the outer rim of the maximum extent, not the lake centre. Ma et al. 2024 list 1992 among the years the lake dried up. 1993–1996 have at most 1.9 km² of water on the bed (1993, seasonal) but too few observed months to be called dry (well-observed April–October months: 1993 May; 1994 July–August, with 0.07 km² of water; 1995 August; 1996 May), so they are not shown.",
+      "levelNote": "No water level (none measured or modelled). No lake surface reaching the detection floor in the observed months (class 2 and 3 each < 0.05 km²): no permanent or seasonal water drawn. 14 scattered water pixels (0.008 km²: 7 class 3, 7 class 2) lie below the 0.05 km² detection floor; they are listed separately: drawn in the context layer 'belowThreshold' (one feature per class) and each pixel centre given in belowThresholdWater. 51.7 km² of the bed was observed and never water; 11.8 km² had no valid observation and is drawn as no data: unknown, not dry. Seasonal water 0.0 km², observed not-water 51.7 km², no valid observation 11.8 km² of the 63.5 km² bed (81% observed). GSW Monthly History 1992: months observing at least half the bed: 8, 9 (2 of them April–October); months with water on the bed: none.",
+      "levelNoteZh": "无水位（未测量、未模拟）。有观测的月份未见达到检出阈值的湖面（第 2、3 类各 < 0.05 km²）：不绘永久或季节性水体。另有 14 个零散水像元（0.008 km²：第 3 类 7 个，第 2 类 7 个）低于 0.05 km² 检出阈值，另列：在背景图层 belowThreshold 中按类各绘一个要素，像元中心逐个列于 belowThresholdWater。湖床 51.7 km² 有观测且从未为水；11.8 km² 无有效观测，绘为缺测：属未知而非干涸。湖床 63.5 km² 中，季节性水体 0.0 km²，有观测非水 51.7 km²，无有效观测 11.8 km²（观测覆盖 81%）。 GSW 月度历史 1992：观测到一半以上湖床的月份：8、9（其中 4–10 月 2 个）；湖床有水的月份：无。",
+      "levelM": null,
+      "state": "no-water-observed",
+      "empty": true,
+      "file": "stages/y1992.geojson",
+      "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+      "contextFile": "stages/y1992.context.geojson",
+      "contextSha256": "dc0221ae2302316147de5376437f9b7222caa7d95b18c4b32d2319faf7b43ef6",
+      "areaKm2": 0.0,
+      "permanentClassKm2": 0.0,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 0,
+      "noDataKm2": 11.82,
+      "observedNotWaterKm2": 51.7,
+      "observedFraction": 0.814,
+      "pixels": {
+        "permanent": 7,
+        "seasonal": 7,
+        "noData": 20673,
+        "notWater": 90376
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1992/yearlyClassification1992-0000120000-0001120000.tif"
+      ],
+      "belowThresholdWater": {
+        "permanent": {
+          "pixels": 7,
+          "km2": 0.004,
+          "components8": 3,
+          "largestComponentPixels": 4,
+          "pixelCentres": [
+            [
+              101.279625,
+              42.316875
+            ],
+            [
+              101.279875,
+              42.316875
+            ],
+            [
+              101.280125,
+              42.316875
+            ],
+            [
+              101.280375,
+              42.316875
+            ],
+            [
+              101.279625,
+              42.293375
+            ],
+            [
+              101.256125,
+              42.270375
+            ],
+            [
+              101.256375,
+              42.270375
+            ]
+          ]
+        },
+        "seasonal": {
+          "pixels": 7,
+          "km2": 0.004,
+          "components8": 5,
+          "largestComponentPixels": 2,
+          "pixelCentres": [
+            [
+              101.308625,
+              42.286375
+            ],
+            [
+              101.309625,
+              42.280375
+            ],
+            [
+              101.309875,
+              42.280375
+            ],
+            [
+              101.310125,
+              42.279875
+            ],
+            [
+              101.310375,
+              42.279875
+            ],
+            [
+              101.314375,
+              42.278875
+            ],
+            [
+              101.256625,
+              42.269875
+            ]
+          ]
+        }
+      },
+      "monthlyObservation": {
+        "monthsObserved": [
+          8,
+          9
+        ],
+        "openWaterSeasonMonthsObserved": [
+          8,
+          9
+        ],
+        "monthsWithWater": [],
+        "observedFractionByMonth": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.513,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y1998",
+      "labelZh": "1998 年：短暂回水",
+      "labelEn": "1998: short-lived return of water",
+      "ageMa": null,
+      "dateLabel": "1998",
+      "ageNote": "Calendar year 1998 aggregate (Landsat 5). GSW shows a lake again in the northern and central bed. The Monthly History observes the bed only in September 1998, so this is effectively a one-month snapshot, and a band across the lake has no valid pixel all year, so the drawn area is a lower bound. 1997 has no valid observation on the bed, and 1999 has only about 0.5 km² of seasonal water.",
+      "levelNote": "No water level (none measured or modelled). Permanent water drawn: 19.2 km², every GSW class 3 pixel on the bed along exact pixel edges (nothing dropped, filled or simplified). Seasonal water 0.2 km², observed not-water 26.4 km², no valid observation 17.7 km² of the 63.5 km² bed (72% observed). GSW Monthly History 1998: months observing at least half the bed: 9 (1 of them April–October); months with water on the bed: 9.",
+      "levelNoteZh": "无水位（未测量、未模拟）。绘出永久水体 19.2 km²，即湖床内全部 GSW 第 3 类像元，沿像元边界精确绘制（不删碎斑、不填空隙、不简化）。湖床 63.5 km² 中，季节性水体 0.2 km²，有观测非水 26.4 km²，无有效观测 17.7 km²（观测覆盖 72%）。 GSW 月度历史 1998：观测到一半以上湖床的月份：9（其中 4–10 月 1 个）；湖床有水的月份：9。",
+      "levelM": null,
+      "state": "permanent-water",
+      "empty": false,
+      "file": "stages/y1998.geojson",
+      "sha256": "2d8113e1ce52ee419f33bb2d54c7be87aceeb51007445ea89acdae5e62bc7aa3",
+      "contextFile": "stages/y1998.context.geojson",
+      "contextSha256": "28b56f0b804fa960881c95cb3a6286b316bdf2198e85faba70cb3c0587f732bc",
+      "areaKm2": 19.2,
+      "permanentClassKm2": 19.2,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 0.2,
+      "noDataKm2": 17.66,
+      "observedNotWaterKm2": 26.4,
+      "observedFraction": 0.722,
+      "pixels": {
+        "permanent": 33644,
+        "seasonal": 281,
+        "noData": 30893,
+        "notWater": 46245
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1998/yearlyClassification1998-0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          9
+        ],
+        "openWaterSeasonMonthsObserved": [
+          9
+        ],
+        "monthsWithWater": [
+          9
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.921,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0,
+          19.39,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y2001",
+      "labelZh": "2001 年：调水前无永久水体",
+      "labelEn": "2001: no permanent water before the water diversion",
+      "ageMa": null,
+      "dateLabel": "2001",
+      "ageNote": "Calendar year 2001 aggregate (Landsat 5 and 7). No permanent water; about 3 km² of seasonal water in scattered marginal patches and a few thin straight streaks, so it is not called dry here although Ma et al. 2024 list 2001 among the years the lake dried up.",
+      "levelNote": "No water level (none measured or modelled). No permanent water: nothing drawn in the main layer. All water on the bed this year is seasonal (context layer). Seasonal water 3.1 km², observed not-water 54.4 km², no valid observation 6.0 km² of the 63.5 km² bed (90% observed). GSW Monthly History 2001: months observing at least half the bed: 2, 3, 4, 5, 6, 7, 8, 9, 10 (7 of them April–October); months with water on the bed: 5, 6, 8, 9, 10.",
+      "levelNoteZh": "无水位（未测量、未模拟）。无永久水体：主图层为空。当年湖床上的水均为季节性水体（见背景图层）。湖床 63.5 km² 中，季节性水体 3.1 km²，有观测非水 54.4 km²，无有效观测 6.0 km²（观测覆盖 90%）。 GSW 月度历史 2001：观测到一半以上湖床的月份：2、3、4、5、6、7、8、9、10（其中 4–10 月 7 个）；湖床有水的月份：5、6、8、9、10。",
+      "levelM": null,
+      "state": "seasonal-only",
+      "empty": true,
+      "file": "stages/y2001.geojson",
+      "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+      "contextFile": "stages/y2001.context.geojson",
+      "contextSha256": "9ef7953ac21e522b7a3013f3628f261e4437bdaacaf76f2619daf44a453ef49c",
+      "areaKm2": 0.0,
+      "permanentClassKm2": 0.0,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 3.1,
+      "noDataKm2": 6.0,
+      "observedNotWaterKm2": 54.4,
+      "observedFraction": 0.905,
+      "pixels": {
+        "permanent": 0,
+        "seasonal": 5377,
+        "noData": 10499,
+        "notWater": 95187
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2001/yearlyClassification2001-0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "openWaterSeasonMonthsObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "monthsWithWater": [
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.59,
+          0.33,
+          0.01,
+          0.07,
+          0.98,
+          0.12,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y2002",
+      "labelZh": "2002 年：黑河调水抵达（仅季节性水体）",
+      "labelEn": "2002: diverted Heihe water arrives (seasonal only)",
+      "ageMa": null,
+      "dateLabel": "2002",
+      "ageNote": "Calendar year 2002 aggregate (Landsat 5 and 7). Heihe water released downstream under the basin water-allocation scheme refilled the lake in the second half of 2002. GSW has no permanent water this year, so the main layer is empty and the year's lake is the seasonal context layer. Monthly History on the bed: about 19 km² of water in March, none in April–June, then 10–26 km² in each of July–October. Regular diagonal stripes across the lake are never classed water although they are observed in July–October; they look like an artefact of the source scenes and are left as published, so the seasonal area is a lower bound.",
+      "levelNote": "No water level (none measured or modelled). No permanent water: nothing drawn in the main layer. All water on the bed this year is seasonal (context layer). Seasonal water 36.7 km², observed not-water 20.8 km², no valid observation 6.0 km² of the 63.5 km² bed (90% observed). GSW Monthly History 2002: months observing at least half the bed: 2, 3, 4, 5, 6, 7, 8, 9, 10 (7 of them April–October); months with water on the bed: 3, 7, 8, 9, 10. Cross-check: Ma et al. 2024 give 25.07 km² for 2002 (NDWI lake extent); GSW permanent + seasonal on the bed is 36.7 km².",
+      "levelNoteZh": "无水位（未测量、未模拟）。无永久水体：主图层为空。当年湖床上的水均为季节性水体（见背景图层）。湖床 63.5 km² 中，季节性水体 36.7 km²，有观测非水 20.8 km²，无有效观测 6.0 km²（观测覆盖 90%）。 GSW 月度历史 2002：观测到一半以上湖床的月份：2、3、4、5、6、7、8、9、10（其中 4–10 月 7 个）；湖床有水的月份：3、7、8、9、10。 对照：Ma 等 2024 给出 2002 年 25.07 km²（NDWI 湖泊范围）；本湖床 GSW 永久＋季节性为 36.7 km²。",
+      "levelM": null,
+      "state": "seasonal-only",
+      "empty": true,
+      "file": "stages/y2002.geojson",
+      "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+      "contextFile": "stages/y2002.context.geojson",
+      "contextSha256": "4e96abd461d38d9e2eb36d1c2ec2b988f384a46c8bcf39e3fda9c247d9adfd69",
+      "areaKm2": 0.0,
+      "permanentClassKm2": 0.0,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 36.7,
+      "noDataKm2": 6.0,
+      "observedNotWaterKm2": 20.8,
+      "observedFraction": 0.905,
+      "pixels": {
+        "permanent": 0,
+        "seasonal": 64202,
+        "noData": 10499,
+        "notWater": 36362
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2002/yearlyClassification2002-0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "openWaterSeasonMonthsObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "monthsWithWater": [
+          3,
+          7,
+          8,
+          9,
+          10
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.998,
+          0.939,
+          0.992,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          0.0,
+          18.98,
+          0.0,
+          0.0,
+          0.0,
+          22.09,
+          18.23,
+          10.14,
+          26.11,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y2005",
+      "labelZh": "2005 年：重新成为常年湖",
+      "labelEn": "2005: a year-round lake again",
+      "ageMa": null,
+      "dateLabel": "2005",
+      "ageNote": "Calendar year 2005 aggregate (Landsat 5 and 7 SLC-off). First year since 1990 in which permanent water covers most of the central bed (2004 had about 14 km²).",
+      "levelNote": "No water level (none measured or modelled). Permanent water drawn: 33.6 km², every GSW class 3 pixel on the bed along exact pixel edges (nothing dropped, filled or simplified). Seasonal water 11.0 km², observed not-water 12.9 km², no valid observation 6.0 km² of the 63.5 km² bed (90% observed). GSW Monthly History 2005: months observing at least half the bed: 2, 3, 4, 5, 6, 7, 8, 9, 10 (7 of them April–October); months with water on the bed: 2, 3, 4, 5, 6, 7, 8, 9, 10.",
+      "levelNoteZh": "无水位（未测量、未模拟）。绘出永久水体 33.6 km²，即湖床内全部 GSW 第 3 类像元，沿像元边界精确绘制（不删碎斑、不填空隙、不简化）。湖床 63.5 km² 中，季节性水体 11.0 km²，有观测非水 12.9 km²，无有效观测 6.0 km²（观测覆盖 90%）。 GSW 月度历史 2005：观测到一半以上湖床的月份：2、3、4、5、6、7、8、9、10（其中 4–10 月 7 个）；湖床有水的月份：2、3、4、5、6、7、8、9、10。",
+      "levelM": null,
+      "state": "permanent-water",
+      "empty": false,
+      "file": "stages/y2005.geojson",
+      "sha256": "40b531c11a72a08ae9b3e6ffa074a8a48a196068579294ae5fb052d7f4608e91",
+      "contextFile": "stages/y2005.context.geojson",
+      "contextSha256": "128bc5913c6f846745f7b7cb36c0164864df42abf965d7fc3eb7a0057f9d026e",
+      "areaKm2": 33.6,
+      "permanentClassKm2": 33.6,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 11.0,
+      "noDataKm2": 6.0,
+      "observedNotWaterKm2": 12.9,
+      "observedFraction": 0.905,
+      "pixels": {
+        "permanent": 58760,
+        "seasonal": 19170,
+        "noData": 10499,
+        "notWater": 22634
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2005/yearlyClassification2005-0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "openWaterSeasonMonthsObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "monthsWithWater": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          0.603,
+          0.969,
+          0.968,
+          0.998,
+          1.0,
+          1.0,
+          1.0,
+          0.999,
+          0.986,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          18.79,
+          41.26,
+          42.71,
+          40.01,
+          37.9,
+          36.82,
+          35.89,
+          36.15,
+          40.77,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y2019",
+      "labelZh": "2019 年：高水位期",
+      "labelEn": "2019: high water",
+      "ageMa": null,
+      "dateLabel": "2019",
+      "ageNote": "Calendar year 2019 aggregate (Landsat 7 SLC-off and Landsat 8). Ma et al. 2024 give 2019 as the year of largest lake extent in 1990–2022 (69.10 km², their method).",
+      "levelNote": "No water level (none measured or modelled). Permanent water drawn: 35.2 km², every GSW class 3 pixel on the bed along exact pixel edges (nothing dropped, filled or simplified). Seasonal water 22.9 km², observed not-water 5.4 km², no valid observation 0.1 km² of the 63.5 km² bed (100% observed). GSW Monthly History 2019: months observing at least half the bed: 3, 4, 5, 6, 7, 8, 9, 10 (7 of them April–October); months with water on the bed: 2, 3, 4, 5, 6, 7, 8, 9, 10. Cross-check: Ma et al. 2024 give 69.1 km² for 2019 (NDWI lake extent); GSW permanent + seasonal on the bed is 58.0 km².",
+      "levelNoteZh": "无水位（未测量、未模拟）。绘出永久水体 35.2 km²，即湖床内全部 GSW 第 3 类像元，沿像元边界精确绘制（不删碎斑、不填空隙、不简化）。湖床 63.5 km² 中，季节性水体 22.9 km²，有观测非水 5.4 km²，无有效观测 0.1 km²（观测覆盖 100%）。 GSW 月度历史 2019：观测到一半以上湖床的月份：3、4、5、6、7、8、9、10（其中 4–10 月 7 个）；湖床有水的月份：2、3、4、5、6、7、8、9、10。 对照：Ma 等 2024 给出 2019 年 69.1 km²（NDWI 湖泊范围）；本湖床 GSW 永久＋季节性为 58.0 km²。",
+      "levelM": null,
+      "state": "permanent-water",
+      "empty": false,
+      "file": "stages/y2019.geojson",
+      "sha256": "2e3e4022b40651be3de7ca46eff556e2292d17f59b3b12a3d987fa98db73a587",
+      "contextFile": "stages/y2019.context.geojson",
+      "contextSha256": "973c2039b46cc5194ee446343cb5f0a726630e9d6c82c73978efac3eb6a2d783",
+      "areaKm2": 35.2,
+      "permanentClassKm2": 35.2,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 22.9,
+      "noDataKm2": 0.09,
+      "observedNotWaterKm2": 5.4,
+      "observedFraction": 0.999,
+      "pixels": {
+        "permanent": 61537,
+        "seasonal": 39983,
+        "noData": 163,
+        "notWater": 9380
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2019/yearlyClassification2019-0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "openWaterSeasonMonthsObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "monthsWithWater": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          0.056,
+          0.733,
+          0.904,
+          0.992,
+          0.984,
+          1.0,
+          1.0,
+          0.993,
+          0.964,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          3.04,
+          45.19,
+          55.64,
+          51.26,
+          42.62,
+          41.84,
+          39.34,
+          44.0,
+          45.4,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "y2021",
+      "labelZh": "2021 年：湖体维持，湖缘变干",
+      "labelEn": "2021: lake maintained, margins drier",
+      "ageMa": null,
+      "dateLabel": "2021",
+      "ageNote": "Calendar year 2021 aggregate (Landsat 7 SLC-off and Landsat 8); the last year of GSW v1.4. The permanent core stays near its 2005–2020 size while seasonal margins shrink.",
+      "levelNote": "No water level (none measured or modelled). Permanent water drawn: 35.4 km², every GSW class 3 pixel on the bed along exact pixel edges (nothing dropped, filled or simplified). Seasonal water 12.0 km², observed not-water 16.1 km², no valid observation 0.0 km² of the 63.5 km² bed (100% observed). GSW Monthly History 2021: months observing at least half the bed: 3, 4, 5, 6, 7, 8, 9, 10 (7 of them April–October); months with water on the bed: 3, 4, 5, 6, 7, 8, 9, 10. Cross-check: Ma et al. 2024 give 45.82 km² for 2021 (NDWI lake extent); GSW permanent + seasonal on the bed is 47.4 km².",
+      "levelNoteZh": "无水位（未测量、未模拟）。绘出永久水体 35.4 km²，即湖床内全部 GSW 第 3 类像元，沿像元边界精确绘制（不删碎斑、不填空隙、不简化）。湖床 63.5 km² 中，季节性水体 12.0 km²，有观测非水 16.1 km²，无有效观测 0.0 km²（观测覆盖 100%）。 GSW 月度历史 2021：观测到一半以上湖床的月份：3、4、5、6、7、8、9、10（其中 4–10 月 7 个）；湖床有水的月份：3、4、5、6、7、8、9、10。 对照：Ma 等 2024 给出 2021 年 45.82 km²（NDWI 湖泊范围）；本湖床 GSW 永久＋季节性为 47.4 km²。",
+      "levelM": null,
+      "state": "permanent-water",
+      "empty": false,
+      "file": "stages/y2021.geojson",
+      "sha256": "a59c9625b65e096a833630c74bde308313609cf2dd143114a9653c4d30b4bcfa",
+      "contextFile": "stages/y2021.context.geojson",
+      "contextSha256": "2b496440836f194e49718f8600116f35e30bec6cb0888ff7c104c7092dbcf61a",
+      "areaKm2": 35.4,
+      "permanentClassKm2": 35.4,
+      "filledHolesKm2": 0,
+      "seasonalWaterKm2": 12.0,
+      "noDataKm2": 0.0,
+      "observedNotWaterKm2": 16.1,
+      "observedFraction": 1.0,
+      "pixels": {
+        "permanent": 61911,
+        "seasonal": 21051,
+        "noData": 0,
+        "notWater": 28101
+      },
+      "sources": [
+        "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2021/yearlyClassification2021_0000120000-0001120000.tif"
+      ],
+      "monthlyObservation": {
+        "monthsObserved": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "openWaterSeasonMonthsObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "monthsWithWater": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "observedFractionByMonth": [
+          0.0,
+          0.0,
+          0.84,
+          0.912,
+          0.999,
+          0.998,
+          1.0,
+          1.0,
+          0.996,
+          0.951,
+          0.0,
+          0.0
+        ],
+        "waterKm2ByMonth": [
+          0.0,
+          0.0,
+          46.45,
+          45.66,
+          43.06,
+          39.78,
+          37.13,
+          35.34,
+          38.96,
+          41.93,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "sourceUrl": "https://global-surface-water.appspot.com/download",
+  "credit": "Source: EC JRC/Google. Pekel, J.-F., Cottam, A., Gorelick, N. & Belward, A. S. High-resolution mapping of global surface water and its long-term changes. Nature 540, 418–422 (2016), doi:10.1038/nature20584. Global Surface Water Yearly Water Classification History and Monthly Water History v1.4 (VER5-0), © European Union 1995–2021, CC BY 4.0. Changes: restricted to the East Juyan bed (a GSW maximum-extent component), classes split into permanent / seasonal / no-data layers and vectorised along exact pixel edges by Orbcraft; isolated water pixels below the detection floor in stages without that water class are kept out of those layers and listed separately (belowThreshold layer and pixel centres).",
+  "license": {
+    "geometry": "CC-BY-4.0",
+    "geometryNote": "Derived from JRC GSW (CC BY 4.0, copyright.txt of the JRC FTP); attribution 'Source: EC JRC/Google' and the Pekel et al. 2016 citation must travel with the polygons. Literature areas (Ma et al. 2024, CC BY 4.0) are quoted only as numbers for cross-checking; no third-party geometry is included."
+  },
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "thirdPartyTerms": [
+    {
+      "name": "JRC Global Surface Water v1.4",
+      "terms": "CC BY 4.0; credit 'Source: EC JRC/Google' plus Pekel et al. 2016, and indicate changes",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/copyright.txt"
+    },
+    {
+      "name": "Ma et al. 2024, Sustainability 16(1):211",
+      "terms": "CC BY 4.0; cited, numbers only",
+      "url": "https://www.mdpi.com/2071-1050/16/1/211"
+    }
+  ],
+  "dataset": {
+    "name": "JRC Global Surface Water, Yearly Water Classification History, v1.4 (VER5-0, 1984–2021)",
+    "landingPage": "https://global-surface-water.appspot.com/download",
+    "ftp": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/",
+    "copyright": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/copyright.txt",
+    "copyrightSha256": "8a21a4c6c31a378cf73ec5d99b94edfb022e26383cf74defba991957f1d0f9c5",
+    "copyrightText": "(c) European Union, 1995-2021. Any copyright and/or sui generis right on the dataset is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Reuse is allowed provided appropriate credit is given and any changes are indicated.",
+    "retrieved": "2026-12-18",
+    "classes": {
+      "0": "no data",
+      "1": "not water",
+      "2": "seasonal water",
+      "3": "permanent water"
+    },
+    "grid": "0.00025° (≈ 28 m N–S, ≈ 21 m E–W at 42.3° N) EPSG:4326 GeoTIFF tile, origin 100° E, 50° N",
+    "maximumExtent": {
+      "file": "https://storage.googleapis.com/global-surface-water/downloads2021/extent/extent_100E_50Nv1_4_2021.tif",
+      "sha256": "70b0383c0a86066eff13030cc9212f47a7fa68536b2c2574f821a1813d732caf",
+      "use": "defines the bed (component containing the seed) and tells missing observations (class 0 inside) from never-water land"
+    },
+    "tiles": {
+      "1990": [
+        {
+          "file": "yearlyClassification1990-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1990/yearlyClassification1990-0000120000-0001120000.tif",
+          "bytes": 12210721,
+          "sha256": "18c13ef8a9ded1bb6e678eb8d64a9977086933b37d4d267b59f3825d9e121754"
+        }
+      ],
+      "1991": [
+        {
+          "file": "yearlyClassification1991-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1991/yearlyClassification1991-0000120000-0001120000.tif",
+          "bytes": 12448629,
+          "sha256": "1cab24271ae3cdb8e81525a533bbf551fd3ab6451341308410bdc59f82999b2b"
+        }
+      ],
+      "1992": [
+        {
+          "file": "yearlyClassification1992-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1992/yearlyClassification1992-0000120000-0001120000.tif",
+          "bytes": 12648371,
+          "sha256": "99b1038d933b74d8dd7334681da1f1d7bf26844b5b2f6a5a871a083a80f1c2c2"
+        }
+      ],
+      "1998": [
+        {
+          "file": "yearlyClassification1998-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification1998/yearlyClassification1998-0000120000-0001120000.tif",
+          "bytes": 11281767,
+          "sha256": "4998ca7956cf96d0e44fd907bff600417f69cf507a61ee6a2af49c7c98d879a0"
+        }
+      ],
+      "2001": [
+        {
+          "file": "yearlyClassification2001-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2001/yearlyClassification2001-0000120000-0001120000.tif",
+          "bytes": 13612552,
+          "sha256": "9ae7c0a2e4e39a5f9a0eb7bb0aa6c2f8a55e968a70e9ae86acd728a81da4eed6"
+        }
+      ],
+      "2002": [
+        {
+          "file": "yearlyClassification2002-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2002/yearlyClassification2002-0000120000-0001120000.tif",
+          "bytes": 13658661,
+          "sha256": "1d20efc54fa9f6edf5de58a5cde306384df60b991f49a103e1044dd79377ee9e"
+        }
+      ],
+      "2005": [
+        {
+          "file": "yearlyClassification2005-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2005/yearlyClassification2005-0000120000-0001120000.tif",
+          "bytes": 13590685,
+          "sha256": "9aecfc891288fccf659a2bd9f34915b945c1f22daa88a83a9fc218c8aa475617"
+        }
+      ],
+      "2019": [
+        {
+          "file": "yearlyClassification2019-0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2019/yearlyClassification2019-0000120000-0001120000.tif",
+          "bytes": 14554149,
+          "sha256": "32c02378b99c91446e4f3cba461b9ff968fbfae18ad16094000b5db6fb7d80fb"
+        }
+      ],
+      "2021": [
+        {
+          "file": "yearlyClassification2021_0000120000-0001120000.tif",
+          "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/VER5-0/tiles/yearlyClassification2021/yearlyClassification2021_0000120000-0001120000.tif",
+          "bytes": 15459100,
+          "sha256": "990800655a2cc6369213da323467e90ee7da9d492147793c207c2e50e80d8a08"
+        }
+      ]
+    },
+    "monthlyHistory": {
+      "ftp": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/",
+      "classes": {
+        "0": "no data",
+        "1": "not water",
+        "2": "water"
+      },
+      "use": "evidence only (valid-observation months on the bed); never drawn",
+      "tiles": {
+        "1990": [
+          {
+            "file": "1990_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_01/1990_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1990_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_02/1990_02-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1990_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_03/1990_03-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1990_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_04/1990_04-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1990_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_05/1990_05-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1990_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_06/1990_06-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1990_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_07/1990_07-0000120000-0001120000.tif",
+            "bytes": 16985534,
+            "sha256": "4d32ef6ea2745f5dc48192e7fb5d309fba8e54c451e79f0b1756e2b8b5ec1bc7"
+          },
+          {
+            "file": "1990_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_08/1990_08-0000120000-0001120000.tif",
+            "bytes": 13930570,
+            "sha256": "60c829bcd4956ce76140a719b9405349953d340374c6ed89d8d92f9f67a1ef06"
+          },
+          {
+            "file": "1990_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_09/1990_09-0000120000-0001120000.tif",
+            "bytes": 17020998,
+            "sha256": "ba257ae64fffdd393d6d648dad08d1e567032ee69417b379f480a8aa8e936ec3"
+          },
+          {
+            "file": "1990_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_10/1990_10-0000120000-0001120000.tif",
+            "bytes": 11095847,
+            "sha256": "267929236c50a2bbd408a28e88e053794eff1b2b269abc985290809620563278"
+          },
+          {
+            "file": "1990_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_11/1990_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1990_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1990/1990_12/1990_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ],
+        "1991": [
+          {
+            "file": "1991_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_01/1991_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1991_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_02/1991_02-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1991_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_03/1991_03-0000120000-0001120000.tif",
+            "bytes": 26802310,
+            "sha256": "b8504c913846e3c37435a55f1324b56ac104e014d48779bd04e7c7d757b89a6b"
+          },
+          {
+            "file": "1991_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_04/1991_04-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1991_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_05/1991_05-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1991_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_06/1991_06-0000120000-0001120000.tif",
+            "bytes": 13355033,
+            "sha256": "dca9c874f29375c89e18d38f46711d7a288208cce71e7b249e1fe1773322bc0b"
+          },
+          {
+            "file": "1991_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_07/1991_07-0000120000-0001120000.tif",
+            "bytes": 17599286,
+            "sha256": "5f63b8b4b8d852b8d5b2775295179eaa5f6f5c08a3bcbae502619dfb3744a224"
+          },
+          {
+            "file": "1991_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_08/1991_08-0000120000-0001120000.tif",
+            "bytes": 13983173,
+            "sha256": "4b979724250de6826134ed2dbaaea14c66d2bb711d0a2d7d7507e3ba8fdf95c8"
+          },
+          {
+            "file": "1991_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_09/1991_09-0000120000-0001120000.tif",
+            "bytes": 16636758,
+            "sha256": "8ef6d15e094ab146516fb83b08646075756db2022b3a0a728a4378aeede4b4f2"
+          },
+          {
+            "file": "1991_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_10/1991_10-0000120000-0001120000.tif",
+            "bytes": 11553633,
+            "sha256": "75749468f532907b593b08d1a46c755231f16cb4ec268254df6acdf98e818588"
+          },
+          {
+            "file": "1991_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_11/1991_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1991_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1991/1991_12/1991_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ],
+        "1992": [
+          {
+            "file": "1992_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_01/1992_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1992_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_02/1992_02-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1992_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_03/1992_03-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1992_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_04/1992_04-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1992_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_05/1992_05-0000120000-0001120000.tif",
+            "bytes": 11901347,
+            "sha256": "93bd96a4a4e982d100b6f1cd3f4b5eb424f5b266f341350b6abd1b7496865385"
+          },
+          {
+            "file": "1992_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_06/1992_06-0000120000-0001120000.tif",
+            "bytes": 16499273,
+            "sha256": "f6c0e8e16647c2a3032c508d5183227816e74cdfa7c5429b9f483146917fef47"
+          },
+          {
+            "file": "1992_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_07/1992_07-0000120000-0001120000.tif",
+            "bytes": 14030551,
+            "sha256": "61ea62642f9a41b4e342a6a940793862396789a07d4c6c72927d504fa0362f08"
+          },
+          {
+            "file": "1992_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_08/1992_08-0000120000-0001120000.tif",
+            "bytes": 21028478,
+            "sha256": "43378094e6d3b48722ab998cb0683c6456c0e837f0b4f378e899e97f10ed58f7"
+          },
+          {
+            "file": "1992_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_09/1992_09-0000120000-0001120000.tif",
+            "bytes": 14078815,
+            "sha256": "381033f5d3e5d5f820b7e5ce99cd32ce0a466d526df154a4feb5acbf48e09e8c"
+          },
+          {
+            "file": "1992_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_10/1992_10-0000120000-0001120000.tif",
+            "bytes": 24443280,
+            "sha256": "00427a0ced85a46a7d2abaa69210caa146f02508f2c5617fcc0ca256962772fe"
+          },
+          {
+            "file": "1992_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_11/1992_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1992_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1992/1992_12/1992_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ],
+        "1998": [
+          {
+            "file": "1998_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_01/1998_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1998_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_02/1998_02-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1998_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_03/1998_03-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1998_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_04/1998_04-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1998_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_05/1998_05-0000120000-0001120000.tif",
+            "bytes": 16578098,
+            "sha256": "8bb13f21e85c3a1dafc0e60489d397a2015246116b4a2efaaa08e3d85f98108f"
+          },
+          {
+            "file": "1998_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_06/1998_06-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1998_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_07/1998_07-0000120000-0001120000.tif",
+            "bytes": 10988441,
+            "sha256": "0e7228027abad83ecc4dd97aa9a682571fc868bbbd0b31c1998b6655b8e6b506"
+          },
+          {
+            "file": "1998_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_08/1998_08-0000120000-0001120000.tif",
+            "bytes": 11374976,
+            "sha256": "bae4c8ea3cb0cd2dc3ed71c76a71d821a877f803508f77ad2877e1df966f9dcf"
+          },
+          {
+            "file": "1998_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_09/1998_09-0000120000-0001120000.tif",
+            "bytes": 15664291,
+            "sha256": "054e46a0b7d9b6e7b9c167e13882cd1252766f1f875a7aefd63b8fa849f3e353"
+          },
+          {
+            "file": "1998_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_10/1998_10-0000120000-0001120000.tif",
+            "bytes": 11084005,
+            "sha256": "14939958dd555ceb92cf49b8602416fbcb7f16a63d28b6622026d1f72182e612"
+          },
+          {
+            "file": "1998_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_11/1998_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "1998_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/1998/1998_12/1998_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ],
+        "2001": [
+          {
+            "file": "2001_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_01/2001_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "2001_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_02/2001_02-0000120000-0001120000.tif",
+            "bytes": 13996309,
+            "sha256": "e94b3318c102eceb6dcfdc582206f96a61cc061a9dcfb21616f4216f01932d52"
+          },
+          {
+            "file": "2001_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_03/2001_03-0000120000-0001120000.tif",
+            "bytes": 29225351,
+            "sha256": "233e7a018eb6a58c6cfff71a7c63d7e5fbf394e6276aea769bf35c7390e1acaf"
+          },
+          {
+            "file": "2001_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_04/2001_04-0000120000-0001120000.tif",
+            "bytes": 22358457,
+            "sha256": "e936ecb6473bddb32c9e28bbfea40d14b79eb49632a2909930adfaad724c9c69"
+          },
+          {
+            "file": "2001_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_05/2001_05-0000120000-0001120000.tif",
+            "bytes": 13459255,
+            "sha256": "23efa654efc6c60cc7af4b56752314f96f132931e107242f9aed127b1780485d"
+          },
+          {
+            "file": "2001_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_06/2001_06-0000120000-0001120000.tif",
+            "bytes": 13730543,
+            "sha256": "913f4e90881c483465518c0760e39df9b26a270ce723aacd193a61e0914f3c10"
+          },
+          {
+            "file": "2001_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_07/2001_07-0000120000-0001120000.tif",
+            "bytes": 16031276,
+            "sha256": "654262232d2795448d2f1a9f867f207349180d1ada2e11cd79874b0126ff77e6"
+          },
+          {
+            "file": "2001_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_08/2001_08-0000120000-0001120000.tif",
+            "bytes": 12973757,
+            "sha256": "8b3fa80a57feeadd948643a00e01fd2ee93eb81ce03fcce0b1b18869cbddb3e8"
+          },
+          {
+            "file": "2001_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_09/2001_09-0000120000-0001120000.tif",
+            "bytes": 15658030,
+            "sha256": "f91dd4115a43441c4bd3a33e33b329a723d394ad23e6fb26871f247c92393fe9"
+          },
+          {
+            "file": "2001_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_10/2001_10-0000120000-0001120000.tif",
+            "bytes": 20311596,
+            "sha256": "f6461f4bb9a1bd0a54df37f3208153e242cf712d5f221b6254bcd0a8ed214301"
+          },
+          {
+            "file": "2001_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_11/2001_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "2001_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2001/2001_12/2001_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ],
+        "2002": [
+          {
+            "file": "2002_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_01/2002_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "2002_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_02/2002_02-0000120000-0001120000.tif",
+            "bytes": 13721344,
+            "sha256": "b39638c89fd5d2e1feeb4356773c141251deaaa88010b198458a83b04c8b9f40"
+          },
+          {
+            "file": "2002_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_03/2002_03-0000120000-0001120000.tif",
+            "bytes": 31838664,
+            "sha256": "2c7273fb8eadf2ee2ff7ac68e012c66c73d0e7fe11e1b5b88b3b3453a631b3d3"
+          },
+          {
+            "file": "2002_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_04/2002_04-0000120000-0001120000.tif",
+            "bytes": 24881416,
+            "sha256": "8b855ae9c212d97af30aeffca3f527ed67a9bd67defe2a3f1e59eac4f13f529d"
+          },
+          {
+            "file": "2002_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_05/2002_05-0000120000-0001120000.tif",
+            "bytes": 20740676,
+            "sha256": "2c0d79f21c44a2198eceaf2e70d44a1655bd5a5b5d574ac8bb7f947a8c002f2a"
+          },
+          {
+            "file": "2002_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_06/2002_06-0000120000-0001120000.tif",
+            "bytes": 14278614,
+            "sha256": "2a75da6ed2caac3cb799404ae8318809f38028dbd2eaddc8ebaca10f6854d78e"
+          },
+          {
+            "file": "2002_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_07/2002_07-0000120000-0001120000.tif",
+            "bytes": 11940438,
+            "sha256": "46c315905c6983fbb556964fb38afc791a68a6b04878cb3e00cc86925e1d4ef6"
+          },
+          {
+            "file": "2002_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_08/2002_08-0000120000-0001120000.tif",
+            "bytes": 12739448,
+            "sha256": "fafb5ff40026be879a6f9be5db923199d7d8122f4847220e4000a31cd77d170f"
+          },
+          {
+            "file": "2002_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_09/2002_09-0000120000-0001120000.tif",
+            "bytes": 14752168,
+            "sha256": "b7890e2bd0f6215b6c46695477b39ee08ee485ef2869b4ba27ea8e3ea54df153"
+          },
+          {
+            "file": "2002_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_10/2002_10-0000120000-0001120000.tif",
+            "bytes": 28692779,
+            "sha256": "48c51a5bcba7e3ac60e51d42f986b8535d46ccdfedb0ec948655fc83e40c3369"
+          },
+          {
+            "file": "2002_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_11/2002_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "2002_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2002/2002_12/2002_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ],
+        "2005": [
+          {
+            "file": "2005_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_01/2005_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "2005_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_02/2005_02-0000120000-0001120000.tif",
+            "bytes": 20251153,
+            "sha256": "72fb68d66764c310cb24ffcbd264db3a8a008ae1a85de68900a24f6059be18b9"
+          },
+          {
+            "file": "2005_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_03/2005_03-0000120000-0001120000.tif",
+            "bytes": 31166277,
+            "sha256": "5577876cd83a6de6ba28d0a966b8af01dc93f66367611b52751d8a3cbc53f24e"
+          },
+          {
+            "file": "2005_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_04/2005_04-0000120000-0001120000.tif",
+            "bytes": 21470703,
+            "sha256": "4c33dda4a2e6f3678ad730a39ad33b3b0eef388e8c584f675b34784a04557c01"
+          },
+          {
+            "file": "2005_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_05/2005_05-0000120000-0001120000.tif",
+            "bytes": 15182372,
+            "sha256": "71910fa63a83f13a198486d2e16f847a3f4f959ae142bcfc7f865ca00c28fbf2"
+          },
+          {
+            "file": "2005_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_06/2005_06-0000120000-0001120000.tif",
+            "bytes": 14386972,
+            "sha256": "db66e78e7f912546d959e4d162c45f265fb3003fac15f3c8ae0e319a1951c14d"
+          },
+          {
+            "file": "2005_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_07/2005_07-0000120000-0001120000.tif",
+            "bytes": 14785032,
+            "sha256": "28cfa793ed531559860d59122a04c1bb193b253b376e912f2270ee6f1aaad860"
+          },
+          {
+            "file": "2005_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_08/2005_08-0000120000-0001120000.tif",
+            "bytes": 13305768,
+            "sha256": "c147025ec89b8f5d9ceccbf9d862e25adaedf8d789abb45f6e0820fe3ac7fe4a"
+          },
+          {
+            "file": "2005_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_09/2005_09-0000120000-0001120000.tif",
+            "bytes": 15226973,
+            "sha256": "5f21ee24b6251dc870a8404f9fa44aeb6a6ab2ca5d592a9819b565219f4ee0c9"
+          },
+          {
+            "file": "2005_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_10/2005_10-0000120000-0001120000.tif",
+            "bytes": 17368796,
+            "sha256": "e9d32de9c8dfe0284f7eea32ee4dcc6f9a7a31fcce1a4c8892ed54f8d8fc51ba"
+          },
+          {
+            "file": "2005_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_11/2005_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          },
+          {
+            "file": "2005_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2005/2005_12/2005_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ],
+        "2019": [
+          {
+            "file": "2019_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_01/2019_01-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "b718ce0419e7629faca8be4c76a434d2ddb80575164bcc907b5bfc051a900656"
+          },
+          {
+            "file": "2019_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_02/2019_02-0000120000-0001120000.tif",
+            "bytes": 12722203,
+            "sha256": "98cd373907ecbaf1432b30f4092dfd86c5d8c8c4b0faf9ba584627367ca6e137"
+          },
+          {
+            "file": "2019_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_03/2019_03-0000120000-0001120000.tif",
+            "bytes": 28736699,
+            "sha256": "304a296a270d6cf910689b60c46b70e46aff76755cc15f165f9b2267d646c328"
+          },
+          {
+            "file": "2019_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_04/2019_04-0000120000-0001120000.tif",
+            "bytes": 19156965,
+            "sha256": "42c6b1dff4734e3df51c3211e71b4a8a1443276c6e9784595ac081c149ab104f"
+          },
+          {
+            "file": "2019_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_05/2019_05-0000120000-0001120000.tif",
+            "bytes": 14772207,
+            "sha256": "d9c4f5572a23bfab9f2f3addcdd7297b4113eb2ed7aa476c0bb33289a4838fcd"
+          },
+          {
+            "file": "2019_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_06/2019_06-0000120000-0001120000.tif",
+            "bytes": 15607499,
+            "sha256": "0cd15ed03fcf9cf00529ca785d83924c67ea5f09962670217a0c04e2ae5d4a39"
+          },
+          {
+            "file": "2019_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_07/2019_07-0000120000-0001120000.tif",
+            "bytes": 13560867,
+            "sha256": "eb418dd600a0900e15c7f311324bddf496bcaaea1a72acb9bb2d983af9225d9a"
+          },
+          {
+            "file": "2019_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_08/2019_08-0000120000-0001120000.tif",
+            "bytes": 15275997,
+            "sha256": "7180316ea89adf13dc7e7f8b5562e2ab932d469f413dfac9343e0445138bdb0a"
+          },
+          {
+            "file": "2019_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_09/2019_09-0000120000-0001120000.tif",
+            "bytes": 13080175,
+            "sha256": "d02799d7887e6e8dba3a7cebc5cb3c096b240ffffd1766dff74045e849e9b98f"
+          },
+          {
+            "file": "2019_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_10/2019_10-0000120000-0001120000.tif",
+            "bytes": 22063550,
+            "sha256": "e89a1cca31205bdf09341e1086a687e9fd6664a3101476a60b8050a937a33b58"
+          },
+          {
+            "file": "2019_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_11/2019_11-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "e0a348bb55bed30b2dfe0161f02b453bc8e6b0f00f371ffafea58f715689cffc"
+          },
+          {
+            "file": "2019_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2019/2019_12/2019_12-0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "f6b3130a386e4eab8ebb8161d8ea23e8c728c1befc052050fcd5559c6108190f"
+          }
+        ],
+        "2021": [
+          {
+            "file": "2021_01-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_01/0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "7937e4231cd07caaaf2ad2036ec3aff73c82e8a1f6a7996e4c48cf1e36d4cb1e"
+          },
+          {
+            "file": "2021_02-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_02/0000120000-0001120000.tif",
+            "bytes": 11330912,
+            "sha256": "07b1d5742e821f5f76e0031707cdcd98b6c05f9155078b2889c601937f22bb02"
+          },
+          {
+            "file": "2021_03-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_03/0000120000-0001120000.tif",
+            "bytes": 24652410,
+            "sha256": "313a2ba67ccfe7fb2af2659f369c7836d6b7446dba65bd0175fcfeaa2bed37ee"
+          },
+          {
+            "file": "2021_04-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_04/0000120000-0001120000.tif",
+            "bytes": 21662186,
+            "sha256": "6a553f5a03e289d987ad8169788d8e7ae810e7a1cb995b8f047ac12eec3f200a"
+          },
+          {
+            "file": "2021_05-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_05/0000120000-0001120000.tif",
+            "bytes": 16960247,
+            "sha256": "0838144c8f675a82a254a345904f2a4ca4b32a134f5fb95f514280c06b38187e"
+          },
+          {
+            "file": "2021_06-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_06/0000120000-0001120000.tif",
+            "bytes": 13643883,
+            "sha256": "fb05cea6941e6c722651099e952a97b035b10803a3c76eec2fee52b99eb3ea0f"
+          },
+          {
+            "file": "2021_07-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_07/0000120000-0001120000.tif",
+            "bytes": 16881521,
+            "sha256": "34ad577098ad67377ecdbe7863ab0effa5999ab4cec86efe6d726af49b51c5e5"
+          },
+          {
+            "file": "2021_08-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_08/0000120000-0001120000.tif",
+            "bytes": 13592316,
+            "sha256": "5238591d369501e2a85e5ec34c8ad4e6529934989122958cc668ff54579add1e"
+          },
+          {
+            "file": "2021_09-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_09/0000120000-0001120000.tif",
+            "bytes": 15053815,
+            "sha256": "5b50ba946350ff69217d67952e931ed25c80486498c0366076268978e5efd983"
+          },
+          {
+            "file": "2021_10-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_10/0000120000-0001120000.tif",
+            "bytes": 20053297,
+            "sha256": "c2b81cabd1cc6270beaa428d60ab6421f323bdc47c7d2d20113618954b048930"
+          },
+          {
+            "file": "2021_11-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_11/0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fec197b5cfaa02e0f6464882bdcf3ebe6b48077785662413ffe5b587def7432"
+          },
+          {
+            "file": "2021_12-0000120000-0001120000.tif",
+            "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/MonthlyHistory/VER5-0/tiles/2021/2021_12/0000120000-0001120000.tif",
+            "bytes": 10648872,
+            "sha256": "3fc8eeecc669cc1894a6e53e10c02951d486ad562e1768309a55871c0f4ad819"
+          }
+        ]
+      }
+    }
+  },
+  "method": {
+    "waterRule": "JRC GSW Yearly Water Classification History v1.4 (VER5-0) class 3 'permanent water' (water in every valid observation of that calendar year) inside the East Juyan bed, every pixel along exact pixel edges; no specks dropped, no gaps filled, no simplification",
+    "bed": "The 8-connected component of the GSW 1984–2021 maximum water extent (extent = 1) that contains the seed. Data-derived, not drawn by hand: every pixel GSW ever saw as water and that touches the lake. It includes the short Donghe inlet reach at its southern tip.",
+    "layers": "Main file: permanent water (class 3) only, compatible with the other paleo packs; EMPTY when the stage has no permanent water. contextFile: seasonal water (class 2), no data (class 0) and, where present, belowThreshold (one feature per water class, properties.waterClass 'permanent' | 'seasonal') on the bed. bed.geojson: the bed. Every layer is the exact set of its source pixels, so the layers never overlap and together restore every class 0, 2 and 3 pixel on the bed; bed area in none of them is class 1 (observed, never water).",
+    "belowThresholdWater": "A stage is permanent-water only with >= 0.05 km² of class 3 on the bed, and dry (no-water-observed) only with < 0.05 km² of class 2 and of class 3. Water pixels of a class that the stage state says is absent (all isolated specks) stay out of the main and seasonal layers, so an empty stage stays empty; they are drawn separately along exact pixel edges in the context layer 'belowThreshold' (one MultiPolygon per class), each one is also listed with its pixel centre, and they are never counted as dry.",
+    "states": "permanent-water / seasonal-only / no-water-observed / insufficient, decided from the GSW classes on the bed only.",
+    "dryEvidence": {
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "minObservedFraction": 0.5,
+      "minMonths": 2,
+      "rule": "A stage is called dry only if (a) the yearly classes show less than 0.05 km² of class 2 and of class 3 on the bed (isolated pixels only) and at least 75% of the bed observed, and (b) the GSW Monthly History shows no water on the bed (< 0.05 km²) in every month of that year and at least two April–October months that each observe at least half of the bed. Winter months are not counted because a frozen lake is not reliably classed as water."
+    },
+    "vectorisation": "rasterio.features.shapes on the exact pixel mask with 4-connectivity (pixels touching only at a corner become separate parts, so every ring is simple and valid without repair); only exactly collinear vertices are removed; no simplification, no speck removal, no gap filling. Pixel corners lie on the 0.00025° grid, so 1e-05° (5 decimals) stores them exactly; build.py burns each layer back and refuses to write it unless it reproduces its source pixels exactly. Exteriors counter-clockwise, holes clockwise (RFC 7946). Same GeoTIFF reader as the Aral pack (imported from tools/paleo/aral).",
+    "areas": "Pixel areas on the sphere R = 6 371 008.8 m (exact per-row cell area); polygonAreaKm2 is the polygon area on the same sphere and equals the pixel area to rounding.",
+    "season": "Each stage is a calendar-year aggregate, not one acquisition: 'permanent' means water in every valid observation of that year, so it is the year's minimum persistent extent. Landsat 5 only before 1999; Landsat 7 SLC-off stripes after 2003 reduce observation counts.",
+    "survey": [
+      {
+        "year": 1984,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 0.0,
+        "noDataKm2": 63.49,
+        "observedFraction": -0.0
+      },
+      {
+        "year": 1985,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 0.0,
+        "noDataKm2": 63.49,
+        "observedFraction": -0.0
+      },
+      {
+        "year": 1986,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 0.0,
+        "noDataKm2": 63.49,
+        "observedFraction": -0.0
+      },
+      {
+        "year": 1987,
+        "permanentKm2": 0.01,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 34.22,
+        "noDataKm2": 29.25,
+        "observedFraction": 0.539
+      },
+      {
+        "year": 1988,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 31.12,
+        "noDataKm2": 32.37,
+        "observedFraction": 0.49
+      },
+      {
+        "year": 1989,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 0.0,
+        "noDataKm2": 63.49,
+        "observedFraction": -0.0
+      },
+      {
+        "year": 1990,
+        "permanentKm2": 28.88,
+        "seasonalKm2": 2.71,
+        "notWaterKm2": 20.35,
+        "noDataKm2": 11.55,
+        "observedFraction": 0.818
+      },
+      {
+        "year": 1991,
+        "permanentKm2": 10.76,
+        "seasonalKm2": 12.23,
+        "notWaterKm2": 34.16,
+        "noDataKm2": 6.33,
+        "observedFraction": 0.9
+      },
+      {
+        "year": 1992,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 51.66,
+        "noDataKm2": 11.82,
+        "observedFraction": 0.814
+      },
+      {
+        "year": 1993,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 1.9,
+        "notWaterKm2": 55.37,
+        "noDataKm2": 6.21,
+        "observedFraction": 0.902
+      },
+      {
+        "year": 1994,
+        "permanentKm2": 0.02,
+        "seasonalKm2": 0.05,
+        "notWaterKm2": 55.11,
+        "noDataKm2": 8.31,
+        "observedFraction": 0.869
+      },
+      {
+        "year": 1995,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 48.12,
+        "noDataKm2": 15.37,
+        "observedFraction": 0.758
+      },
+      {
+        "year": 1996,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 57.27,
+        "noDataKm2": 6.22,
+        "observedFraction": 0.902
+      },
+      {
+        "year": 1997,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 0.0,
+        "notWaterKm2": 0.0,
+        "noDataKm2": 63.49,
+        "observedFraction": -0.0
+      },
+      {
+        "year": 1998,
+        "permanentKm2": 19.23,
+        "seasonalKm2": 0.16,
+        "notWaterKm2": 26.44,
+        "noDataKm2": 17.66,
+        "observedFraction": 0.722
+      },
+      {
+        "year": 1999,
+        "permanentKm2": 0.01,
+        "seasonalKm2": 0.53,
+        "notWaterKm2": 55.9,
+        "noDataKm2": 7.05,
+        "observedFraction": 0.889
+      },
+      {
+        "year": 2000,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 8.44,
+        "notWaterKm2": 49.04,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2001,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 3.07,
+        "notWaterKm2": 54.41,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2002,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 36.7,
+        "notWaterKm2": 20.79,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2003,
+        "permanentKm2": 0.0,
+        "seasonalKm2": 32.97,
+        "notWaterKm2": 24.51,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2004,
+        "permanentKm2": 13.59,
+        "seasonalKm2": 30.58,
+        "notWaterKm2": 13.32,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2005,
+        "permanentKm2": 33.58,
+        "seasonalKm2": 10.96,
+        "notWaterKm2": 12.94,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2006,
+        "permanentKm2": 27.33,
+        "seasonalKm2": 23.36,
+        "notWaterKm2": 6.79,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2007,
+        "permanentKm2": 34.67,
+        "seasonalKm2": 17.05,
+        "notWaterKm2": 5.77,
+        "noDataKm2": 6.01,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2008,
+        "permanentKm2": 26.49,
+        "seasonalKm2": 26.43,
+        "notWaterKm2": 4.57,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2009,
+        "permanentKm2": 19.2,
+        "seasonalKm2": 38.14,
+        "notWaterKm2": 0.14,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2010,
+        "permanentKm2": 34.3,
+        "seasonalKm2": 22.91,
+        "notWaterKm2": 0.25,
+        "noDataKm2": 6.03,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2011,
+        "permanentKm2": 14.5,
+        "seasonalKm2": 40.02,
+        "notWaterKm2": 2.94,
+        "noDataKm2": 6.02,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2012,
+        "permanentKm2": 31.75,
+        "seasonalKm2": 21.29,
+        "notWaterKm2": 4.41,
+        "noDataKm2": 6.03,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2013,
+        "permanentKm2": 31.55,
+        "seasonalKm2": 16.92,
+        "notWaterKm2": 9.01,
+        "noDataKm2": 6.01,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2014,
+        "permanentKm2": 33.34,
+        "seasonalKm2": 18.7,
+        "notWaterKm2": 5.44,
+        "noDataKm2": 6.0,
+        "observedFraction": 0.905
+      },
+      {
+        "year": 2015,
+        "permanentKm2": 34.22,
+        "seasonalKm2": 18.71,
+        "notWaterKm2": 10.08,
+        "noDataKm2": 0.47,
+        "observedFraction": 0.993
+      },
+      {
+        "year": 2016,
+        "permanentKm2": 33.33,
+        "seasonalKm2": 23.04,
+        "notWaterKm2": 6.64,
+        "noDataKm2": 0.47,
+        "observedFraction": 0.993
+      },
+      {
+        "year": 2017,
+        "permanentKm2": 34.26,
+        "seasonalKm2": 25.44,
+        "notWaterKm2": 3.32,
+        "noDataKm2": 0.47,
+        "observedFraction": 0.993
+      },
+      {
+        "year": 2018,
+        "permanentKm2": 34.59,
+        "seasonalKm2": 24.6,
+        "notWaterKm2": 3.82,
+        "noDataKm2": 0.47,
+        "observedFraction": 0.993
+      },
+      {
+        "year": 2019,
+        "permanentKm2": 35.17,
+        "seasonalKm2": 22.86,
+        "notWaterKm2": 5.36,
+        "noDataKm2": 0.09,
+        "observedFraction": 0.999
+      },
+      {
+        "year": 2020,
+        "permanentKm2": 35.57,
+        "seasonalKm2": 20.81,
+        "notWaterKm2": 7.12,
+        "noDataKm2": 0.0,
+        "observedFraction": 1.0
+      },
+      {
+        "year": 2021,
+        "permanentKm2": 35.39,
+        "seasonalKm2": 12.04,
+        "notWaterKm2": 16.07,
+        "noDataKm2": 0.0,
+        "observedFraction": 1.0
+      }
+    ]
+  },
+  "limitations": [
+    "Yearly aggregates, not single dates. The lake is fed by managed Heihe releases and its margins flood and dry within a year; those margins are seasonal water (context layer), not permanent.",
+    "Class 0 on the bed means no valid observation, not dry land. Every class 0 pixel on the bed is drawn in the noData layer (including specks of a few pixels), never as water and never counted as dry. A stage is called dry only with monthly evidence (method.dryEvidence). Even then 'dry' means dry in the months that were observed: in the 1990s Landsat 5 saw the bed in only a few months a year (monthlyObservation per stage), so a short wet spell in an unobserved month cannot be ruled out.",
+    "Isolated sub-threshold water in y1992: 7 class 3 pixels (0.004 km²) in 3 8-connected specks, the largest 4 pixels; 7 class 2 pixels (0.004 km²) in 5 8-connected specks, the largest 2 pixels. That is below the 0.05 km² floor used for the stage state, so they stay out of the main and seasonal layers (the y1992 main layer stays empty) and are listed separately: drawn in the context layer 'belowThreshold' (one feature per class) and each pixel centre given in belowThresholdWater. They are not counted as observed dry bed (observedNotWaterKm2 is class 1 only).",
+    "1984–1989 are not shown: GSW has no valid observation on the bed in 1984–1986 and 1989, and in 1987–1988 about half of the bed, including the centre, is unobserved. The 1970s–1980s lake, and West Juyan (Gashun Nuur, dry since about 1961), predate usable Landsat coverage and are not drawn.",
+    "The GSW Monthly History never observes the bed in November, December or January in any stage year (winter), and February only in some years, so every 'permanent' class means water in the observed February/March–October months.",
+    "Landsat 5 rarely imaged the bed in the 1990s: the GSW Monthly History observes it in only August–September 1990, August–September 1992 and September 1998 (monthlyObservation per stage). 'Permanent' in 1990 and 1998 therefore means water in those few months, not a measured year-round lake; 1998 also has an unobserved band across the lake, so its area is a lower bound. 1997 has no valid observation on the bed and is not shown.",
+    "2002 shows regular diagonal stripes inside the July–October lake that GSW never classes as water although they are observed; they look like a source-scene artefact and are left as published, so the 2002 seasonal area is a lower bound.",
+    "About 6 km² on the outer rim of the bed is class 0 in every year 1990–2014 (0.5 km² from 2015). These pixels became water only in the 2015–2021 high stands that set the maximum extent; they are reported as no data, not as dry.",
+    "The bed is the GSW maximum-extent component containing a seed: it includes the last few hundred metres of the Donghe inlet and excludes reed marsh never classed as water. It is not a surveyed lake boundary.",
+    "Landsat 30 m pixels; very shallow, turbid or saline water and wet salt crust are the hardest cases for the classifier (Pekel et al. 2016, validation). No Juyan-specific accuracy assessment was made here.",
+    "No water level is given: no gauge or altimetry series was used, and none is modelled.",
+    "Literature areas (Ma et al. 2024) are NDWI annual lake extents with their own boundary; they are a cross-check, not ground truth."
+  ],
+  "references": [
+    {
+      "cite": "Pekel, Cottam, Gorelick & Belward 2016, Nature 540:418–422",
+      "doi": "10.1038/nature20584",
+      "used": "Dataset description and class definitions; geometry source."
+    },
+    {
+      "cite": "Ma, Q., Yao, X., Zhang, C., Yang, C., Yang, K., Tian, Z. & Li, J. (2024). Spatio-Temporal Dynamics of Terminal Lakes in the Hexi Interior, China. Sustainability 16(1), 211",
+      "doi": "10.3390/su16010211",
+      "url": "https://www.mdpi.com/2071-1050/16/1/211",
+      "used": "Areas for 1990, 1991, 2002, 2019–2021 and the listed dry years, cross-check only. Landsat TM/ETM+/OLI and Sentinel-2 MSI on Google Earth Engine, 1990–2022, NDWI with triangle-method threshold, annual lake extent; their lake area includes water present for part of the year, so it is compared with GSW permanent + seasonal, not permanent alone. The abstract lists drying in 1992, 1995, 2001 and 2002; Section 4.1 lists 1992, 1995, 2000 and 2001. The paper does not resolve the difference."
+    }
+  ],
+  "candidatesNotUsed": [
+    {
+      "name": "Lop Nur (罗布泊)",
+      "why": "Dry since about 1972, before Landsat-era water classification; within GSW 1984–2021 the only persistent water in the basin is the Luobupo potash evaporation ponds, which are industrial brine, not the lake. Earlier extents exist only on scanned survey maps and expedition sketches whose licences and georeferencing would have to be authored by hand."
+    },
+    {
+      "name": "West Juyan Lake (Gashun Nuur, 嘎顺淖尔)",
+      "why": "Dried about 1961; no observed water in the GSW period, so no stage could be drawn from evidence."
+    },
+    {
+      "name": "Ma et al. 2024 lake polygons",
+      "why": "Not published as data; only their areas are used, as numbers."
+    },
+    {
+      "name": "GSW 2022–2024 (Landsat Collection 2)",
+      "why": "Different processing chain from the 1984–2021 v1.4 series; not mixed into one timeline."
+    }
+  ],
+  "uiNotes": [
+    "Stages listed in emptyStages have an EMPTY FeatureCollection as their main file. Readers that reject empty collections (src/paleo/shorelines.ts readShoreline currently throws 'No shoreline features') must treat it as 'no permanent water' and use state to tell dry (no-water-observed) from seasonal-only.",
+    "contextFile and bed.geojson are optional overlays with layer = 'seasonal' | 'noData' | 'belowThreshold' | 'bed'; they are not water to be filled like the main layer.",
+    "layer 'belowThreshold' (context file, y1992 only) holds the sub-threshold water pixels, one MultiPolygon per class with properties.waterClass 'permanent' | 'seasonal' and pixels; show it apart from the seasonal layer and never merge it into the main layer or the stage state."
+  ],
+  "verification": "verification.json",
+  "tools": [
+    "tools/paleo/juye/fetch.sh",
+    "tools/paleo/juye/gsw.py",
+    "tools/paleo/juye/build.py",
+    "tools/paleo/juye/verify.py"
+  ]
+}

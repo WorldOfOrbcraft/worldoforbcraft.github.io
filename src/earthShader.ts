@@ -2,21 +2,28 @@
 // Earth or Mercator) from the pixel to the body-fixed direction, then shade imagery, relief, the interactive forces
 // and the atmosphere. Colour work happens in linear light and is encoded to sRGB once, premultiplied for a transparent
 // canvas. Scientific inputs (Blue Marble, Black Marble, ETOPO) and the illustrative force fields are kept apart: the
-// force layers only ever add to or tint the imagery, and the thermal mode is a display palette, not a measurement.
+// force layers only change the surface through numbers (height, sea-surface slope, heat, ground motion, air
+// transport) and nothing is painted as a pattern; the thermal mode is a display palette, not a measurement.
+// No term depends on wall time, so a still field gives a still picture. Where the caller passes a modern water mask
+// (uWater, coverage.ts), it alone decides the static sea, lakes and land; otherwise the imagery's colour and ETOPO do.
 import {polarSquared} from './eclipse'
-import {eclipseGLSL,eclipseUniformNames,inverseShader} from '@dajiaohuang/orbcraft/gpu'
+import {eclipseGLSL,eclipseUniformNames,inverseShader,surfaceResponseGLSL,HOT_ROCK_KELVIN} from '@dajiaohuang/orbcraft/gpu'
 import type {GlslInverse} from '@dajiaohuang/orbcraft/gpu'
+import {cubicGridGLSL,FORCE_SURFACE,WATER_SLOPE_SCALE,waterPlaneGLSL} from './waterPlane'
 import {surfaceTileShader} from './surfaceTiles'
 import {earthDetailShader} from './earthDetailShader'
 
-export const MAX_STORMS = 12
+/** Sea-foam albedo, linear (Orbcraft's display-encoded FORCE_SURFACE.foam, about 0.55 linear; Whitlock et al. 1982). */
+const f3 = (c: readonly number[]) => `vec3(${c.map(x => Number.isInteger(x) ? x + '.' : String(x)).join(',')})`
+/** Display metres of ground displacement per unit of the normalised shake intensity (before the 110 × force exaggeration). */
+export const SHAKE_M = 800
 
 /** Uniform names read by `createEarth`; the probe variant uses the projection ones only. */
 export const earthUniformNames = [
   ...eclipseUniformNames,
-  'uScreen', 'uOrigin', 'uRotation', 'uDevice', 'uFlat', 'uSun', 'uLighting', 'uTime', 'uMode', 'uClouds',
-  'uAtmosphere', 'uSeaLevel', 'uGrid', 'uScale', 'uHas', 'uDetail', 'uImagery', 'uStormCount', 'uStormCentre', 'uStormShape',
-  'uDay', 'uNight', 'uCloud', 'uElevation', 'uDelta', 'uWave', 'uWind', 'uHeat', 'uShake', 'uTileAtlas', 'uTileIndex',
+  'uScreen', 'uOrigin', 'uRotation', 'uDevice', 'uFlat', 'uSun', 'uLighting', 'uMode', 'uClouds',
+  'uAtmosphere', 'uSeaLevel', 'uGrid', 'uScale', 'uHas', 'uDetail', 'uImagery', 'uHasWater',
+  'uDay', 'uNight', 'uCloud', 'uElevation', 'uGround', 'uWave', 'uWind', 'uHeat', 'uWater', 'uTileAtlas', 'uTileIndex',
 ] as const
 
 export const earthVertex = `#version 300 es
@@ -37,22 +44,28 @@ precision highp sampler2D;
 ${ortho ? '#define ORTHO 1' : ''}
 ${options.probe ? '#define PROBE 1' : ''}
 ${options.detail !== false && !options.probe ? '#define DETAIL 1' : ''}
-#define MAX_STORMS ${MAX_STORMS}
 ${eclipseGLSL}
+${surfaceResponseGLSL}
+${cubicGridGLSL}
+${waterPlaneGLSL}
 const float PI=3.141592653589793;
 const float TAU=6.283185307179586;
 const float EARTH_M=6371008.8;
 uniform vec3 uScreen;uniform vec2 uOrigin;uniform mat3 uRotation;
 uniform vec3 uDevice; // device height, CSS pixels per device pixel, dither seed
 uniform float uFlat;
-uniform vec3 uSun;uniform float uLighting;uniform float uTime;uniform int uMode;uniform float uClouds;
-uniform float uAtmosphere;uniform float uSeaLevel;uniform vec4 uGrid;uniform vec4 uScale;
+uniform vec3 uSun;uniform float uLighting;uniform int uMode;uniform float uClouds;
+uniform float uAtmosphere;uniform float uSeaLevel;uniform vec4 uGrid;uniform vec4 uScale; // pixels/rad, K per unit heat, cloud fade, halo extent
 uniform vec4 uHas; // overview elevation, forces, night lights, cloud imagery
 uniform float uDetail;
 uniform float uImagery; // 1 once a day image is resident
-uniform int uStormCount;uniform vec4 uStormCentre[MAX_STORMS];uniform vec4 uStormShape[MAX_STORMS];
+uniform float uHasWater; // 1 while a water mask is resident
 uniform sampler2D uDay;uniform sampler2D uNight;uniform sampler2D uCloud;uniform sampler2D uElevation;
-uniform sampler2D uDelta;uniform sampler2D uWave;uniform sampler2D uWind;uniform sampler2D uHeat;uniform sampler2D uShake;
+uniform sampler2D uGround; // interactive height change (m) and normalised shake, one RG16F texture
+uniform sampler2D uWave; // sea surface: level (m), breaking foam, east and north free-surface slope (× WATER_SLOPE_SCALE)
+uniform sampler2D uWind; // speed (m/s), signed wetting, back-traced air displacement (radians east and north)
+uniform sampler2D uHeat;
+uniform sampler2D uWater; // modern water coverage: 1 water (sea, lakes, rivers), 0 land, linear fraction between
 ${surfaceTileShader}
 ${inverseShader(inverse, {name: 'earthInverse'})}
 out vec4 outColor;
@@ -89,14 +102,6 @@ vec3 thermal(float t){float x=clamp((t+40.)/90.,0.,1.);
   c=mix(c,vec3(.96,.62,.30),smoothstep(.6,.75,x));
   c=mix(c,vec3(.80,.20,.14),smoothstep(.75,.92,x));
   return lin(mix(c,vec3(1.,.95,.75),smoothstep(.95,1.,x)));}
-vec3 lavaGlow(float h,vec2 uv){
-  vec2 p=uv*vec2(2600.,1300.);
-  float n=fbm(p+vec2(uTime*.12,0.));
-  float crack=1.-smoothstep(.0,.16,abs(n-.5));
-  float hot=smoothstep(.05,.8,h);
-  float e=hot*(.25+1.2*crack*crack)+smoothstep(.75,1.,h)*.8;
-  vec3 c=mix(vec3(.50,.03,.0),vec3(1.,.36,.03),smoothstep(.3,.9,e));
-  return mix(c,vec3(1.,.82,.42),smoothstep(1.,1.5,e))*e*1.6;}
 
 void main(){
   vec2 pixel=vec2(gl_FragCoord.x,uDevice.x-gl_FragCoord.y)*uDevice.y;
@@ -157,6 +162,9 @@ void main(){
   float twilight=lighting?exp(-pow((mu+.01)/.06,2.)):0.;
   vec3 sunCol=mix(vec3(1.,.62,.40),vec3(1.,.98,.95),smoothstep(-.02,.30,sunUp));
 
+  // Modern water coverage, averaged over the pixel's footprint by the mip chain.
+  bool masked=uHasWater>.5;
+  float maskWater=masked?textureGrad(uWater,uv,gx,gy).r:0.;
   // Imagery: best global level, then 16k detail tiles where they are resident.
   vec3 dayS=textureGrad(uDay,uv,gx,gy).rgb;
   if(uImagery<.5&&uHas.x>.5){
@@ -167,7 +175,7 @@ void main(){
     landS=mix(landS,vec3(.52,.46,.40),smoothstep(1500.,3500.,h));
     landS=mix(landS,vec3(.90,.92,.94),max(smoothstep(62.,72.,alat),smoothstep(4500.,5500.,h)));
     vec3 seaS=mix(vec3(.10,.32,.42),vec3(.03,.09,.24),smoothstep(0.,2500.,-h));
-    dayS=mix(seaS,landS,smoothstep(-1.,1.,h));
+    dayS=mix(seaS,landS,masked?1.-maskWater:smoothstep(-1.,1.,h));
   }
   if(uDetail>.5)dayS=sampleDetail(uv,dayS);
 #ifdef DETAIL
@@ -179,9 +187,10 @@ void main(){
   // Water from colour (fine) refined by ETOPO (coarse): Blue Marble seas are blue-dominant and dark.
   float colourWater=smoothstep(.015,.06,dayS.b-max(dayS.r*1.05,dayS.g*.92))*smoothstep(.55,.25,dayS.g);
 
-  float hasElev=uHas.x,hasForce=uHas.y;
+  float hasElev=uHas.x,hasForce=min(uHas.y,1.);
+  vec4 motion=hasForce>.5?texture(uWind,uv):vec4(0);
   vec2 tex=vec2(1./1024.,1./512.);
-  float e0=hasElev>.5?texture(uElevation,uv).r:mix(400.,-3800.,colourWater);
+  float e0=hasElev>.5?texture(uElevation,uv).r:mix(400.,-3800.,masked?maskWater:colourWater);
   // Hydro (spill levels), the fine DEM and basin zones, where the caller supplied them.
   float hasSpill=0.,seaNow=0.,seaThen=0.;int zone=0;
 #ifdef DETAIL
@@ -191,9 +200,10 @@ void main(){
   seaNow=smoothstep(.4,.6,seaShare(ground.spill,ground.f,uSeaLevel));seaThen=smoothstep(.4,.6,seaShare(ground.spill,ground.f,0.));
   zone=basinZone(rll);
 #endif
-  float dh=hasForce>.5?texture(uDelta,uv).r:0.;
-  // Far from the coast the DEM decides; near it the imagery draws the finer shoreline.
-  float land0=mix(1.-colourWater,step(0.,e0),hasElev*smoothstep(120.,450.,abs(e0)));
+  float dh=hasForce>.5?texture(uGround,uv).r:0.;
+  // The water mask decides the static surface (turbid estuaries, shallow seas, snow and low inland ground keep their
+  // true state). Without it: far from the coast the DEM decides; near it the imagery draws the finer shoreline.
+  float land0=masked?1.-maskWater:mix(1.-colourWater,step(0.,e0),hasElev*smoothstep(120.,450.,abs(e0)));
   float total=e0+dh;
   float aaH=max(fwidth(total),.5),aaH0=max(fwidth(e0),.5);
   float wetNow,wetThen;
@@ -206,7 +216,17 @@ void main(){
   }
   // Only a change of state paints: land newly under the sea, or seabed newly above it.
   float flood=land0*max(wetNow-wetThen,0.);
+  float floodDepth=max(0.,uSeaLevel-total);
   float exposed=(1.-land0)*max(wetThen-wetNow,0.);
+  // At the datum the integrated water column controls wetting and drying.
+  // An independent level or basin experiment keeps its own hydraulic mask.
+  if(uHas.y>1.5 && uSeaLevel==0. && zone==0){
+    // Water in the solver cell can cover a low beach while missing the higher bank.
+    // Sample at LOD zero inside this non-uniform branch, as in Canvas.
+    if(motion.y>0.)floodDepth=max(0.,textureLod(uWave,uv,0.).r-total);
+    flood=land0*max(motion.y,0.)*ocFloodCover(floodDepth);
+    exposed=(1.-land0)*max(-motion.y,0.);
+  }
   float waterLevel=uSeaLevel,basinDepth=0.,natWet=0.;
   if(zone>0){
     // A basin zone floods by height against its own level; its natural water (imagery) drains below it.
@@ -234,39 +254,48 @@ void main(){
   float exag=clamp(1.+.7*log2(max(cellM,1.)/100.),1.,7.);
   slope*=uMode==2?2.*exag:exag*(1.-water);
   if(hasForce>.5){
-    float k=110.;
-    hx0=k*texture(uDelta,uv-vec2(tex.x,0)).r;hx1=k*texture(uDelta,uv+vec2(tex.x,0)).r;
-    hy0=k*texture(uDelta,uv+vec2(0,tex.y)).r;hy1=k*texture(uDelta,uv-vec2(0,tex.y)).r;
+    // The height change, and the travelling seismic rings read as ground displacement (shake is a normalised
+    // intensity; SHAKE_M display metres per unit), both with the same exaggeration; they tilt the normal and nothing else.
+    const float k=110.,SHAKE_M=${SHAKE_M}.;
+    vec2 ex=vec2(tex.x,0),ny=vec2(0,tex.y);
+    // Both fields at the same four taps of the one ground texture.
+    const vec2 G=vec2(k,k*SHAKE_M);
+    hx0=dot(texture(uGround,uv-ex).rg,G);hx1=dot(texture(uGround,uv+ex).rg,G);
+    hy0=dot(texture(uGround,uv+ny).rg,G);hy1=dot(texture(uGround,uv-ny).rg,G);
     slope+=vec2((hx1-hx0)/(2.*tex.x*TAU*EARTH_M*cl),(hy1-hy0)/(2.*tex.y*PI*EARTH_M));
   }
   vec3 Nr=normalize(up-slope.x*east-slope.y*north);
 
-  // Ocean surface from the illustrative wave field: shaded by slope, a pale crest line and foam.
-  float wave=0.;vec2 wslope=vec2(0);vec3 wind=vec3(0);
-  float heat=0.,shake=0.,glow=0.;
+  // Wet neighbours determine the slope, so the coast itself never tilts the water normal.
+  // Only foam from a compressive front changes albedo. Four bilinear taps reconstruct
+  // a bounded cubic B-spline without overshoot.
+  float foam=0.;vec2 wslope=vec2(0),wtilt=vec2(0);vec2 back=vec2(0);
+  float heat=0.,heatK=0.;
   if(hasForce>.5){
-    wave=texture(uWave,uv).r;
-    vec2 ft=vec2(1./512.,1./256.);
-    wslope=vec2(texture(uWave,uv+vec2(ft.x,0)).r-texture(uWave,uv-vec2(ft.x,0)).r,
-                texture(uWave,uv-vec2(0,ft.y)).r-texture(uWave,uv+vec2(0,ft.y)).r)/(vec2(cl,1.)*2.*ft*vec2(TAU,PI)*EARTH_M);
-    vec2 w=texture(uWind,uv).rg;wind=w.x*east+w.y*north;
-    heat=texture(uHeat,uv).r;
-    shake=texture(uShake,uv).r;
-    // A wide tap of the heat field: lava lights the ground, the sea and the clouds around it.
-    vec2 gt=ft*vec2(3./cl,3.);
-    glow=.25*(texture(uHeat,uv+vec2(gt.x,0)).r+texture(uHeat,uv-vec2(gt.x,0)).r+texture(uHeat,uv+vec2(0,gt.y)).r+texture(uHeat,uv-vec2(0,gt.y)).r);
+    vec2 ft=1./vec2(textureSize(uWave,0));
+    vec4 sea=ocCubicGrid(uWave,uv,ft);
+    foam=clamp(sea.g,0.,1.);
+    wslope=sea.ba*${1 / WATER_SLOPE_SCALE};
+    wtilt=ocWaterTilt(wslope);
+    back=motion.ba;
+    heatK=ocCubicGrid(uHeat,uv,ft).r*uScale.y;
+    heat=heatK/${HOT_ROCK_KELVIN.scale}.;
   }
-  vec3 Nw=normalize(up-9000.*(wslope.x*east+wslope.y*north));
+  // Long-wave slopes are 1e-6 … 1e-3; the shading tilt is monotonic in log slope, continuous and bounded
+  // (docs/physical-forces.md). The mirror reflection uses the actual slope: a 1e-4 slope moves the glint by 1e-4 rad.
+  vec3 Nw=normalize(up-(wtilt.x*east+wtilt.y*north));
+  vec3 Ns=normalize(up-(wslope.x*east+wslope.y*north));
   vec3 Lw=normalize(L+.45*normalize(north-east));
   float waveShade=clamp((dot(Nw,Lw)+.25)/(dot(up,Lw)+.25),.45,1.8);
 
   // Surface colour changes caused by the forces and the sea level.
+  // Retain measured texture in displaced or scorched material. Apply the
+  // same display-space albedo response as Orbcraft's planet discs.
+  if(hasForce>.5)albedo=lin(dayS*ocRockAlbedoFactor(dh,heat,water));
   float rise=smoothstep(150.,2600.,dh)*(1.-water);
   albedo=mix(albedo,lin(vec3(.40,.34,.29)),rise*.6);
   albedo=mix(albedo,vec3(.80),smoothstep(3800.,5400.,total)*smoothstep(80.,900.,dh)*(1.-water));
-  albedo=mix(albedo,lin(vec3(.10,.08,.075)),smoothstep(60.,1600.,-dh)*(1.-water)*.75);
   albedo=mix(albedo,lin(vec3(.55,.49,.40)),zone==0?exposed:0.);
-  float floodDepth=max(uSeaLevel-total,0.);
   // Silty shallows over the drowned ground, clearing to open-sea blue with depth.
   vec3 floodCol=mix(lin(vec3(.16,.30,.30)),lin(vec3(.04,.12,.26)),smoothstep(0.,150.,floodDepth));
   if(zone==0)albedo=mix(albedo,floodCol,flood*(.6+.4*smoothstep(0.,40.,floodDepth)));
@@ -281,11 +310,8 @@ void main(){
     bed=mix(lin(vec3(.93,.92,.86)),bed,smoothstep(3.,15.,above));
     albedo=mix(albedo,bed,exposed);
   }
-  float crest=wave/(abs(wave)+3.);
-  float slopeM=length(wslope);
-  float foam=smoothstep(1.5e-5,8e-5,slopeM)*smoothstep(.4,3.,wave)*(.6+.4*vnoise(uv*vec2(6000.,3000.)+uTime));
-  albedo=mix(albedo,albedo*(1.+.55*crest)+lin(vec3(.10,.30,.36))*max(crest,0.)*.25,water*hasForce);
-  albedo=mix(albedo,vec3(.70,.80,.84),foam*water*.55);
+  foam*=water*hasForce;
+  albedo=mix(albedo,lin(${f3(FORCE_SURFACE.foam)}),foam);
 
   vec3 col;
   // Relief relative to flat ground keeps the Blue Marble's own shading and adds what the DEM or forces bring.
@@ -308,8 +334,7 @@ void main(){
   }else if(uMode==3){
     // Thermal: an illustrative temperature from latitude, altitude, sunlight and the forces' heat anomaly.
     float t=-26.+54.*pow(cl,1.4)-6.5*max(total-uSeaLevel,0.)/1000.+(lighting?7.*mu:0.)*(1.-.7*water);
-    t+=heat*95.+glow*20.;
-    col=thermal(t)*(.62+.5*sqrt(dayLum))+lin(vec3(1.,.92,.7))*smoothstep(.6,1.,heat)*.6;
+    col=thermal(t+heatK)*(.62+.5*sqrt(dayLum));
   }else if(uMode==1){
     // Night: moonlit Black Marble ground, lit cities.
     col=albedo*vec3(.010,.013,.026);
@@ -319,10 +344,11 @@ void main(){
     // Sun glint on open water; on a flat map only its core, at the subsolar point.
     if(lighting&&water>0.){
       vec3 H=normalize(L+V);
-      vec3 Nn=normalize(mix(up,Nw,hasForce));
+      vec3 Nn=hasForce>.5?Ns:up;
       float nh=max(dot(Nn,H),0.);
       float fres=.02+.98*pow(1.-max(dot(V,H),0.),5.);
-      float spec=(pow(nh,300.)*1.1+pow(nh,40.)*.018*(1.-uFlat))*smoothstep(0.,.1,mu);
+      // Breaking water scatters diffusely: foam removes the specular share it covers.
+      float spec=(pow(nh,300.)*1.1+pow(nh,40.)*.018*(1.-uFlat))*smoothstep(0.,.1,mu)*(1.-foam);
       col+=water*sunCol*spec*(.35+fres)*(uFlat>.5?.5:1.);
     }
   }
@@ -342,75 +368,45 @@ void main(){
     col+=night*dark*(1.-flood);
   }
 
-  // Clouds: drifting imagery, swirled about each storm into spiral bands, shadowing the ground.
-  float cloudA=0.;
+  // Direct sunlight shares a lunar shadow with the cloud deck; emission from the heat field, night lights and the
+  // thermal palette stays independent of it.
+  float ecl=1.;
+  if(lighting&&mu>0.&&ocCasterCount>0&&(uMode==0||uMode==2)){
+    const float q=${polarSquared};
+    vec3 position=vec3(up.xy,q*up.z)*inversesqrt(1.-(1.-q)*up.z*up.z);
+    ecl=.012+.988*ocVisibility(position);
+  }
+
+  // Clouds: the archived cloud image carried by the air. Each pixel reads the cloud from where the simulated wind
+  // brought its air from (the back-traced displacement); still air leaves the image where it is. Clouds shadow the ground.
+  float cloudA=0.;vec3 cloudCol=vec3(0);
   if(uClouds>0.&&(uMode==0||uMode==1)){
-    vec2 cuv=uv+vec2(uTime*.00025,0.);
-    if(hasForce>.5)cuv-=vec2(dot(wind,east)/cl,-dot(wind,north))*vec2(1./TAU,1./PI)*1.6e-4*uScale.y;
+    bool moved=dot(back,back)>0.;
+    vec3 cray=moved?ocAdvectedRay(up,east,north,back):up;
+    vec2 cuv=moved?uvOf(cray):uv;
     float base=uHas.w>.5?textureGrad(uCloud,cuv,gx,gy).r:0.;
     // Past the cloud texture's own resolution, erode its bilinear edges into wisps.
     // The noise fades where its finest octave would be smaller than a few pixels, so it never sparkles.
     float wisp=smoothstep(350.,1400.,uScale.x)*(1.-smoothstep(.06,.16,2048.*max(length(gx),length(gy))));
     if(wisp>0.)base=clamp(base+(fbm(cuv*vec2(2048.,1024.))-.5)*.5*wisp,0.,1.);
     float dens=smoothstep(.10,.80,base);
-    for(int i=0;i<MAX_STORMS;i++){
-      if(i>=uStormCount)break;
-      vec3 c=uStormCentre[i].xyz;vec4 s=uStormShape[i];
-      float a=acos(clamp(dot(up,c),-1.,1.))/s.x;
-      if(a>1.9)continue;
-      vec3 se=normalize(cross(vec3(0,0,1),c)+vec3(1e-5,0,0));vec3 sn=cross(c,se);
-      vec2 xy=vec2(dot(up,se),dot(up,sn));
-      float th=atan(xy.y,xy.x),spin=s.z;
-      // Logarithmic spiral bands that trail outwards against the rotation, broken up by real cloud texture.
-      float swirl=spin*(uTime*.30+1.9/(a+.22));
-      vec2 rot=vec2(cos(swirl)*xy.x-sin(swirl)*xy.y,sin(swirl)*xy.x+cos(swirl)*xy.y);
-      vec2 suv=uvOf(normalize(c+rot.x*se*1.4+rot.y*sn*1.4));
-      float tex2=uHas.w>.5?textureGrad(uCloud,suv,gx,gy).r:.6;
-      float turb=fbm(rot*vec2(180.)+vec2(i*7));
-      float arm=.5+.5*sin(2.*th-spin*(4.8*log(a+.05)+uTime*.8)+3.*turb);
-      float core=smoothstep(.8,.25,a);
-      float body=smoothstep(1.9,.6,a)*mix(smoothstep(.25,.85,arm)*(.45+.75*tex2),1.,core)*(.65+.5*turb);
-      body+=exp(-pow((a-.2)/.06,2.))*.5;
-      body*=smoothstep(.07,.15,a)*clamp(s.y/40.,.3,1.15);
-      dens=max(dens,clamp(body,0.,1.));
-    }
     cloudA=clamp(dens*uClouds*uScale.z,0.,.97);
     // Shadow: the cloud a little towards the sun.
     if(lighting&&uMode==0&&uHas.w>.5){
-      vec2 sh=vec2(dot(L,east)/cl,-dot(L,north))*vec2(1./TAU,1./PI)*.0025;
-      float sd=smoothstep(.10,.80,textureGrad(uCloud,cuv+sh,gx,gy).r)*uClouds*uScale.z;
+      vec3 sray=normalize(cray+.0157*(L-dot(L,cray)*cray));
+      float sd=smoothstep(.10,.80,textureGrad(uCloud,uvOf(sray),gx,gy).r)*uClouds*uScale.z;
       col*=1.-.4*sd*dayF;
     }
-    vec3 cloudCol=uMode==1?vec3(.010,.013,.024):
+    cloudCol=uMode==1?vec3(.010,.013,.024):
       sunCol*(1.04*smoothstep(-.10,.35,sunUp))*mix(1.,.84,dens)+vec3(.0025,.003,.006);
-    col=mix(col,cloudCol,cloudA);
   }
-
-  // Direct sunlight and cloud cover share a lunar shadow. Keep emission
-  // from the heat field, night lights and the thermal palette independent.
-  if(lighting&&mu>0.&&ocCasterCount>0&&(uMode==0||uMode==2)){
-    const float q=${polarSquared};
-    vec3 position=vec3(up.xy,q*up.z)*inversesqrt(1.-(1.-q)*up.z*up.z);
-    col*=.012+.988*ocVisibility(position);
+  col*=ecl;
+  // Local material emission remains below the cloud deck. No heat is
+  // sampled outside the interpolation footprint to create a halo.
+  if(hasForce>.5 && uMode!=3 && heat>.01){
+    col+=ocHotRock(heat)*(1.-water)*(uMode==2?.6:1.);
   }
-  // Molten rock, impact melt and their glow, unaffected by sunlight; the glow also lights nearby cloud.
-  if(hasForce>.5&&uMode!=3){
-    float k=uMode==2?.6:1.;
-    if(heat>.01){
-      float cover2=1.-cloudA*.8;
-      // On land a dark basalt crust with glowing cracks; at sea, steam over a dim red.
-      float crustK=smoothstep(.04,.35,heat)*(1.-water)*cover2;
-      col=mix(col,lin(vec3(.07,.05,.045))*(lighting?.2+.8*dayF:.3),crustK*.85);
-      col=mix(col,vec3(.55,.56,.58)*(.06+.94*dayF),smoothstep(.05,.6,heat)*water*(1.-land0)*.55*cover2);
-      col+=lavaGlow(heat,uv)*mix(1.,.25,water)*cover2*k;
-    }
-    col+=vec3(1.,.30,.05)*glow*glow*(.22+cloudA*.8)*k;
-  }
-  // Seismic rings: a restrained amber shimmer where the ground shakes.
-  if(shake>.005){
-    float ring=smoothstep(.02,.35,shake)*(.6+.4*sin(uTime*24.+shake*40.));
-    col=col*(1.+.22*ring)+lin(vec3(1.,.72,.38))*ring*.025*(1.-water*.6);
-  }
+  if(cloudA>0.)col=mix(col,cloudCol*ecl,cloudA);
 
   // Graticule: meridians fade where they crowd towards the poles.
   if(uGrid.x>0.){

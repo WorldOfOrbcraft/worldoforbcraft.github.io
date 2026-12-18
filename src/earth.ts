@@ -2,22 +2,29 @@
 // GPU inverse of Orbcraft's orthographic, Equal Earth or Mercator map for the same camera d3 uses for the vectors.
 // Imagery loads progressively (1k, 4k, then 8k only when the view needs it and the device can hold it, plus 16k tiles
 // via surfaceTiles); every layer degrades to the next coarser one, or to a plain ocean, while it is missing. The
-// interactive forces (illustrative) upload only the fields whose revision moved. A lost context is rebuilt in place.
+// interactive forces (illustrative) upload only the fields whose revision moved; the wind texture carries the air's
+// back-traced displacement for the clouds when the field has one (docs/physical-forces.md). A lost context is rebuilt in place.
 // Optional details (earthDetail.ts) add hydro connectivity, a fine DEM, fine imagery and basin zones the caller loads;
-// they are uploaded once per identity and released as soon as they are no longer passed.
+// they are uploaded once per identity and released as soon as they are no longer passed. An optional modern water mask
+// (coverage.ts; Orbcraft's SolarWaterMask) decides the static sea, lakes and land, and so the glint, in place of the
+// imagery's colour; it is uploaded once per array and released as soon as it is no longer passed.
 import {globeScale,globeLatitudeLimit} from '@dajiaohuang/orbcraft/view/navigation'
-import {bindEclipse,inverseUniforms,type EclipseField} from '@dajiaohuang/orbcraft/gpu'
+import {bindEclipse,HOT_ROCK_KELVIN,packSurfaceMotion,createProgramGate,inverseUniforms,type EclipseField} from '@dajiaohuang/orbcraft/gpu'
 import type {GlslInverse} from '@dajiaohuang/orbcraft/gpu'
 import {inverse as orthographic} from '@dajiaohuang/orbcraft/gpu/orthographic'
 import {inverse as equalEarth} from '@dajiaohuang/orbcraft/gpu/equal-earth'
 import {inverse as mercator} from '@dajiaohuang/orbcraft/gpu/mercator'
-import type {PlanetForces} from '@dajiaohuang/orbcraft/simulation/forces'
-import {MAX_STORMS, earthFragment, earthUniformNames, earthVertex} from './earthShader'
+import type {ForceFrame} from '@dajiaohuang/orbcraft/simulation/forces'
+import {transportOf} from './disturbances'
+import {earthFragment, earthUniformNames, earthVertex} from './earthShader'
+import {createWaterPlaneCache} from './waterPlane'
 import {createSurfaceTiles} from './surfaceTiles'
 import {createDetailTextures, DETAIL_UNITS, DETAIL_UNITS_REQUIRED, type EarthDetails, type EarthDetailStats} from './earthDetail'
+import {waterMaskProblem, type WaterMask} from './coverage'
 import {earthDetailUniformNames} from './earthDetailShader'
 
 export type {EarthDetails, EarthDetailStats} from './earthDetail'
+export type {WaterMask} from './coverage'
 
 export type EarthProjection = 'orthographic' | 'equal-earth' | 'mercator'
 export type EarthMode = 'natural' | 'night' | 'relief' | 'thermal'
@@ -31,7 +38,7 @@ export interface EarthView {
   /** Orbcraft zoom: the world is 256 · 2^zoom CSS pixels wide. */
   zoom: number
   projection: EarthProjection
-  /** Animation seconds. */
+  /** Animation seconds of the force field; the renderers draw nothing from it, so a still field stays still. */
   time: number
   /** Subsolar longitude and latitude, degrees. */
   sun: [number, number]
@@ -47,11 +54,40 @@ export interface EarthView {
 }
 
 export interface Earth {
-  render(view: EarthView, forces: PlanetForces, overview?: Int16Array, details?: EarthDetails): void
+  /**
+   * `waterMask`: modern water coverage (2:1 R8, 255 water, 0 land, cell-centred, north row first) that decides the
+   * static sea, lakes and land and the glint; without it the imagery's colour and ETOPO decide, as before. The same
+   * array is uploaded once; passing none releases it.
+   */
+  render(view: EarthView, forces: ForceFrame | undefined, overview?: Int16Array, details?: EarthDetails,
+         waterMask?: Pick<import('@dajiaohuang/orbcraft/solar/surface').SolarWaterMask, 'width' | 'height' | 'data'>): void
+  /** The widest water mask this renderer takes (its texture limit), so the caller can pick a level; 0 once disposed. */
+  waterLimit?(): number
   dispose(): void
   stats(): {resolution: number, loaded: number, pending: number}
   /** What the detail layers hold on the GPU, how often they were uploaded, and what was refused (WebGL 2 renderer only). */
   detailStats?(): EarthDetailStats
+  /** Connectivity windows accepted by the software renderer for this frame. */
+  hydroStats?(): {overview: boolean, regional: boolean, basin: boolean}
+  /**
+   * Waits for the map programs still compiling, so that the next render draws the view (a capture). Otherwise a
+   * map whose program the driver has not finished draws nothing, and onChange asks for a frame once it is ready.
+   */
+  finishPrograms?(projection?: EarthProjection): void
+  /**
+   * `compiling` until the requested projection (default globe) can draw, `ready` once it can, `failed` when it does not link,
+   * so a renderer created with `deferCompile` falls back as a failed creation would (onChange reports the change).
+   */
+  programStatus?(projection?: EarthProjection): 'compiling' | 'ready' | 'failed'
+}
+
+export interface EarthOptions {
+  /**
+   * With KHR_parallel_shader_compile, return without waiting for the globe program (seconds on a cold driver) and
+   * draw nothing until a map links; programStatus and onChange report when it does or fails. Without the
+   * extension, or by default, creation waits for the globe and returns undefined when it does not link.
+   */
+  deferCompile?: boolean
 }
 
 export const EARTH_INVERSES: Readonly<Record<EarthProjection, GlslInverse>> = {
@@ -66,11 +102,16 @@ const MODES: Record<EarthMode, number> = {natural: 0, night: 1, relief: 2, therm
 const GRID_STEPS = [30, 15, 10, 5, 2, 1, .5, .25, .1, .05]
 const DEG = Math.PI / 180
 
-const enum Unit { Day, Night, Cloud, Elevation, Delta, Wave, Wind, Heat, Shake, TileAtlas, TileIndex }
+// Ground holds the height change (r) and the shake (g) as one RG16F texture: the slope reads both at the same taps, and
+// unit 8 is left for the water mask, so the base takes units 0–10 and the detail layers keep 11–15 on 16-unit devices.
+const enum Unit { Day, Night, Cloud, Elevation, Ground, Wave, Wind, Heat, Water, TileAtlas, TileIndex }
 
 type Uniforms = Record<typeof earthUniformNames[number] | typeof earthDetailUniformNames[number], WebGLUniformLocation | null>
-interface Program { program: WebGLProgram, uniforms?: Uniforms, failed?: boolean, detail: boolean }
-type Field = 'terrain' | 'wave' | 'wind' | 'heat' | 'shake'
+interface Program { program: WebGLProgram, uniforms: Uniforms, detail: boolean }
+/** One map program: the projection, and whether it is the variant that reads the detail layers. */
+type ProgramKey = `${EarthProjection}:${'detail' | 'plain'}`
+type Field = 'ground' | 'wave' | 'wind' | 'heat'
+type Revision = 'terrain' | 'shake' | 'wave' | 'wind' | 'heat'
 
 /** The CSS pixels to one radian of arc at the centre of the view (the orthographic disc's radius). */
 export function pixelsPerRadian(view: Pick<EarthView, 'projection' | 'zoom' | 'latitude'>): number {
@@ -91,7 +132,7 @@ function deviceMemory(): number {
   return typeof memory === 'number' && memory > 0 ? memory : 8
 }
 
-export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Earth | undefined {
+export function createEarth(canvas: HTMLCanvasElement, onChange: () => void, options: EarthOptions = {}): Earth | undefined {
   const attributes: WebGLContextAttributes = {
     alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false,
     preserveDrawingBuffer: false, powerPreference: 'high-performance',
@@ -105,38 +146,23 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
   let res: ReturnType<typeof build> | undefined
   const notify = () => { if (!disposed && !lost) onChange() }
 
-  function compile(type: number, source: string): WebGLShader | null {
-    const shader = gl.createShader(type)
-    if (!shader) return null
-    gl.shaderSource(shader, source)
-    gl.compileShader(shader)
-    return shader
-  }
-
   function build() {
     const abort = new AbortController()
-    // Lets the driver compile the maps not yet shown in the background.
-    gl.getExtension('KHR_parallel_shader_compile')
     const anisotropy = gl.getExtension('EXT_texture_filter_anisotropic')
     const maxTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number
     // The detail layers take units 11–15; WebGL 2 guarantees 16, but a device reporting fewer keeps the plain shader.
     const units = Math.min(gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS) as number, gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS) as number)
     const detailUnits = units >= DETAIL_UNITS_REQUIRED
-    const vertex = compile(gl.VERTEX_SHADER, earthVertex)
-    const programs = new Map<EarthProjection, Program>()
-    const shaders: WebGLShader[] = vertex ? [vertex] : []
-    function link(id: EarthProjection, detail: boolean): Program {
-      const program = gl.createProgram()
-      const fragment = compile(gl.FRAGMENT_SHADER, earthFragment(EARTH_INVERSES[id], {detail}))
-      if (!program || !fragment || !vertex) return {program: program!, failed: true, detail}
-      shaders.push(fragment)
-      gl.attachShader(program, vertex)
-      gl.attachShader(program, fragment)
-      gl.linkProgram(program)
-      return {program, detail}
-    }
-    // Start all three; with KHR_parallel_shader_compile the driver finishes the other two in the background.
-    for (const id of Object.keys(EARTH_INVERSES) as EarthProjection[]) programs.set(id, link(id, detailUnits))
+    // With KHR_parallel_shader_compile the driver links the maps in the background, and a map that settles asks
+    // for a frame; without it each program links when first drawn, as before.
+    const gate = createProgramGate<ProgramKey>(gl, key => {
+      const [id, variant] = key.split(':') as [EarthProjection, string]
+      return {vertex: earthVertex, fragment: earthFragment(EARTH_INVERSES[id], {detail: variant === 'detail'})}
+    }, {onSettle: () => notify()})
+    const programs = new Map<ProgramKey, Program>()
+    const reported = new Set<ProgramKey>()
+    // Start all three at once.
+    for (const id of Object.keys(EARTH_INVERSES) as EarthProjection[]) gate.request(`${id}:${detailUnits ? 'detail' : 'plain'}`)
     let details: ReturnType<typeof createDetailTextures> | undefined
     try { details = createDetailTextures(gl, maxTexture) } catch { details = undefined }
     const vao = gl.createVertexArray()
@@ -234,13 +260,20 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     }
 
     return {
-      abort, programs, shaders, vao, ocean, zero, images, pending, timers, tiles, maxTexture, texture, loadImage, link, details, detailUnits,
+      abort, gate, programs, reported, drawn: false, vao, ocean, zero, images, pending, timers, tiles, maxTexture, texture, loadImage, details, detailUnits,
       overview: {source: undefined as Int16Array | undefined, texture: null as WebGLTexture | null},
+      // The modern water mask: one R8 texture with mipmaps, keyed by the identity and shape of its array.
+      water: {source: undefined as Uint8Array | undefined, width: 0, height: 0, texture: null as WebGLTexture | null, refused: ''},
       forces: {
-        source: undefined as PlanetForces | undefined, width: 0, height: 0,
+        source: undefined as ForceFrame | undefined, width: 0, height: 0,
         textures: {} as Partial<Record<Field, WebGLTexture | null>>,
-        revisions: {} as Partial<Record<Field, number>>,
+        revisions: {} as Partial<Record<Revision, number>>,
+        transport: -1 as number, shore: -1 as number,
         wind: new Float32Array(0),
+        // Height change and shake interleaved for the RG16F ground texture.
+        ground: new Float32Array(0),
+        // The sea surface (wave, breaking foam, free-surface slope from wet cells): one RGBA16F texture on the wave unit.
+        water: createWaterPlaneCache(),
       },
       warned: false,
     }
@@ -252,37 +285,40 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     r.timers.clear()
     r.tiles?.dispose()
     r.details?.dispose(deleteObjects)
+    // Programs in flight are dropped too; on a lost context their objects are only forgotten.
+    r.gate.dispose(deleteObjects)
+    r.programs.clear()
     if (!deleteObjects) return
-    for (const {program} of r.programs.values()) if (program) gl.deleteProgram(program)
-    r.shaders.forEach(s => gl.deleteShader(s))
     gl.deleteVertexArray(r.vao)
     for (const t of [r.ocean, r.zero, r.images.day.texture, r.images.night.texture, r.images.clouds.texture,
-      r.overview.texture, ...Object.values(r.forces.textures)]) if (t) gl.deleteTexture(t)
+      r.overview.texture, r.water.texture, ...Object.values(r.forces.textures)]) if (t) gl.deleteTexture(t)
   }
 
-  function programFor(r: NonNullable<typeof res>, id: EarthProjection): Program | undefined {
-    let p = r.programs.get(id)
-    if (!p) return undefined
-    if (!p.failed && !p.uniforms && !gl.getProgramParameter(p.program, gl.LINK_STATUS)) {
-      p.failed = true
-      if (!gl.isContextLost()) console.warn('Earth shader failed for ' + id + (p.detail ? ' (detail variant)' : '') + ':', gl.getProgramInfoLog(p.program))
-    }
-    // The detail variant degrades to the plain shader rather than to no globe at all.
-    if (p.failed && p.detail && !gl.isContextLost()) {
-      if (p.program) gl.deleteProgram(p.program)
-      p = r.link(id, false)
-      r.programs.set(id, p)
-      if (!p.failed && !gl.getProgramParameter(p.program, gl.LINK_STATUS)) {
-        p.failed = true
-        console.warn('Earth shader failed for ' + id + ':', gl.getProgramInfoLog(p.program))
+  /**
+   * The program of a map: its detail variant when the device has the units, degrading to the plain one if that does
+   * not link. `undefined` while the driver still compiles it (only `wait` reads a program before it completes),
+   * `false` when neither variant links.
+   */
+  function programFor(r: NonNullable<typeof res>, id: EarthProjection, wait = false): Program | false | undefined {
+    for (const detail of r.detailUnits ? [true, false] : [false]) {
+      const key: ProgramKey = `${id}:${detail ? 'detail' : 'plain'}`
+      const known = r.programs.get(key)
+      if (known) return known
+      const program = r.gate.get(key, wait)
+      if (program === undefined) return undefined
+      if (program) {
+        const names = detail ? [...earthUniformNames, ...earthDetailUniformNames] : earthUniformNames
+        const uniforms = Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)])) as Uniforms
+        const made = {program, uniforms, detail}
+        r.programs.set(key, made)
+        return made
+      }
+      if (!r.reported.has(key) && !gl.isContextLost()) {
+        r.reported.add(key)
+        console.warn('Earth shader failed for ' + id + (detail ? ' (detail variant)' : '') + ':', r.gate.log(key))
       }
     }
-    if (p.failed) return undefined
-    if (!p.uniforms) {
-      const names = p.detail ? [...earthUniformNames, ...earthDetailUniformNames] : earthUniformNames
-      p.uniforms = Object.fromEntries(names.map(name => [name, gl.getUniformLocation(p!.program, name)])) as Uniforms
-    }
-    return p
+    return false
   }
 
   function uploadOverview(r: NonNullable<typeof res>, overview: Int16Array | undefined) {
@@ -302,56 +338,134 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     r.overview.texture = r.texture(Unit.Elevation, gl.R16F, OVERVIEW_WIDTH, OVERVIEW_HEIGHT, gl.RED, gl.FLOAT, values)
   }
 
-  function uploadForces(r: NonNullable<typeof res>, forces: PlanetForces) {
+  /** Uploads a new mask once (same array and shape: nothing), releases it when none is passed or it is refused. */
+  function uploadWater(r: NonNullable<typeof res>, mask: WaterMask | undefined) {
+    const w = r.water
+    const data = mask?.data
+    if (data === w.source && (!mask || (mask.width === w.width && mask.height === w.height))) return
+    if (w.texture) gl.deleteTexture(w.texture)
+    w.texture = null
+    w.source = data
+    w.width = mask?.width ?? 0
+    w.height = mask?.height ?? 0
+    if (!mask) return
+    const problem = waterMaskProblem(mask, r.maxTexture)
+    if (problem) {
+      // Refused: the imagery and ETOPO keep deciding the water, as without a mask. Each reason is reported once.
+      if (w.refused !== problem) console.warn('Earth water mask refused: ' + problem)
+      w.refused = problem
+      return
+    }
+    w.refused = ''
+    const t = gl.createTexture()
+    if (!t) return
+    gl.activeTexture(gl.TEXTURE0 + Unit.Water)
+    gl.bindTexture(gl.TEXTURE_2D, t)
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false)
+    // A full mip chain: a zoomed-out view reads the coverage averaged over its footprint, not a shimmering coast.
+    const levels = Math.floor(Math.log2(mask.width)) + 1
+    gl.texStorage2D(gl.TEXTURE_2D, levels, gl.R8, mask.width, mask.height)
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, mask.width, mask.height, gl.RED, gl.UNSIGNED_BYTE, mask.data)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    w.texture = t
+  }
+
+  function dropForces(r: NonNullable<typeof res>) {
+    const f = r.forces
+    if (!f.source) return
+    for (const t of Object.values(f.textures)) if (t) gl.deleteTexture(t)
+    f.source = undefined
+    f.textures = {}
+    f.revisions = {}
+    f.wind = new Float32Array(0)
+    f.ground = new Float32Array(0)
+    f.water.clear()
+  }
+
+  function uploadForces(r: NonNullable<typeof res>, forces: ForceFrame) {
     const f = r.forces
     const {width, height} = forces
     if (f.source !== forces || f.width !== width || f.height !== height) {
-      for (const t of Object.values(f.textures)) if (t) gl.deleteTexture(t)
-      f.textures = {}
-      f.revisions = {}
+      dropForces(r)
+      f.transport = f.shore = -1
       f.source = forces
       f.width = width
       f.height = height
-      f.wind = new Float32Array(width * height * 2)
+      f.wind = new Float32Array(width * height * 4)
+      f.ground = new Float32Array(width * height * 2)
     }
-    const fields: Array<[Field, Unit, ArrayBufferView]> = [
-      ['terrain', Unit.Delta, forces.heightDelta], ['wave', Unit.Wave, forces.wave],
-      ['heat', Unit.Heat, forces.heat], ['shake', Unit.Shake, forces.shake],
-    ]
-    for (const [field, unit, data] of fields) {
-      if (f.revisions[field] === forces.revision[field]) continue
-      f.revisions[field] = forces.revision[field]
-      if (!f.textures[field]) f.textures[field] = r.texture(unit, gl.R16F, width, height, gl.RED, gl.FLOAT, data)
+    // Height change and shake: one RG16F texture, repacked when either revision moved.
+    if (f.revisions.terrain !== forces.revision.terrain || f.revisions.shake !== forces.revision.shake || !f.textures.ground) {
+      f.revisions.terrain = forces.revision.terrain
+      f.revisions.shake = forces.revision.shake
+      const g = f.ground, delta = forces.heightDelta, shake = forces.shake
+      for (let i = 0, j = 0; i < delta.length; i++, j += 2) { g[j] = delta[i]; g[j + 1] = shake[i] }
+      if (!f.textures.ground) f.textures.ground = r.texture(Unit.Ground, gl.RG16F, width, height, gl.RG, gl.FLOAT, g)
       else {
-        gl.activeTexture(gl.TEXTURE0 + unit)
-        gl.bindTexture(gl.TEXTURE_2D, f.textures[field]!)
+        gl.activeTexture(gl.TEXTURE0 + Unit.Ground)
+        gl.bindTexture(gl.TEXTURE_2D, f.textures.ground!)
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
-        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RED, gl.FLOAT, data)
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RG, gl.FLOAT, g)
       }
     }
-    if (f.revisions.wind !== forces.revision.wind) {
+    if (f.revisions.heat !== forces.revision.heat || !f.textures.heat) {
+      f.revisions.heat = forces.revision.heat
+      if (!f.textures.heat) f.textures.heat = r.texture(Unit.Heat, gl.R16F, width, height, gl.RED, gl.FLOAT, forces.heat)
+      else {
+        gl.activeTexture(gl.TEXTURE0 + Unit.Heat)
+        gl.bindTexture(gl.TEXTURE_2D, f.textures.heat!)
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RED, gl.FLOAT, forces.heat)
+      }
+    }
+    // The sea surface: repacked (and uploaded) only when the wave revision moved; the plane keeps one buffer per field.
+    if (f.revisions.wave !== forces.revision.wave || !f.textures.wave) {
+      const {plane} = f.water.update(forces)
+      f.revisions.wave = forces.revision.wave
+      if (!f.textures.wave) f.textures.wave = r.texture(Unit.Wave, gl.RGBA16F, width, height, gl.RGBA, gl.FLOAT, plane.data)
+      else {
+        gl.activeTexture(gl.TEXTURE0 + Unit.Wave)
+        gl.bindTexture(gl.TEXTURE_2D, f.textures.wave!)
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.FLOAT, plane.data)
+      }
+    }
+    // Use the same speed, shore change and inverse transport layout as a planet disc.
+    const transport = transportOf(forces)
+    const tRev = transport ? transport.revision : -1
+    const shoreline = forces.shoreline, sRev = shoreline?.revision ?? -1
+    if (f.revisions.wind !== forces.revision.wind || f.transport !== tRev || f.shore !== sRev) {
       f.revisions.wind = forces.revision.wind
-      const e = forces.windEast, n = forces.windNorth, w = f.wind
-      for (let i = 0, j = 0; i < e.length; i++, j += 2) { w[j] = e[i]; w[j + 1] = n[i] }
-      if (!f.textures.wind) f.textures.wind = r.texture(Unit.Wind, gl.RG16F, width, height, gl.RG, gl.FLOAT, w)
+      f.transport = tRev
+      f.shore = sRev
+      const w = f.wind
+      packSurfaceMotion({data:w, channels:4},forces,transport,shoreline)
+      if (!f.textures.wind) f.textures.wind = r.texture(Unit.Wind, gl.RGBA16F, width, height, gl.RGBA, gl.FLOAT, w)
       else {
         gl.activeTexture(gl.TEXTURE0 + Unit.Wind)
         gl.bindTexture(gl.TEXTURE_2D, f.textures.wind!)
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
-        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RG, gl.FLOAT, w)
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.FLOAT, w)
       }
     }
   }
 
-  const centre = new Float32Array(MAX_STORMS * 4), shape = new Float32Array(MAX_STORMS * 4)
   let lastPpr = 0
+  let waterLimit = 0
 
-  function render(view: EarthView, forces: PlanetForces, overview?: Int16Array, details?: EarthDetails) {
+  function render(view: EarthView, forces: ForceFrame | undefined, overview?: Int16Array, details?: EarthDetails, waterMask?: WaterMask) {
     if (disposed || lost || !res) return
     const r = res
     const width = canvas.width, height = canvas.height
     if (!(width > 0 && height > 0 && view.width > 0 && view.height > 0)) return
-    const program = programFor(r, view.projection)
+    // The first frame after a build waits for its map (unless deferCompile), so that it and a capture never come out
+    // empty; later a map still compiling leaves the canvas clear, and its settling asks for the next frame.
+    const program = programFor(r, view.projection, !r.drawn && !options.deferCompile)
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, width, height)
     if (!program) {
@@ -371,21 +485,14 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     r.tiles?.update(view.longitude, view.latitude, ppr, view.width, view.height)
 
     uploadOverview(r, overview)
+    uploadWater(r, waterMask)
     // Details only for the variant that reads them; otherwise nothing of them stays resident.
     if (r.details) r.details.update(program.detail ? details : undefined)
     let hasForce = 0
     if (forces && forces.width > 1 && forces.height > 1) {
       uploadForces(r, forces)
-      hasForce = 1
-    }
-
-    const storms = hasForce ? forces.storms() : []
-    const count = Math.min(MAX_STORMS, storms.length)
-    for (let i = 0; i < count; i++) {
-      const s = storms[i], lon = s.lon * DEG, lat = s.lat * DEG
-      centre.set([Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat), 0], i * 4)
-      shape.set([Math.max(.2, s.radiusDeg) * DEG, s.windMs, s.spin >= 0 ? 1 : -1, 0], i * 4)
-    }
+      hasForce = forces.shoreline ? 2 : 1
+    } else dropForces(r)
 
     const bind = (unit: Unit, t: WebGLTexture | null | undefined, fallback: WebGLTexture | null) => {
       gl.activeTexture(gl.TEXTURE0 + unit)
@@ -395,22 +502,23 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     bind(Unit.Night, r.images.night.texture, r.zero)
     bind(Unit.Cloud, r.images.clouds.texture, r.zero)
     bind(Unit.Elevation, r.overview.texture, r.zero)
-    bind(Unit.Delta, r.forces.textures.terrain, r.zero)
+    bind(Unit.Ground, r.forces.textures.ground, r.zero)
     bind(Unit.Wave, r.forces.textures.wave, r.zero)
     bind(Unit.Wind, r.forces.textures.wind, r.zero)
     bind(Unit.Heat, r.forces.textures.heat, r.zero)
-    bind(Unit.Shake, r.forces.textures.shake, r.zero)
+    bind(Unit.Water, r.water.texture, r.zero)
     const tileStats = r.tiles?.stats()
     const detail = Boolean(r.tiles && tileStats && tileStats.loaded > 0 && ppr >= TILE_RADIUS)
     if (r.tiles) r.tiles.bind(Unit.TileAtlas, Unit.TileIndex)
     else { bind(Unit.TileAtlas, null, r.zero); bind(Unit.TileIndex, null, r.zero) }
     if (program.detail) r.details?.bind()
 
-    const p = program.uniforms!
+    r.drawn = true
+    const p = program.uniforms
     gl.useProgram(program.program)
     for (const [name, unit] of [['uDay', Unit.Day], ['uNight', Unit.Night], ['uCloud', Unit.Cloud],
-      ['uElevation', Unit.Elevation], ['uDelta', Unit.Delta], ['uWave', Unit.Wave], ['uWind', Unit.Wind],
-      ['uHeat', Unit.Heat], ['uShake', Unit.Shake], ['uTileAtlas', Unit.TileAtlas], ['uTileIndex', Unit.TileIndex]] as const)
+      ['uElevation', Unit.Elevation], ['uGround', Unit.Ground], ['uWave', Unit.Wave], ['uWind', Unit.Wind],
+      ['uHeat', Unit.Heat], ['uWater', Unit.Water], ['uTileAtlas', Unit.TileAtlas], ['uTileIndex', Unit.TileIndex]] as const)
       gl.uniform1i(p[name], unit)
     gl.uniform3fv(p.uScreen, u.screen)
     gl.uniform2fv(p.uOrigin, u.origin)
@@ -421,8 +529,6 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     gl.uniform3f(p.uSun, Math.cos(sunLat) * Math.cos(sunLon), Math.cos(sunLat) * Math.sin(sunLon), Math.sin(sunLat))
     bindEclipse(gl,p,view.eclipse)
     gl.uniform1f(p.uLighting, view.lighting ? 1 : 0)
-    // Kept small so float precision holds over long sessions; every animated term is periodic or slow.
-    gl.uniform1f(p.uTime, view.time % 3600)
     gl.uniform1i(p.uMode, MODES[view.mode] ?? 0)
     gl.uniform1f(p.uClouds, Math.max(0, Math.min(1, view.clouds || 0)))
     gl.uniform1f(p.uAtmosphere, view.atmosphere ? 1 : 0)
@@ -431,13 +537,11 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     const orthoRadius = globeScale('orthographic', view.zoom)
     // The 2k cloud layer thins as the view resolves finer ground than it holds.
     const cloudFade = 1 - .6 * smooth(350, 3000, ppr)
-    gl.uniform4f(p.uScale, ppr, 1, cloudFade, Math.min(.12, .028 + 9 / orthoRadius))
+    gl.uniform4f(p.uScale, ppr, forces?.heatScaleK ?? HOT_ROCK_KELVIN.scale, cloudFade, Math.min(.12, .028 + 9 / orthoRadius))
     gl.uniform4f(p.uHas, r.overview.texture ? 1 : 0, hasForce, r.images.night.texture ? 1 : 0, r.images.clouds.texture ? 1 : 0)
     gl.uniform1f(p.uDetail, detail ? 1 : 0)
     gl.uniform1f(p.uImagery, r.images.day.texture ? 1 : 0)
-    gl.uniform1i(p.uStormCount, count)
-    gl.uniform4fv(p.uStormCentre, centre)
-    gl.uniform4fv(p.uStormShape, shape)
+    gl.uniform1f(p.uHasWater, r.water.texture ? 1 : 0)
     if (program.detail && r.details) {
       const d = r.details.uniforms
       for (const [name, unit] of [['uHydro', DETAIL_UNITS.hydro], ['uRegional', DETAIL_UNITS.regional], ['uFine', DETAIL_UNITS.fine],
@@ -472,7 +576,9 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
   function onRestored() {
     if (disposed) return
     lost = false
+    // The new context starts empty: the next render with a mask uploads it again.
     res = build()
+    waterLimit = res.maxTexture
     onChange()
   }
   canvas.addEventListener('webglcontextlost', onLost)
@@ -480,8 +586,9 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
 
   if (!lost) {
     res = build()
+    waterLimit = res.maxTexture
     // The globe is the default view: without it the canvas is of no use.
-    if (!programFor(res, 'orthographic')) {
+    if (!(options.deferCompile && res.gate.background) && !programFor(res, 'orthographic', true)) {
       release(res, true)
       canvas.removeEventListener('webglcontextlost', onLost)
       canvas.removeEventListener('webglcontextrestored', onRestored)
@@ -491,6 +598,18 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
 
   return {
     render,
+    waterLimit: () => disposed ? 0 : waterLimit,
+    finishPrograms(projection) {
+      if (disposed || lost || !res) return
+      // A failed detail shader may still need to compile its plain replacement.
+      if (projection) programFor(res, projection, true)
+      else res.gate.finish()
+    },
+    programStatus(projection = 'orthographic') {
+      if (!res) return 'compiling'
+      const program = programFor(res, projection)
+      return program ? 'ready' : program === false ? 'failed' : 'compiling'
+    },
     dispose() {
       if (disposed) return
       disposed = true
@@ -501,7 +620,8 @@ export function createEarth(canvas: HTMLCanvasElement, onChange: () => void): Ea
     },
     detailStats() {
       if (!res?.details) return {supported: false, layers: {}, bytes: 0, uploads: 0, rejected: {}}
-      const supported = res.detailUnits && [...res.programs.values()].some(p => p.detail && !p.failed)
+      const supported = res.detailUnits && (Object.keys(EARTH_INVERSES) as EarthProjection[])
+        .some(id => res!.gate.state(`${id}:detail`) !== 'failed')
       return res.details.stats(supported)
     },
     stats() {

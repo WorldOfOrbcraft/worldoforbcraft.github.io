@@ -1,0 +1,1443 @@
+{
+  "checkedWith": "tools/paleo/juye/verify.py (rasterio/GDAL windowed reads and rasterize, scipy labelling, shapely, numpy); independent of build.py, gsw.py and tools/paleo/aral",
+  "bed": {
+    "areaKm2": 63.49,
+    "burnedIoU": 1.0
+  },
+  "totalStageBytes": 2370959,
+  "stages": [
+    {
+      "id": "y1990",
+      "year": 1990,
+      "state": "permanent-water",
+      "bytes": 134471,
+      "contextBytes": 178310,
+      "features": 1,
+      "holes": 257,
+      "classesOnBedKm2": {
+        "permanent": 28.876,
+        "seasonal": 2.711,
+        "notWater": 20.35,
+        "noData": 11.55
+      },
+      "observedFraction": 0.818,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 50523,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 4742,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 35597
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 20201,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 75466,
+        "missing": 0,
+        "extra": 0
+      },
+      "indexAreaKm2": 28.9,
+      "burnedKm2": 28.876,
+      "laeaPolygonKm2": 28.876,
+      "seasonal": {
+        "burnedKm2": 2.711,
+        "laeaPolygonKm2": 2.711
+      },
+      "noData": {
+        "burnedKm2": 11.55,
+        "laeaPolygonKm2": 11.55
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 3,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 4,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 5,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 6,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 7,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 8,
+            "observedFraction": 0.996,
+            "waterKm2": 31.38
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.924,
+            "waterKm2": 30.05
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "y1991",
+      "year": 1991,
+      "state": "permanent-water",
+      "bytes": 121609,
+      "contextBytes": 217912,
+      "features": 1,
+      "holes": 310,
+      "classesOnBedKm2": {
+        "permanent": 10.761,
+        "seasonal": 12.228,
+        "notWater": 34.163,
+        "noData": 6.334
+      },
+      "observedFraction": 0.9,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 18827,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 21393,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 59764
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 11079,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 51299,
+        "missing": 0,
+        "extra": 0
+      },
+      "indexAreaKm2": 10.8,
+      "burnedKm2": 10.761,
+      "laeaPolygonKm2": 10.761,
+      "seasonal": {
+        "burnedKm2": 12.228,
+        "laeaPolygonKm2": 12.228
+      },
+      "noData": {
+        "burnedKm2": 6.334,
+        "laeaPolygonKm2": 6.334
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 3,
+            "observedFraction": 0.713,
+            "waterKm2": 20.66
+          },
+          {
+            "month": 4,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 5,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 6,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 7,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 8,
+            "observedFraction": 1.0,
+            "waterKm2": 10.76
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.783,
+            "waterKm2": 1.7
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "y1992",
+      "year": 1992,
+      "state": "no-water-observed",
+      "bytes": 42,
+      "contextBytes": 138315,
+      "features": 0,
+      "holes": 0,
+      "classesOnBedKm2": {
+        "permanent": 0.004,
+        "seasonal": 0.004,
+        "notWater": 51.659,
+        "noData": 11.82
+      },
+      "observedFraction": 0.814,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 7
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 7
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 90376
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 20673,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {
+        "permanent": 7,
+        "seasonal": 7
+      },
+      "belowThresholdLayerPixels": {
+        "permanent": 7,
+        "seasonal": 7
+      },
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 7,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 7
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 20687,
+        "missing": 0,
+        "extra": 0
+      },
+      "noData": {
+        "burnedKm2": 11.82,
+        "laeaPolygonKm2": 11.82
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 3,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 4,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 5,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 6,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 7,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 8,
+            "observedFraction": 1.0,
+            "waterKm2": 0.01
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.513,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "y1998",
+      "year": 1998,
+      "state": "permanent-water",
+      "bytes": 59339,
+      "contextBytes": 179163,
+      "features": 1,
+      "holes": 106,
+      "classesOnBedKm2": {
+        "permanent": 19.227,
+        "seasonal": 0.161,
+        "notWater": 26.437,
+        "noData": 17.662
+      },
+      "observedFraction": 0.722,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 33644,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 281,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 46245
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 30893,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 64818,
+        "missing": 0,
+        "extra": 0
+      },
+      "indexAreaKm2": 19.2,
+      "burnedKm2": 19.227,
+      "laeaPolygonKm2": 19.227,
+      "seasonal": {
+        "burnedKm2": 0.161,
+        "laeaPolygonKm2": 0.161
+      },
+      "noData": {
+        "burnedKm2": 17.662,
+        "laeaPolygonKm2": 17.662
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 3,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 4,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 5,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 6,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 7,
+            "observedFraction": 0.0,
+            "waterKm2": 0.01
+          },
+          {
+            "month": 8,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.921,
+            "waterKm2": 19.39
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          9
+        ]
+      }
+    },
+    {
+      "id": "y2001",
+      "year": 2001,
+      "state": "seasonal-only",
+      "bytes": 42,
+      "contextBytes": 184187,
+      "features": 0,
+      "holes": 0,
+      "classesOnBedKm2": {
+        "permanent": 0.0,
+        "seasonal": 3.074,
+        "notWater": 54.41,
+        "noData": 6.003
+      },
+      "observedFraction": 0.905,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 5377,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 95187
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 10499,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 15876,
+        "missing": 0,
+        "extra": 0
+      },
+      "seasonal": {
+        "burnedKm2": 3.074,
+        "laeaPolygonKm2": 3.074
+      },
+      "noData": {
+        "burnedKm2": 6.003,
+        "laeaPolygonKm2": 6.003
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 1.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 3,
+            "observedFraction": 1.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 4,
+            "observedFraction": 1.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 5,
+            "observedFraction": 1.0,
+            "waterKm2": 1.59
+          },
+          {
+            "month": 6,
+            "observedFraction": 1.0,
+            "waterKm2": 0.33
+          },
+          {
+            "month": 7,
+            "observedFraction": 1.0,
+            "waterKm2": 0.01
+          },
+          {
+            "month": 8,
+            "observedFraction": 1.0,
+            "waterKm2": 0.07
+          },
+          {
+            "month": 9,
+            "observedFraction": 1.0,
+            "waterKm2": 0.98
+          },
+          {
+            "month": 10,
+            "observedFraction": 1.0,
+            "waterKm2": 0.12
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "y2002",
+      "year": 2002,
+      "state": "seasonal-only",
+      "bytes": 42,
+      "contextBytes": 294386,
+      "features": 0,
+      "holes": 0,
+      "classesOnBedKm2": {
+        "permanent": 0.0,
+        "seasonal": 36.696,
+        "notWater": 20.788,
+        "noData": 6.003
+      },
+      "observedFraction": 0.905,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 64202,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 36362
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 10499,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 74701,
+        "missing": 0,
+        "extra": 0
+      },
+      "seasonal": {
+        "burnedKm2": 36.696,
+        "laeaPolygonKm2": 36.696
+      },
+      "noData": {
+        "burnedKm2": 6.003,
+        "laeaPolygonKm2": 6.003
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 1.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 3,
+            "observedFraction": 1.0,
+            "waterKm2": 18.98
+          },
+          {
+            "month": 4,
+            "observedFraction": 1.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 5,
+            "observedFraction": 1.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 6,
+            "observedFraction": 1.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 7,
+            "observedFraction": 1.0,
+            "waterKm2": 22.09
+          },
+          {
+            "month": 8,
+            "observedFraction": 0.998,
+            "waterKm2": 18.23
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.939,
+            "waterKm2": 10.14
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.992,
+            "waterKm2": 26.11
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "y2005",
+      "year": 2005,
+      "state": "permanent-water",
+      "bytes": 42855,
+      "contextBytes": 199823,
+      "features": 1,
+      "holes": 77,
+      "classesOnBedKm2": {
+        "permanent": 33.584,
+        "seasonal": 10.959,
+        "notWater": 12.941,
+        "noData": 6.003
+      },
+      "observedFraction": 0.905,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 58760,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 19170,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 22634
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 10499,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 88429,
+        "missing": 0,
+        "extra": 0
+      },
+      "indexAreaKm2": 33.6,
+      "burnedKm2": 33.584,
+      "laeaPolygonKm2": 33.584,
+      "seasonal": {
+        "burnedKm2": 10.959,
+        "laeaPolygonKm2": 10.959
+      },
+      "noData": {
+        "burnedKm2": 6.003,
+        "laeaPolygonKm2": 6.003
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 0.603,
+            "waterKm2": 18.79
+          },
+          {
+            "month": 3,
+            "observedFraction": 0.969,
+            "waterKm2": 41.26
+          },
+          {
+            "month": 4,
+            "observedFraction": 0.968,
+            "waterKm2": 42.71
+          },
+          {
+            "month": 5,
+            "observedFraction": 0.998,
+            "waterKm2": 40.01
+          },
+          {
+            "month": 6,
+            "observedFraction": 1.0,
+            "waterKm2": 37.9
+          },
+          {
+            "month": 7,
+            "observedFraction": 1.0,
+            "waterKm2": 36.82
+          },
+          {
+            "month": 8,
+            "observedFraction": 1.0,
+            "waterKm2": 35.89
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.999,
+            "waterKm2": 36.15
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.986,
+            "waterKm2": 40.77
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "y2019",
+      "year": 2019,
+      "state": "permanent-water",
+      "bytes": 96525,
+      "contextBytes": 244426,
+      "features": 1,
+      "holes": 82,
+      "classesOnBedKm2": {
+        "permanent": 35.171,
+        "seasonal": 22.859,
+        "notWater": 5.363,
+        "noData": 0.093
+      },
+      "observedFraction": 0.999,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 61537,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 39983,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 9380
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 163,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 101683,
+        "missing": 0,
+        "extra": 0
+      },
+      "indexAreaKm2": 35.2,
+      "burnedKm2": 35.171,
+      "laeaPolygonKm2": 35.171,
+      "seasonal": {
+        "burnedKm2": 22.859,
+        "laeaPolygonKm2": 22.859
+      },
+      "noData": {
+        "burnedKm2": 0.093,
+        "laeaPolygonKm2": 0.093
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 0.056,
+            "waterKm2": 3.04
+          },
+          {
+            "month": 3,
+            "observedFraction": 0.733,
+            "waterKm2": 45.19
+          },
+          {
+            "month": 4,
+            "observedFraction": 0.904,
+            "waterKm2": 55.64
+          },
+          {
+            "month": 5,
+            "observedFraction": 0.992,
+            "waterKm2": 51.26
+          },
+          {
+            "month": 6,
+            "observedFraction": 0.984,
+            "waterKm2": 42.62
+          },
+          {
+            "month": 7,
+            "observedFraction": 1.0,
+            "waterKm2": 41.84
+          },
+          {
+            "month": 8,
+            "observedFraction": 1.0,
+            "waterKm2": 39.34
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.993,
+            "waterKm2": 44.0
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.964,
+            "waterKm2": 45.4
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "y2021",
+      "year": 2021,
+      "state": "permanent-water",
+      "bytes": 76947,
+      "contextBytes": 202565,
+      "features": 1,
+      "holes": 103,
+      "classesOnBedKm2": {
+        "permanent": 35.385,
+        "seasonal": 12.035,
+        "notWater": 16.067,
+        "noData": 0.0
+      },
+      "observedFraction": 1.0,
+      "confusionPixels": {
+        "3 permanent": {
+          "permanent": 61911,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 21051,
+          "noData": 0,
+          "none": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 28101
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0,
+          "noData": 0,
+          "none": 12208937
+        }
+      },
+      "misclassifiedPixels": {},
+      "belowThresholdPixels": {},
+      "belowThresholdLayerPixels": {},
+      "belowThresholdConfusion": {
+        "3 permanent": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "2 seasonal": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "1 notWater": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "0 noData": {
+          "permanent": 0,
+          "seasonal": 0
+        },
+        "outsideBed": {
+          "permanent": 0,
+          "seasonal": 0
+        }
+      },
+      "restoredClass023Pixels": {
+        "onBed": 82962,
+        "missing": 0,
+        "extra": 0
+      },
+      "indexAreaKm2": 35.4,
+      "burnedKm2": 35.385,
+      "laeaPolygonKm2": 35.385,
+      "seasonal": {
+        "burnedKm2": 12.035,
+        "laeaPolygonKm2": 12.035
+      },
+      "monthly": {
+        "months": [
+          {
+            "month": 1,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 2,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 3,
+            "observedFraction": 0.84,
+            "waterKm2": 46.45
+          },
+          {
+            "month": 4,
+            "observedFraction": 0.912,
+            "waterKm2": 45.66
+          },
+          {
+            "month": 5,
+            "observedFraction": 0.999,
+            "waterKm2": 43.06
+          },
+          {
+            "month": 6,
+            "observedFraction": 0.998,
+            "waterKm2": 39.78
+          },
+          {
+            "month": 7,
+            "observedFraction": 1.0,
+            "waterKm2": 37.13
+          },
+          {
+            "month": 8,
+            "observedFraction": 1.0,
+            "waterKm2": 35.34
+          },
+          {
+            "month": 9,
+            "observedFraction": 0.996,
+            "waterKm2": 38.96
+          },
+          {
+            "month": 10,
+            "observedFraction": 0.951,
+            "waterKm2": 41.93
+          },
+          {
+            "month": 11,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          },
+          {
+            "month": 12,
+            "observedFraction": 0.0,
+            "waterKm2": 0.0
+          }
+        ],
+        "iceFreeMonthsHalfObserved": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "notes": [
+    "confusionPixels: rows are the GSW class of each pixel on the bed (plus all pixels outside the bed), columns the layer its centre falls in when the shipped polygons are burned back with GDAL; 'none' on the bed is shown as bed without mapped water. Every off-diagonal count must be zero except undrawn class 2/3 pixels that index.json lists in belowThresholdWater.",
+    "belowThresholdConfusion: GSW class x belowThreshold feature (by waterClass). Each feature must burn back to exactly the pixel centres listed for its class, and contain no pixel of another class. restoredClass023Pixels: all shipped layers together (main, seasonal, noData, belowThreshold) must cover every class 0, 2 and 3 pixel on the bed and nothing else.",
+    "State is re-derived here from the raw classes: dry needs ≥ 75% of the bed observed in the yearly product with < 0.05 km² each of class 2 and 3, plus all 12 monthly tiles with < 0.05 km² water on the bed and ≥ 2 April–October months each observing ≥ half the bed. Without monthly tiles a waterless stage is 'insufficient', never dry.",
+    "Cell areas here use the midpoint cos(lat) rule, build.py the exact sine difference; they agree to < 1e-6 relative at this pixel size."
+  ]
+}

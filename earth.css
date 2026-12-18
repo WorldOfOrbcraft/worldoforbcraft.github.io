@@ -132,7 +132,8 @@ h3,.date{font-size:13px;line-height:1.5;font-weight:520}
 .date input{margin-top:8px;width:100%;padding:9px;background:#9daec716;border-radius:10px;border:1px solid var(--line);font:14px var(--mono)}
 .links{gap:18px;font-size:12px}
 #sources{white-space:pre-line;overflow-wrap:anywhere;user-select:text}
-#probe{border-radius:17px;padding:0 16px 14px;bottom:calc(var(--bottom) + 94px);left:var(--edge);width:268px}
+#sim{font-variant-numeric:tabular-nums;text-wrap:pretty}
+#probe{max-height:calc(100dvh - var(--bottom) - 177px);overflow:auto;border-radius:17px;padding:0 16px 14px;bottom:calc(var(--bottom) + 94px);left:var(--edge);width:268px}
 #place{font-size:15px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #height{display:block;line-height:1.6;font-size:24px;font-weight:470;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #probe-source{display:block;color:#90a6bc;overflow-wrap:anywhere;margin-top:5px;line-height:1.35;font-size:11px}

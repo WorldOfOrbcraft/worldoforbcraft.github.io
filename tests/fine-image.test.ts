@@ -26,7 +26,9 @@ const parse: Decoder = url => {
 };
 function tile(fill: (x: number, y: number, url: ReturnType<Decoder>) => [number, number, number, number], spec: ReturnType<Decoder>) {
   const data = new Uint8ClampedArray(T * T * 4);
-  for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) data.set(fill(x, y, spec), (y * T + x) * 4);
+  // A constant decoded fixture needs one RGBA pattern, not 262,144 temporary arrays per tile.
+  if (fill === grey) new Uint32Array(data.buffer).fill(new Uint32Array(Uint8Array.from(grey()).buffer)[0]);
+  else for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) data.set(fill(x, y, spec), (y * T + x) * 4);
   return { width: T, height: T, data };
 }
 const grey = () => [120, 110, 100, 255] as [number, number, number, number];

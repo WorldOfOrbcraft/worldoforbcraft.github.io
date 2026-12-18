@@ -1,6 +1,8 @@
 import {formatCoverage,lunarShadow,obscuration,passageAt,passages,span} from './eclipse'
 import {createEarthLighting, lightingRange, type EarthLighting} from '@dajiaohuang/orbcraft/geodesy/earth-lighting'
 import {createEarth, type Earth} from './earth'
+import {surfaceWater} from './surfaceWater'
+import {earthDisplay} from './earthDisplay'
 import {createCanvasEarth} from './canvasEarth'
 import {createDetailController} from './detailController'
 import {loadOverview} from './elevation'
@@ -10,10 +12,11 @@ import {createNavigation,projectionFor} from './navigation'
 import {chrome, label, flags, maps, modes, panels, powers, type Panel} from './chrome'
 import {icon} from './symbols'
 import {readSession, viewHash, fitZoom, constrainLatitude, coords, clamp, type Position} from './viewState'
-import {disturbances} from './disturbances'
+import {createForceChannel, EARTH_RADIUS_M, formatForceProbe, readForceProbe} from '@dajiaohuang/orbcraft/simulation/forces'
+import {earthHistory,forceBed} from './disturbances'
 import {mark, scaleBar, sky, snapshot} from './scene'
 import {finder} from './finder'
-import type {AtlasMode} from '@dajiaohuang/orbcraft/paleo/explorer'
+import {isAtlasMode, readAtlasTarget, type AtlasTarget} from '@dajiaohuang/orbcraft/paleo/navigation'
 
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const input=(id:string)=>el<HTMLInputElement>(id)
@@ -29,7 +32,6 @@ function start(){
   const world=el<HTMLCanvasElement>('earth'),stars=el<HTMLCanvasElement>('sky')
   const navCanvas=el<HTMLCanvasElement>('input'),vector=el<HTMLCanvasElement>('vectors')
   const vec=vector.getContext('2d')!,overlay=navCanvas.getContext('2d')!
-  let base=world
   let last=0,raf=0,active=true,dirty=true,geographyDirty=true,vectorDirty=true,interfaceDirty=true,moving=false,modal=false
   let selected:City|undefined,hover:Position|undefined,panel:Panel|undefined
   let lng:ReturnType<typeof finder>,uiAbort=new AbortController()
@@ -62,20 +64,39 @@ function start(){
     }
     cameraChanged()
   }
-  const fields=disturbances(reduced.matches)
+  // Forces change the fields only; the planet shows them, and nothing is drawn over it.
+  const full=()=>toast(t('撤回或清除后可继续施力','Undo or clear the field to continue'))
+  const fields=createForceChannel({
+    create:earthHistory,
+    worker:typeof Worker==='function'?()=>new Worker('./app/force-worker.js',{type:'module'}):undefined,
+    wake(){
+      dirty=true
+      if(!fields.active)interfaceDirty=true
+      wake()
+    },
+    onRefusal(operation){
+      if(operation==='add')full()
+      else if(operation==='bed')toast(t('历史记录已满，清除施力后将更新地形。','History full. Clear the field to update the terrain.'))
+      else toast(t('更早的施力已超出回放范围，当前地表保持不变。','That stroke is outside the replay history. The surface is unchanged.'))
+    },
+    onFailure(error,recoverable){
+      console.warn('Earth force worker unavailable',error)
+      if(!recoverable)toast(t('施力计算已中断，清除后可重新开始。','Simulation interrupted. Clear the field to start again.'))
+    },
+  })
   const details=createDetailController(detailChanged)
   const geography=createGeography(vectorsChanged)
   let overview:Int16Array|undefined
-  const hardware=createEarth(world,change)
-  if(!hardware){
-    // Requesting a 2D context on a canvas that already owns a failed GL program is not possible.
-    base=world.cloneNode(false) as HTMLCanvasElement
-    world.replaceWith(base)
+  const surface=surfaceWater(signal,change)
+  window.addEventListener('online',surface.retry,{signal})
+  const hardware=createEarth(world,change,{deferCompile:true})
+  const display=earthDisplay(world,hardware,canvas=>createCanvasEarth(canvas,change))
+  function selectEarth(capture=false):Earth {
+    const renderer=display.select(view.projection,glost,capture)
+    if(!renderer)throw new Error(t('此浏览器无法显示地图','No canvas renderer available'))
+    return renderer
   }
-  const renderer:Earth|undefined=hardware??createCanvasEarth(base,change)
-  if(!renderer)throw new Error(t('此浏览器无法显示地图','No canvas renderer available'))
-  const earth=renderer
-  const webgl=Boolean(hardware)
+  let earth=selectEarth()
   const casting=()=>keyHeld||enabled
   const nav=createNavigation(navCanvas,{
     view:()=>view,changed:moved,
@@ -87,7 +108,7 @@ function start(){
       pin(city??{lon,lat},city)
     },
     cast:event=>{
-      if(!fields.add(event)){toast(t('撤回或清除后可继续施力','Undo or clear the field to continue'));return}
+      if(!fields.add(event)){full();return}
       change()
     },
   })
@@ -97,6 +118,7 @@ function start(){
     if(wasFit)view.zoom=fitZoom(view)
     ratio=Math.min(2,Math.max(1,devicePixelRatio||1),Math.sqrt(12000000/(view.width*view.height)))
     renderRatio=Math.min(ratio,Math.sqrt(8200000/(view.width*view.height)))
+    const base=display.canvas
     for(const canvas of [base,stars,vector,navCanvas]){
       const dpr=canvas===base?renderRatio:ratio
       canvas.width=Math.max(1,Math.round(view.width*dpr));canvas.height=Math.max(1,Math.round(view.height*dpr))
@@ -127,7 +149,7 @@ function start(){
   function updateGeo(){
     geo=projectionFor(view)
     el('stage').classList.toggle('closeup',view.zoom>fitZoom(view)+.45)
-    const scale=scaleBar(view,fields.field.radiusM)
+    const scale=scaleBar(view,fields.field?.radiusM??EARTH_RADIUS_M)
     el('scale').hidden=!scale
     if(scale){
       el('scale').querySelector('span')!.style.width=scale.width+'px'
@@ -143,20 +165,19 @@ function start(){
     if(state.point)mark(vec,view,state.point)
     vectorDirty=false
   }
-  function renderBase(){
-    if(glost)return
+  function renderBase(capture=false){
+    const selected=selectEarth(capture)
+    if(selected!==earth){earth=selected;interfaceDirty=true}
+    const webgl=display.webgl
     details.update(view,{moving,remote:layers.remote,webgl,coasts:layers.coasts,lakes:layers.lakes})
-    earth.render(view,fields.field,overview,details.details)
+    const coverage=surface.sample(earth.stats().resolution,earth.waterLimit?.()??2048,view.zoom,moving)
+    earth.render(view,fields.field,overview,details.details,coverage)
+    const w=String(coverage?.width??0)
+    if(display.canvas.dataset.waterWidth!==w)display.canvas.dataset.waterWidth=w
     if(firstLight&&(earth.stats().resolution||overview)){
       firstLight=false;el('loading').hidden=true
     }
     dirty=false
-  }
-  let overlayWasActive=false
-  function drawOver(){
-    if(overlayWasActive||fields.overlay.active)overlay.clearRect(0,0,view.width,view.height)
-    if(fields.overlay.active)fields.overlay.draw(overlay,geo,view.width,view.height)
-    overlayWasActive=fields.overlay.active
   }
   function tick(now:number){
     raf=0
@@ -170,17 +191,15 @@ function start(){
       computeLighting()
     }
     if(fields.active){
-      view.time+=dt
-      fields.step(dt)
-      dirty=true
+      if(fields.tick(dt))dirty=true
+      if(state.point&&!fields.active)interfaceDirty=true
     }
     if(geographyDirty)updateGeo()
     if(dirty)renderBase()
     if(vectorDirty)drawVectors()
-    drawOver()
     if(interfaceDirty||now-frameTime>180){readouts();frameTime=now;interfaceDirty=false}
-    if(camera||daySpeed||fields.active||dirty||vectorDirty)wake()
-    else if(!raf)last=0
+    if(camera||daySpeed||(fields.active&&!fields.waiting)||dirty||vectorDirty)wake()
+    else if(!raf&&!fields.waiting)last=0
   }
 
   function updateProbe(){
@@ -195,9 +214,11 @@ function start(){
     const covered=obscuration(view.eclipse,p.lon,p.lat)
     say('eclipse-probe',covered||passageAt(state.utc)?t('日面遮挡 ','Solar disc covered ')+formatCoverage(covered):'')
     say('height',here?Math.round(here.height).toLocaleString(state.lang)+' m':t('读取高程…','Reading height…'))
-    const m=fields.field.sample(p.lon,p.lat)
-    const sim=m&&Math.abs(m.heightDelta)>.5?t('模拟地形变化 ','Simulated change ')+Math.round(m.heightDelta)+' m':''
-    say('sim',sim)
+    // Report a single solver cell. The elevation and spill measurements above and below
+    // retain their own finer resolution and datum even while a wave or vent is active.
+    const cell=fields.field?readForceProbe(fields.field,p.lon,p.lat):null
+    const sim=formatForceProbe(cell,state.lang)
+    say('sim',cell&&sim?t('模拟网格 ','Model grid ')+cell.widthDeg.toPrecision(2)+'° · '+sim:'')
     const spill=here?.spill
     const depth=spill===undefined?'':Number.isFinite(spill)?t('网格通海水位 ','Ocean access on grid ')+(spill>0?'+':'')+spill+' m · '+here!.spillArcSeconds+'″':t('网格内没有通海路径','No ocean path on this grid')
     say('spill',depth)
@@ -212,11 +233,12 @@ function start(){
     say('utc',stamp.replace('T','  ')+' UTC')
     if(state.point||showingProbe)updateProbe()
     const stats=earth.stats(),extra=details.stats()
-    const busy=stats.pending>0||extra.busy
+    const compiling=!glost&&!display.webgl&&hardware?.programStatus?.(view.projection)==='compiling'
+    const busy=compiling||stats.pending>0||extra.busy||surface.loading
     el('quality').classList.toggle('loading',busy)
     const resolution=stats.resolution?stats.resolution+' px':''
     const metric=[resolution,extra.summary].filter(Boolean).join(' · ')
-    say('backend',glost?t('正在恢复图形设备','Restoring graphics'):(webgl?'':t('兼容模式 · 近景仅探针','Canvas · detail in probe only')))
+    say('backend',glost?t('正在恢复图形设备','Restoring graphics'):compiling?t('正在准备高清地表','Preparing high-resolution surface'):(display.webgl?'':t('兼容模式 · 精细高程见探针','Canvas · fine DEM in probe')))
     say('quality',view.zoom>3||view.mode==='relief'||layers.remote?metric:busy?t('细化中','Refining'):'')
     const playing=daySpeed>0,passage=passageAt(state.utc)
     const visible=view.lighting&&(view.mode==='natural'||view.mode==='relief')
@@ -258,11 +280,16 @@ function start(){
     }
     if(panel==='layers'){
       say('detail-note',[metric,extra.errors.length?t('部分图层不可用，保留现有数据。','Some layers are unavailable. Showing the last usable level.'):''].filter(Boolean).join(' · '))
-      const access=webgl&&earth.detailStats?.().supported&&details.details.hydro
+      const cpu=earth.hydroStats?.(),gpu=earth.detailStats?.().layers
+      const access=cpu?.overview||cpu?.regional||gpu?.hydro||gpu?.regional
       say('hydro-note',access?t('按海水连通性计算。放大后使用 60″ 网格，窄海峡与堤坝可能缺失。','Uses ocean connectivity. Regional data at 60″ can miss narrow straits and dykes.'):t('简化水位预览，仅按地势着色。','Elevation-only water preview.'))
     }
     if(panel==='info'){
       const credits=['NASA Earth Observatory · Blue Marble 2004 / 2002 · Black Marble 2016',
+        t('静态水域 · NASA 地球观测站 Blue Marble / MODIS 分类，局部河岸和内陆水域可能与影像年代不同。',
+          'Static water coverage · NASA Earth Observatory Blue Marble / MODIS. Inland water and shorelines may differ from the image date.'),
+        t('施力模型 · 里海约 −29 米，五大湖部分湖盆取 NOAA 低水位基准。细小湖泊可能低于网格分辨率。',
+          'Force model · Caspian approximately −29 m. Selected Great Lakes use NOAA low-water datums. Small lakes can fall below grid resolution.'),
         'NOAA NCEI ETOPO 2022 · Natural Earth · JPL DE440s · IERS / ERFA',...extra.credits]
       say('sources',credits.join('\n\n'))
     }
@@ -320,12 +347,12 @@ function start(){
   function stopCast(){
     keyHeld=false;arm(false)
   }
-  async function openAtlas(series:AtlasMode='scotese',region?:string,yearsBP?:number){
+  async function openAtlas(target:AtlasTarget={series:'scotese'}){
     if(modal)return
     setPanel();stopCast();nav.stop();modal=true
     try{
       const {openPaleoExplorer}=await import('@dajiaohuang/orbcraft/paleo/explorer')
-      await openPaleoExplorer({baseUrl:'./packs/paleo/',series,region,yearsBP,lang:state.lang,signal,
+      await openPaleoExplorer({baseUrl:'./packs/paleo/',...target,lang:state.lang,signal,
         worker:()=>new Worker('./app/atlas-worker.js',{type:'module'})})
     }catch(error){toast(t('无法打开古地球图集','Could not open ancient Earth')+' · '+String(error))}
     finally{modal=false;last=0;change();el('ancient').focus({preventScroll:true})}
@@ -333,10 +360,9 @@ function start(){
   function saveImage(){
     try{
       if(geographyDirty)updateGeo()
-      renderBase()
+      renderBase(true)
       if(vectorDirty)drawVectors()
-      drawOver()
-      void snapshot([stars,base,vector,navCanvas],'orbcraft-'+view.mode+'.png')
+      void snapshot([stars,display.canvas,vector,navCanvas],'orbcraft-'+view.mode+'.png')
         .catch(()=>toast(t('保存图片失败','Could not save PNG')))
     }catch{toast(t('无法读取当前画面','Could not capture this frame'))}
   }
@@ -380,7 +406,7 @@ function start(){
     slider('clouds',Math.round(view.clouds*100),n=>{view.clouds=n/100;return n+'%'})
     slider('strength',strength,n=>{strength=n;return n.toFixed(1)+' ×'})
     slider('radius',radius,n=>{radius=n;return n+'°'})
-    for(const button of document.querySelectorAll<HTMLElement>('[data-age]'))button.onclick=()=>void openAtlas(button.dataset.age as AtlasMode)
+    for(const button of document.querySelectorAll<HTMLElement>('[data-age]'))button.onclick=()=>{const series=button.dataset.age;if(isAtlasMode(series))void openAtlas({series})}
     for(const button of document.querySelectorAll<HTMLElement>('[data-sea]'))button.onclick=()=>{sea(Number(button.dataset.sea));updateFocus()}
     input('sea').addEventListener('input',updateFocus)
     for(const m of modes)document.querySelector<HTMLElement>('[data-mode='+m+']')!.onclick=()=>{view.mode=m;updateFocus();change()}
@@ -411,7 +437,10 @@ function start(){
     on('minus',()=>{nav.zoom(.5);wake()})
     on('arm',()=>arm(!enabled))
     on('release',stopCast)
-    on('undo',()=>{fields.undo();change()})
+    on('undo',()=>{
+      if(!fields.undo()&&fields.count)toast(t('更早的施力已超出回放范围，当前地表保持不变。','That stroke is outside the replay history. The surface is unchanged.'))
+      change()
+    })
     on('reset',()=>{fields.clear();change()})
     for(const e of passages)on(e.id,()=>{
       stopCast();unpin();nav.stop()
@@ -486,27 +515,25 @@ function start(){
     if(document.hidden){keyUp();cancelAnimationFrame(raf);raf=0}
     else{if(live)setDate(Date.now(),true);detailChanged()}
   },{signal})
-  base.addEventListener('webglcontextlost',()=>{glost=true;change()},{signal})
-  base.addEventListener('webglcontextrestored',()=>{glost=false;detailChanged()},{signal})
+  world.addEventListener('webglcontextlost',()=>{glost=true;change()},{signal})
+  world.addEventListener('webglcontextrestored',()=>{glost=false;detailChanged()},{signal})
   const realTime=window.setInterval(()=>{if(live&&!document.hidden&&!modal)setDate(Date.now(),true)},15000)
   window.addEventListener('pagehide',event=>{
     if(event.persisted)return
     active=false;cancelAnimationFrame(raf)
     clearInterval(realTime);clearTimeout(hintTimer);clearTimeout(toastTimer)
-    session.abort();uiAbort.abort();nav.dispose();geography.dispose();details.dispose();earth.dispose()
+    session.abort();uiAbort.abort();nav.dispose();fields.dispose();geography.dispose();details.dispose();display.dispose()
   },{signal})
   resize();bind()
   void loadLight()
   void loadOverview(signal).then(data=>{
-    if(active){overview=data;fields.base(data);change()}
+    if(active){overview=data;fields.base(forceBed(data));change()}
   }).catch(()=>{
     if(!signal.aborted)toast(t('快速地形预览不可用，继续读取分区数据','Relief preview unavailable. Loading the regional grid.'))
   })
   const link=new URLSearchParams(location.hash.slice(1))
-  const deep=link.get('atlas'),year=link.get('bp')
-  if(deep&&['scotese','paleomist','messinian','paratethys','agassiz','megachad','bonneville','aral','mediterranean','shelves'].includes(deep)){
-    void openAtlas(deep as AtlasMode,link.get('region')||undefined,year&&/^\d{1,9}$/.test(year)?Number(year):undefined)
-  }
+  const deep=readAtlasTarget(link)
+  if(deep)void openAtlas(deep)
 }
 try{start()}catch(error){
   const node=el('loading')

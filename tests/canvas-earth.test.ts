@@ -1,5 +1,5 @@
 import {afterEach, expect, test} from 'bun:test'
-import {createPlanetForces} from '@dajiaohuang/orbcraft/simulation/forces'
+import {createAdvectedForces, createPlanetForces, surfaceTransportOf} from '@dajiaohuang/orbcraft/simulation/forces'
 import type {EarthView} from '../src/earth'
 import {CANVAS_EARTH_LIMITS, createCanvasEarth, rasterDirections, type CanvasEarth} from '../src/canvasEarth'
 import {projectionFor, unprojectPoint} from '../src/navigation'
@@ -242,7 +242,8 @@ test('a canvas without a 2D context gives no renderer', () => {
 test('the declared limits are not empty and the backend says what it is', async () => {
   const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
   expect(earth.backend).toBe('canvas2d')
-  expect(CANVAS_EARTH_LIMITS).toContain('clouds')
+  expect(CANVAS_EARTH_LIMITS).not.toContain('clouds')
+  expect(CANVAS_EARTH_LIMITS).not.toContain('cloud-transport')
   expect(CANVAS_EARTH_LIMITS).toContain('detail-tiles')
 })
 
@@ -402,6 +403,27 @@ test('night mode asks for the night image even when the sun is up', async () => 
   expect(urls.filter(u => u.endsWith('night.jpg')).length).toBe(1)
 })
 
+test('a flooded solver cell only wets the part of the observed ground below its surface', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land},[192,144])
+  const v = view({width:192,height:144})
+  const high = new Int16Array(1024 * 512).fill(20), low = new Int16Array(high.length).fill(11)
+  const width=64, height=32, n=width*height, groundElevationM=new Float32Array(n).fill(10)
+  const dry = createPlanetForces({width,height,elevation:groundElevationM})
+  // Two metres over a ten metre mean bed. The 11 m pixels flood, the 20 m ones stay dry.
+  const flooded = {...dry,groundElevationM,water:new Float32Array(n).fill(2),wave:new Float32Array(n).fill(2),
+    shoreline:{cells:new Float32Array(n).fill(1),count:n,revision:1}}
+  earth.render(v,dry,high)
+  const originalHigh=pixel(v,96,72)
+  earth.render(v,flooded,high)
+  expect(pixel(v,96,72)).toEqual(originalHigh)
+  earth.render(v,dry,low)
+  const originalLow=pixel(v,96,72)
+  earth.render(v,flooded,low)
+  const under=pixel(v,96,72)
+  expect(under[2]).toBeGreaterThan(originalLow[2])
+  expect(under[1]).toBeLessThan(originalLow[1])
+})
+
 test('sea level floods low land and the source overview is never written', async () => {
   const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
   const forces = forcesOf()
@@ -446,9 +468,10 @@ test('a failed image is requested once, not again by every frame', async () => {
   expect(puts.length).toBe(15)
 })
 
-test('forces tint the surface: lava heats the ground, the sea shows waves, terrain change shades', async () => {
+test('a subaerial vent heats solid land and a submerged vent cannot glow through the water', async () => {
   const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
-  const forces = forcesOf()
+  // Match the solver to the land texture. Its default bed is four kilometres under water.
+  const forces = createPlanetForces({width:512,height:256,elevation:new Float32Array(512*256).fill(300)})
   const v = view({zoom: 3})
   earth.render(v, forces)
   const base = pixel(v, 200, 150)
@@ -468,19 +491,65 @@ test('forces tint the surface: lava heats the ground, the sea shows waves, terra
     expect(p.every(Number.isFinite)).toBe(true)
     expect(p[3]).toBe(255)
   }
-  // At sea the wave field lightens crests: a tsunami changes the colour of an ocean raster.
-  const {earth: ocean} = await setup({'day-1024.jpg': TEXTURES.sea})
-  const water = forcesOf()
-  const dead = view({zoom: 3})
-  ocean.render(dead, water)
-  const calm = puts[puts.length - 1].data.slice()
+  // A submerged heat source is quenched before visible incandescence.
+  const deep=forcesOf()
+  deep.apply({kind:'heat',lon:0,lat:0,radiusDeg:4,strength:2})
+  expect(deep.sample(0,0).water).toBeGreaterThan(3000)
+  expect(deep.sample(0,0).heat).toBeLessThan(.2)
+})
+
+test('tsunami slopes scatter grazing light in both directions without a uniform bright disc or a false glint', async () => {
+  // Below the minimum interactive pixel budget. Never subtract two rasters of
+  // different resolutions when the live quality controller changes its target.
+  const width = 192, height = 144
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.sea}, [width, height])
+  const water = forcesOf(), calm = forcesOf()
+  const capture = (f: ReturnType<typeof forcesOf>, light: Partial<EarthView>) => {
+    earth.render(view({width, height, zoom: 3, ...light}), f)
+    const image = puts[puts.length - 1]
+    expect([image.width, image.height]).toEqual([width, height])
+    return image.data.slice()
+  }
   water.apply({kind: 'tsunami', lon: 0, lat: 0, radiusDeg: 8, strength: 1})
   for (let i = 0; i < 20; i++) water.step(1 / 30)
-  ocean.render(dead, water)
-  const rough = puts[puts.length - 1].data
-  let changed = 0
-  for (let i = 0; i < rough.length; i += 4) if (Math.abs(rough[i + 2] - calm[i + 2]) > 4) changed++
-  expect(changed).toBeGreaterThan(50)
+  for (const [angle, lighting] of [[-55, true], [80, true], [0, false], [0, true]] as const) {
+    const light: Partial<EarthView> = {lighting, sun: [angle, 0]}
+    const before = capture(calm, light), after = capture(water, light)
+    let changed = 0, brighter = 0, darker = 0, max = 0
+    for (let i = 2; i < before.length; i += 4) {
+      const d = after[i] - before[i]
+      if (Math.abs(d) > 4) changed++
+      if (d > 0) brighter++
+      if (d < 0) darker++
+      max = Math.max(max, Math.abs(d))
+    }
+    expect(brighter).toBeGreaterThan(50)
+    expect(darker).toBeGreaterThan(50)
+    // At grazing incidence the wave changes diffuse shading visibly. Facing
+    // the sun, or using the unlit fill, these deep-water slopes are subtle.
+    if (angle !== 0) expect(changed).toBeGreaterThan(50)
+    else expect(changed).toBe(0)
+    expect(max).toBeLessThan(12)
+  }
+})
+
+test('thermal mode respects signed kelvin anomalies and material heat scales', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land}, [192,144])
+  const v = view({width:192, height:144, latitude:20, mode:'thermal'})
+  const width = 64, height = 32, n = width * height
+  const dry = createPlanetForces({width, height, elevation:new Float32Array(n).fill(10)})
+  const terrain = new Int16Array(1024 * 512).fill(10)
+  function at(kelvin: number, heatScaleK = dry.heatScaleK) {
+    const heat = new Float32Array(n).fill(kelvin / heatScaleK)
+    earth.render(v, {...dry, heat, heatScaleK}, terrain)
+    return pixel(v, 96, 72)
+  }
+  const cold = at(-3), base = at(0), warm = at(3)
+  // At this latitude the blue channel drops as the temperature rises.
+  expect(cold[2]).toBeGreaterThan(base[2])
+  expect(warm[2]).toBeLessThan(base[2])
+  expect(at(-3, dry.heatScaleK / 2)).toEqual(cold)
+  expect(at(3, dry.heatScaleK / 2)).toEqual(warm)
 })
 
 test('thermal and relief modes draw their own palettes and keep the transparent background', async () => {
@@ -605,4 +674,415 @@ test('the pixel budget stays bounded however large the viewport is', async () =>
   const last = puts[puts.length - 1]
   expect(last.width * last.height).toBeGreaterThanOrEqual(30_000 * .95)
   expect(last.width * last.height).toBeLessThanOrEqual(640_000 * 1.02)
+})
+
+test('a still field gives the same picture at any animation time, and a quake shows as ground motion only', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
+  const forces = forcesOf()
+  forces.apply({kind: 'quake', lon: 0, lat: 0, radiusDeg: 10, strength: 1})
+  for (let i = 0; i < 15; i++) forces.step(1 / 30)
+  earth.render(view({zoom: 3, time: 1}), forces)
+  const a = puts[puts.length - 1].data.slice()
+  const {earth: again} = await setup({'day-1024.jpg': TEXTURES.land})
+  again.render(view({zoom: 3, time: 1234.5}), forces)
+  const b = puts[puts.length - 1].data
+  expect(b.length).toBe(a.length)
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff = Math.max(diff, Math.abs(a[i] - b[i]))
+  expect(diff).toBe(0)
+  // The quake tilts the shaded ground (its rings are displacement), so the frame differs from a calm one.
+  const {earth: calm} = await setup({'day-1024.jpg': TEXTURES.land})
+  calm.render(view({zoom: 3, time: 1}), forcesOf())
+  const c = puts[puts.length - 1].data
+  let changed = 0
+  for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - c[i]) > 2) changed++
+  expect(changed).toBeGreaterThan(20)
+})
+
+// ── clouds: the archived image carried by the forces' surface transport ─────────────────────────────────────────────
+// A cloud band from 30 °W to 10 °W between 10 °S and 30 °N over a plain sea (texel x is longitude, y latitude).
+const CLOUDS: Texture = (x, y) => { const lon = -180 + (x + .5) * 360 / 1024, lat = 90 - (y + .5) * 180 / 512
+  return lon > -30 && lon < -10 && lat > -10 && lat < 30 ? [250, 250, 250] : [0, 0, 0] }
+const cloudy = (extra: Partial<EarthView> = {}) => view({zoom: 2, longitude: -20, latitude: 10, clouds: 1, ...extra})
+const frame = () => puts[puts.length - 1].data.slice()
+function differs(a: Uint8ClampedArray, b: Uint8ClampedArray, by = 2) {
+  let n = 0
+  for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > by || Math.abs(a[i + 2] - b[i + 2]) > by) n++
+  return n
+}
+
+test('the cloud image is fetched only while clouds are on in the natural or night mode, and covers the sea', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.sea, 'clouds.jpg': CLOUDS})
+  const forces = forcesOf()
+  earth.render(view({zoom: 2, longitude: -20, latitude: 10}), forces)
+  earth.render(cloudy({mode: 'relief'}), forces)
+  earth.render(cloudy({mode: 'thermal'}), forces)
+  expect(urls.filter(u => u.endsWith('clouds.jpg')).length).toBe(0)
+  earth.render(cloudy(), forces)
+  expect(urls.filter(u => u.endsWith('clouds.jpg')).length).toBe(1)
+  await wait(20)
+  expect(earth.stats().loaded).toBe(2)
+  const v = cloudy()
+  earth.render(v, forces)
+  const inside = pixel(v, ...at(v, -20, 10) as [number, number]), outside = pixel(v, ...at(v, 10, 10) as [number, number])
+  expect(luma(inside)).toBeGreaterThan(200)
+  expect(dominant(outside)).toBe('blue')
+  // Half the slider is half the cover; the projection carries the band to the same place on every map.
+  earth.render(cloudy({clouds: .5}), forces)
+  expect(luma(pixel(v, ...at(v, -20, 10) as [number, number]))).toBeLessThan(luma(inside) - 20)
+  for (const projection of ['equal-earth', 'mercator'] as const) {
+    const m = cloudy({projection})
+    earth.render(m, forces)
+    expect(luma(pixel(m, ...at(m, -20, 10) as [number, number]))).toBeGreaterThan(200)
+    expect(dominant(pixel(m, ...at(m, 10, 10) as [number, number]))).toBe('blue')
+  }
+})
+
+test('clouds follow the sun and the night, and cast a shadow on the lit side', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land, 'clouds.jpg': CLOUDS, 'night.jpg': TEXTURES.land})
+  const forces = forcesOf()
+  await (async () => { earth.render(cloudy(), forces); await wait(20) })()
+  const day = cloudy({lighting: true, sun: [-20, 10]}), night = cloudy({lighting: true, sun: [160, -10]})
+  earth.render(day, forces)
+  const lit = luma(pixel(day, ...at(day, -20, 10) as [number, number]))
+  earth.render(night, forces)
+  const dark = luma(pixel(night, ...at(night, -20, 10) as [number, number]))
+  expect(lit).toBeGreaterThan(180)
+  expect(dark).toBeLessThan(40)
+  // The shadow falls up to .9° from the cloud towards the sun (.0157 rad times the sun's tangential part): under a low sun
+  // to the east clear ground just west of the band darkens, under a low sun to the west it does not.
+  const shadowAt = async (sunLon: number) => {
+    const v = cloudy({lighting: true, sun: [sunLon, 10], zoom: 4, longitude: -30.6})
+    const p = at(v, -30.6, 10) as [number, number]
+    earth.render(v, forces); await wait(200); earth.render(v, forces)
+    const on = luma(pixel(v, ...p))
+    earth.render({...v, clouds: 0}, forces); await wait(200); earth.render({...v, clouds: 0}, forces)
+    return luma(pixel(v, ...p)) - on
+  }
+  expect(await shadowAt(40)).toBeGreaterThan(5)
+  expect(Math.abs(await shadowAt(-100))).toBeLessThan(1)
+})
+
+test('a still advected field gives the same clouds at any time; moved air carries them; a reset restores them', async () => {
+  // A small viewport is drawn at full quality at once, so every renderer computes the same raster size.
+  const files = {'day-1024.jpg': TEXTURES.sea, 'clouds.jpg': CLOUDS}
+  const cloudy = (extra: Partial<EarthView> = {}) => view({width: 160, height: 120, zoom: 1, longitude: -20, latitude: 10, clouds: 1, ...extra})
+  const {earth} = await setup(files, [160, 120])
+  earth.render(cloudy(), forcesOf())
+  await wait(20)
+  const calm = createAdvectedForces({material: 'ocean', width: 256, height: 128})
+  earth.render(cloudy({time: 1}), calm)
+  const base = frame()
+  const forces = createAdvectedForces({material: 'ocean', width: 256, height: 128})
+  forces.apply({kind: 'storm', lon: -20, lat: 10, radiusDeg: 8, strength: 1, spin: 1})
+  for (let i = 0; i < 30; i++) forces.step(1 / 30)
+  const transport = surfaceTransportOf(forces)!
+  const rev = transport.revision
+  earth.render(cloudy({time: 1}), forces)
+  const moved = frame()
+  expect(differs(base, moved)).toBeGreaterThan(50)
+  // Pure time: a second renderer at another animation time, with the field untouched, draws the same pixels.
+  const {earth: again} = await setup(files, [160, 120])
+  again.render(cloudy(), forcesOf())
+  await wait(20)
+  again.render(cloudy({time: 98765}), forces)
+  expect(differs(moved, frame(), 0)).toBe(0)
+  expect(transport.revision).toBe(rev)
+  // Same inputs and revisions: the cached raster is drawn, not recomputed.
+  const n = puts.length
+  again.render(cloudy({time: 5}), forces)
+  expect(puts.length).toBe(n)
+  forces.reset()
+  again.render(cloudy({time: 5}), forces)
+  expect(puts.length).toBe(n + 1)
+  expect(differs(base, frame(), 0)).toBe(0)
+})
+
+test('a cloud image that cannot be fetched leaves the planet drawn without clouds and is not asked for every frame', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.sea, 'clouds.jpg': 'fail'})
+  const forces = forcesOf()
+  for (let i = 0; i < 10; i++) { earth.render(cloudy({longitude: -20 + i}), forces); await wait(1) }
+  expect(urls.filter(u => u.endsWith('clouds.jpg')).length).toBe(1)
+  expect(puts.length).toBe(10)
+  const v = cloudy({longitude: -11})
+  expect(dominant(pixel(v, ...at(v, -20, 10) as [number, number]))).toBe('blue')
+})
+
+test('a restored 2D context draws the cached frame again from memory, without new requests', async () => {
+  install({'day-1024.jpg': TEXTURES.sea})
+  const listeners: Record<string, () => void> = {}
+  const page = fakePage(400, 300)
+  ;(page.canvas as unknown as {addEventListener: unknown}).addEventListener = (name: string, f: () => void) => { listeners[name] = f }
+  let changes = 0
+  const earth = createCanvasEarth(page.canvas, () => { changes++ })!
+  created.push(earth)
+  await wait(20)
+  const v = view()
+  earth.render(v, forcesOf())
+  const n = puts.length, seen = changes, requests = urls.length
+  earth.render(v, forcesOf())
+  expect(puts.length).toBe(n)
+  listeners.contextrestored()
+  expect(changes).toBe(seen + 1)
+  earth.render(v, forcesOf())
+  expect(puts.length).toBe(n + 1)
+  expect(urls.length).toBe(requests)
+})
+
+// ── the modern water mask ───────────────────────────────────────────────────────────────────────────────────────────
+/** A 2:1 R8 mask, 255 water west of the prime meridian, 0 land east of it (cell-centred, north row first). */
+function westWater(width = 1024) {
+  const height = width / 2, data = new Uint8Array(width * height)
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) data[y * width + x] = x < width / 2 ? 255 : 0
+  return {width, height, data}
+}
+const TURBID: Texture = () => [150, 120, 70]
+
+test('a water mask decides the glint over turbid water and keeps it off blue-looking land', async () => {
+  const {earth} = await setup({'day-1024.jpg': TURBID})
+  const v = view({zoom: 3, lighting: true, sun: [0, 0]})
+  const west = at(v, -1.5, 0) as [number, number], east = at(v, 1.5, 0) as [number, number]
+  // Without a mask the brown estuary reads as land: no glint on either side.
+  earth.render(v, undefined)
+  const plainWest = pixel(v, ...west), plainEast = pixel(v, ...east)
+  expect(Math.abs(luma(plainWest) - luma(plainEast))).toBeLessThan(3)
+  const mask = westWater(), copy = mask.data.slice()
+  earth.render(v, undefined, undefined, undefined, mask)
+  const glint = pixel(v, ...west), dry = pixel(v, ...east)
+  expect(luma(glint)).toBeGreaterThan(luma(plainWest) + 25)
+  expect(dry).toEqual(plainEast)
+  expect(mask.data).toEqual(copy)
+
+  // Blue imagery that the mask calls land: no glint there, as without water.
+  const blue = await setup({'day-1024.jpg': TEXTURES.sea})
+  blue.earth.render(v, undefined)
+  const seaGlint = pixel(v, ...east)
+  blue.earth.render(v, undefined, undefined, undefined, mask)
+  expect(luma(pixel(v, ...east))).toBeLessThan(luma(seaGlint) - 25)
+  expect(luma(pixel(v, ...west))).toBeGreaterThan(luma(pixel(v, ...east)) + 25)
+})
+
+test('with a mask, sea level still floods low masked land and lays bare the masked sea', async () => {
+  const {earth} = await setup({'day-1024.jpg': TURBID})
+  const mask = westWater()
+  const overview = new Int16Array(1024 * 512).fill(50)
+  const v = view({zoom: 3})
+  const east = at(v, 1.5, 0) as [number, number], west = at(v, -1.5, 0) as [number, number]
+  earth.render(v, undefined, overview, undefined, mask)
+  const land = pixel(v, ...east)
+  earth.render(view({zoom: 3, seaLevel: 300}), undefined, overview, undefined, mask)
+  const flooded = pixel(v, ...east)
+  expect(land[0]).toBeGreaterThan(land[2] + 40)
+  expect(flooded[2]).toBeGreaterThan(flooded[0] + 15)
+  // The masked water west of the meridian at -200 m dries when the sea drops below it.
+  const sea = new Int16Array(1024 * 512).fill(-200)
+  earth.render(v, undefined, sea, undefined, mask)
+  const water = pixel(v, ...west)
+  earth.render(view({zoom: 3, seaLevel: -400}), undefined, sea, undefined, mask)
+  expect(pixel(v, ...west)).not.toEqual(water)
+  expect(pixel(v, ...west)[0]).toBeGreaterThan(pixel(v, ...west)[2])
+})
+
+test('the same mask draws from the cache, a new one draws again, a cleared one restores the colour path', async () => {
+  const {earth} = await setup({'day-1024.jpg': TURBID})
+  expect(earth.waterLimit?.()).toBe(2048)
+  const v = view({zoom: 3, lighting: true, sun: [0, 0]})
+  const west = at(v, -1.5, 0) as [number, number]
+  earth.render(v, undefined)
+  const plain = puts.length
+  const plainWest = pixel(v, ...west)
+  const mask = westWater()
+  earth.render(v, undefined, undefined, undefined, mask)
+  expect(puts.length).toBe(plain + 1)
+  // Still: the same array, in a new wrapper too, reuses the raster.
+  earth.render(v, undefined, undefined, undefined, {...mask})
+  earth.render(v, undefined, undefined, undefined, mask)
+  expect(puts.length).toBe(plain + 1)
+  // A finer level of the same coverage: a new raster.
+  earth.render(v, undefined, undefined, undefined, westWater(2048))
+  expect(puts.length).toBe(plain + 2)
+  earth.render(v, undefined)
+  expect(puts.length).toBe(plain + 3)
+  expect(pixel(v, ...west)).toEqual(plainWest)
+  earth.dispose()
+  expect(earth.waterLimit?.()).toBe(0)
+})
+
+test('a malformed water mask is refused once and the planet draws as without one', async () => {
+  const {earth} = await setup({'day-1024.jpg': TURBID})
+  const v = view({zoom: 3, lighting: true, sun: [0, 0]})
+  const west = at(v, -1.5, 0) as [number, number]
+  earth.render(v, undefined)
+  const plain = pixel(v, ...west)
+  const warnings: unknown[] = []
+  const warn = console.warn
+  console.warn = (...args: unknown[]) => { warnings.push(args.join(' ')) }
+  try {
+    const bad = {width: 1024, height: 1024, data: new Uint8Array(1024 * 1024).fill(255)}
+    for (let i = 0; i < 4; i++) earth.render({...v, longitude: i % 2 ? 0 : 1e-9}, undefined, undefined, undefined, bad)
+    expect(warnings).toHaveLength(1)
+    earth.render(v, undefined, undefined, undefined, bad)
+    expect(pixel(v, ...west)).toEqual(plain)
+  } finally { console.warn = warn }
+})
+
+// ── the page's hydro details: connectivity decides which ground the sea reaches, as in the WebGL renderer ────────────
+type Box = [number, number, number, number]
+function hydroWindow(bounds: Box, width: number, height: number, fill: (lon: number, lat: number) => [number, number]) {
+  const heights = new Int16Array(width * height), spill = new Int16Array(width * height)
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const lon = bounds[0] + (x + .5) * (bounds[2] - bounds[0]) / width, lat = bounds[3] - (y + .5) * (bounds[3] - bounds[1]) / height
+    const [h, s] = fill(((lon + 180) % 360 + 360) % 360 - 180, lat)
+    heights[y * width + x] = h; spill[y * width + x] = s
+  }
+  return {bounds, width, height, heights, spill}
+}
+const inBox = (lon: number, lat: number, [w, s, e, n]: Box) => lon > w && lon < e && lat > s && lat < n
+// A Caspian (water, floor -40 m, spill +60), a Qattara (dry, -100 m, spill +65), a low coast open at +5 m, the sea.
+const CASPIAN: Box = [-2, .5, -.5, 2], QATTARA: Box = [.5, .5, 2, 2], COAST: Box = [.5, -2, 2, -.5]
+const ground = (lon: number, lat: number): [number, number] => inBox(lon, lat, CASPIAN) ? [-40, 60]
+  : inBox(lon, lat, QATTARA) ? [-100, 65] : inBox(lon, lat, COAST) ? [5, 5] : [-3000, -3000]
+function basinScene() {
+  const overview = new Int16Array(1024 * 512), mask = {width: 1024, height: 512, data: new Uint8Array(1024 * 512)}
+  for (let y = 0; y < 512; y++) for (let x = 0; x < 1024; x++) {
+    const lon = -180 + (x + .5) * 360 / 1024, lat = 90 - (y + .5) * 180 / 512, [h] = ground(lon, lat)
+    overview[y * 1024 + x] = h
+    mask.data[y * 1024 + x] = h <= -3000 || inBox(lon, lat, CASPIAN) ? 255 : 0
+  }
+  const details = {
+    hydro: hydroWindow([-180, -90, 180, 90], 360, 180, () => [-3000, -3000]),
+    regional: hydroWindow([-3, -3, 3, 3], 120, 120, ground),
+  }
+  return {overview, mask, details}
+}
+const blueness = ([r, g, b]: number[]) => b - (r + g) / 2
+
+test('closed basins keep their water and dry depressions stay dry while the sea level moves, as with WebGL', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
+  const {overview, mask, details} = basinScene()
+  const copies = [overview.slice(), mask.data.slice(), details.regional.heights.slice(), details.regional.spill.slice()]
+  const v = (seaLevel = 0) => view({zoom: 3, seaLevel})
+  const caspian = at(v(), -1.25, 1.25) as [number, number], qattara = at(v(), 1.25, 1.25) as [number, number], coast = at(v(), 1.25, -1.25) as [number, number]
+  const look = (seaLevel: number, d?: typeof details) => {
+    earth.render(v(seaLevel), undefined, overview, d, mask)
+    return {caspian: pixel(v(), ...caspian), qattara: pixel(v(), ...qattara), coast: pixel(v(), ...coast)}
+  }
+  // At the datum nothing changes state: the details draw the same picture as the mask and the overview alone.
+  const zero = look(0, details)
+  expect(look(0)).toEqual(zero)
+  expect(earth.hydroStats()).toEqual({overview: false, regional: false, basin: false, rejected: {}})
+  // A glacial lowstand: the old preview lays the closed lake bare with the ocean; the connectivity keeps it.
+  expect(look(-60).caspian).not.toEqual(zero.caspian)
+  expect(look(-60, details).caspian).toEqual(zero.caspian)
+  expect(earth.hydroStats()).toMatchObject({overview: true, regional: true, basin: false})
+  // +10 m: the open coast floods, the depression below the datum stays dry.
+  const ten = look(10, details)
+  expect(ten.qattara).toEqual(zero.qattara)
+  expect(blueness(ten.coast)).toBeGreaterThan(blueness(zero.coast) + 15)
+  // +70 m passes the depression's spill level (+65): the sea pours in. The height-only preview never floods it.
+  expect(look(70).qattara).toEqual(zero.qattara)
+  const seventy = look(70, details)
+  expect(blueness(seventy.qattara)).toBeGreaterThan(blueness(zero.qattara) + 15)
+  expect(seventy.caspian).toEqual(zero.caspian)
+  // Undo: back at the datum the picture is the first one, and no input was written.
+  expect(look(0, details)).toEqual(zero)
+  expect([overview, mask.data, details.regional.heights, details.regional.spill]).toEqual(copies)
+})
+
+test('authored basin levels flood and drain their zone only, switch with the levels and undo exactly', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
+  const {overview, mask, details} = basinScene()
+  const v = view({zoom: 3})
+  const caspian = at(v, -1.25, 1.25) as [number, number], qattara = at(v, 1.25, 1.25) as [number, number], coast = at(v, 1.25, -1.25) as [number, number]
+  earth.render(v, undefined, overview, details, mask)
+  const base = [pixel(v, ...caspian), pixel(v, ...qattara), pixel(v, ...coast)]
+  const passes = () => earth.raster().passes
+  const zones = new Uint8Array(12 * 12)
+  for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) zones[y * 12 + x] = x < 6 ? 1 : 2   // west: zone 1, east: zone 2
+  const basin = (levels: readonly [number, number]) => ({bounds: [-2.5, .25, 2.5, 2.25] as const, width: 12, height: 12, zones, levels})
+  // Zone 2 (the dry depression) filled to -20 m; zone 1 (the lake) held at its own level.
+  const filled = basin([-10, -20])
+  earth.render(v, undefined, overview, {...details, basin: filled}, mask)
+  const fill = [pixel(v, ...caspian), pixel(v, ...qattara), pixel(v, ...coast)]
+  expect(blueness(fill[1])).toBeGreaterThan(blueness(base[1]) + 15)
+  expect(fill[2]).toEqual(base[2])
+  expect(earth.hydroStats().basin).toBe(true)
+  // The same scenario again draws from the cache; moved levels draw again.
+  const n = passes()
+  earth.render(v, undefined, overview, {...details, basin: filled}, mask)
+  expect(passes()).toBe(n)
+  // The lake drained below its floor shows bare bed; the depression below its floor is plain ground again.
+  earth.render(v, undefined, overview, {...details, basin: basin([-150, -150])}, mask)
+  expect(passes()).toBe(n + 1)
+  const drained = [pixel(v, ...caspian), pixel(v, ...qattara)]
+  expect(drained[0][0]).toBeGreaterThan(drained[0][2] + 20)
+  expect(drained[1]).toEqual(base[1])
+  // A basin level is independent of the sea level, which still governs the open coast outside the zones.
+  earth.render(view({zoom: 3, seaLevel: 10}), undefined, overview, {...details, basin: filled}, mask)
+  expect(pixel(v, ...qattara)).toEqual(fill[1])
+  expect(blueness(pixel(v, ...coast))).toBeGreaterThan(blueness(base[2]) + 15)
+  // Undo: without the basin the first picture returns exactly.
+  earth.render(v, undefined, overview, details, mask)
+  expect([pixel(v, ...caspian), pixel(v, ...qattara), pixel(v, ...coast)]).toEqual(base)
+  expect(earth.hydroStats().basin).toBe(false)
+})
+
+test('a 60″ window across the dateline decides the sea on both sides of it', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
+  // The overview calls everything closed; the window, 179°E … 179°W, is low ground open to the sea at +2 m.
+  const details = {
+    hydro: hydroWindow([-180, -90, 180, 90], 360, 180, () => [2, 500]),
+    regional: hydroWindow([179, 54, 181, 56], 120, 120, () => [2, 2]),
+  }
+  const v = (seaLevel = 0) => view({zoom: 3, longitude: 180, latitude: 55, seaLevel})
+  const points = [[179.5, 55], [-179.5, 55], [178.6, 55], [-178.6, 55]].map(([lon, lat]) => at(v(), lon, lat) as [number, number])
+  earth.render(v(0), undefined, undefined, details)
+  const dry = points.map(p => pixel(v(), ...p))
+  earth.render(v(5), undefined, undefined, details)
+  const wet = points.map(p => pixel(v(), ...p))
+  expect(blueness(wet[0])).toBeGreaterThan(blueness(dry[0]) + 15)
+  expect(blueness(wet[1])).toBeGreaterThan(blueness(dry[1]) + 15)
+  expect(wet[2]).toEqual(dry[2])
+  expect(wet[3]).toEqual(dry[3])
+})
+
+test('at the datum the solver still owns the shoreline when the hydro details call the ground closed', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land},[192,144])
+  const v = view({width:192,height:144})
+  const low = new Int16Array(1024 * 512).fill(11)
+  const width=64, height=32, n=width*height, groundElevationM=new Float32Array(n).fill(10)
+  const dry = createPlanetForces({width,height,elevation:groundElevationM})
+  const flooded = {...dry,groundElevationM,water:new Float32Array(n).fill(2),wave:new Float32Array(n).fill(2),
+    shoreline:{cells:new Float32Array(n).fill(1),count:n,revision:1}}
+  const closed = {hydro: hydroWindow([-180, -90, 180, 90], 360, 180, () => [11, 500])}
+  earth.render(v,flooded,low)
+  const plain = pixel(v,96,72)
+  earth.render(v,flooded,low,closed)
+  expect(pixel(v,96,72)).toEqual(plain)
+  earth.render(v,dry,low,closed)
+  expect(pixel(v,96,72)).not.toEqual(plain)
+})
+
+test('refused hydro details draw as without them, and a disposed renderer holds none', async () => {
+  const {earth} = await setup({'day-1024.jpg': TEXTURES.land})
+  const {overview, mask} = basinScene()
+  const v = view({zoom: 3, seaLevel: -60})
+  const caspian = at(v, -1.25, 1.25) as [number, number]
+  earth.render(v, undefined, overview, undefined, mask)
+  const plain = pixel(v, ...caspian)
+  const warn = console.warn, warnings: unknown[] = []
+  console.warn = (...args: unknown[]) => { warnings.push(args.join(' ')) }
+  try {
+    const broken = {regional: {bounds: [-3, -3, 3, 3] as const, width: 120, height: 120, heights: new Int16Array(10), spill: new Int16Array(10)}}
+    earth.render(v, undefined, overview, broken, mask)
+    earth.render({...v, longitude: 1e-9}, undefined, overview, broken, mask)
+    expect(pixel(v, ...caspian)).toEqual(plain)
+    expect(warnings).toHaveLength(1)
+    expect(earth.hydroStats().rejected.regional).toContain('width × height')
+    // Not an object at all: ignored like no details.
+    earth.render(v, undefined, overview, 7 as never, mask)
+    expect(pixel(v, ...caspian)).toEqual(plain)
+  } finally { console.warn = warn }
+  earth.dispose()
+  expect(earth.hydroStats()).toEqual({overview: false, regional: false, basin: false, rejected: {}})
 })

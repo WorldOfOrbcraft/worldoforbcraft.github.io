@@ -1,3 +1,4 @@
+import {atlasDestinations} from '@dajiaohuang/orbcraft/paleo/navigation'
 import {passages} from './eclipse'
 import {icon,type Icon} from './symbols'
 import type {EarthMode, EarthProjection} from './earth'
@@ -110,11 +111,11 @@ export function chrome(lang:Lang){
  ${box('forces',`
   <div class="section">
    <button type="button" id="arm" class="button primary"></button>
-   <p>${t('按住 Q 或开启施力。轻点落陨石，慢划撕裂地表，快甩掀浪，绕圈卷起风暴。右键和双指始终移动视角。','Hold Q or enable forces. Tap for a meteor, drag for a rift, flick for a wave or circle for a cyclone. Right drag or two fingers move the camera.')}</p>
+   <p>${t('按住 Q 或开启施力。轻点撞击地表，慢划撕裂地表，快甩掀浪，绕圈卷起风暴。右键和双指始终移动视角。','Hold Q or enable forces. Tap for an impact, drag for a rift, flick for a wave or circle for a cyclone. Right drag or two fingers move the camera.')}</p>
    <div class="tools">${choices(powers,'power')}</div>
    ${range('strength',t('强度','Strength'),.2,3,.1)+range('radius',t('作用半径','Radius'),.5,18,.5)}
    <div class="row"><button class="button" id="undo">${icon('undo')}${t('撤回','Undo')}</button><button class="button" id="reset">${t('清除扰动','Clear effects')}</button></div>
-   <p>${t('互动为示意模拟。撤回会按原顺序重放其余施力，观测数据始终保留原值。','Illustrative simulations. Undo replays the remaining strokes in order. The observations stay intact.')}</p>
+   <p>${t('退出施力后点按地表，可读模拟格里的变化。撤回会恢复到这笔之前，实测高程保持原值。','Exit force mode and tap a point to inspect simulated changes. Undo restores the state before the stroke. Measured elevations are preserved.')}</p>
   </div>`)}
  ${box('info',`
   <div class="section">
@@ -124,7 +125,7 @@ export function chrome(lang:Lang){
   </div>
   <div class="section">
    <h3>${t('古地球','Ancient Earth')}</h3>
-   <div class="jump">${([['scotese',t('大陆漂移','Continental drift')],['paleomist',t('冰期地球','Ice sheets')],['messinian',t('地中海干涸','Messinian drawdown')],['paratethys',t('副特提斯巨湖','Paratethys megalake')],['agassiz',t('阿加西冰湖','Lake Agassiz')],['megachad',t('巨乍得湖','Lake Mega-Chad')],['bonneville',t('博纳维尔湖','Lake Bonneville')],['aral',t('咸海退缩','Aral Sea')],['shelves',t('陆桥与海峡','Land bridges')],['mediterranean',t('降水位实验','Basin experiment')]]).map(([id,name])=>`<button data-age="${id}">${name}${icon('arrow')}</button>`).join('')}</div>
+   <div class="jump">${atlasDestinations(lang).map(([id,name])=>`<button data-age="${id}">${name}${icon('arrow')}</button>`).join('')}</div>
   </div>
   <div class="section">
    <h3>${t('资料与精度','Data & resolution')}</h3>

@@ -17,6 +17,9 @@
       "@dajiaohuang/orbcraft/data/concurrency": ["../orbcraft/src/data/concurrency.ts"],
       "@dajiaohuang/orbcraft/data/verified": ["../orbcraft/src/data/verified.ts"],
       "@dajiaohuang/orbcraft/core/random": ["../orbcraft/src/core/random.ts"],
+      "@dajiaohuang/orbcraft/paleo/navigation": [
+        "../orbcraft/src/paleo/navigation.ts"
+      ],
       "@dajiaohuang/orbcraft/paleo/atlas": [
         "../orbcraft/src/paleo/atlas.ts"
       ],
@@ -74,9 +77,6 @@
       "@dajiaohuang/orbcraft/gpu/*": [
         "../orbcraft/src/gpu/by-id/*"
       ],
-      "@dajiaohuang/orbcraft/simulation/force-overlay": [
-        "../orbcraft/src/simulation/forceOverlay.ts"
-      ],
       "@dajiaohuang/orbcraft/simulation/*": [
         "../orbcraft/src/simulation/*"
       ],
@@ -89,6 +89,8 @@
     }
   },
   "include": [
-    "src"
+    "src",
+    "tools/force-physics/harness.ts",
+    "tools/force-physics/channel.ts"
   ]
 }
